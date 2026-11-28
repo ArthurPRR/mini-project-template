@@ -1,0 +1,3 @@
+# Task Manager dependencies
+# For now, only standard library is used
+# Add any additional dependencies here as needed

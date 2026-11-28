@@ -1,0 +1,50 @@
+{
+  "seq": 47,
+  "received_at": "2026-11-28T10:26:58.579824+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YVlZgP5ba",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py stats"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py stats",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "========================================",
+        "  TASK MANAGER STATISTICS",
+        "========================================",
+        "Total Tasks: 2",
+        "",
+        "By Status:",
+        "  PENDING     : 2",
+        "  IN_PROGRESS : 0",
+        "  COMPLETED   : 0",
+        "  ARCHIVED    : 0",
+        "",
+        "By Priority:",
+        "  LOW       : 0",
+        "  MEDIUM    : 1",
+        "  HIGH      : 1",
+        "  CRITICAL  : 0",
+        "",
+        "Overdue Tasks: 1",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "seq": 41,
+  "received_at": "2026-11-28T10:26:51.188502+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "3VmdETzab",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py add \"Call mom\" --priority medium --due 2024-12-25"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py add \"Call mom\" --priority medium --due 2024-12-25",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Task added successfully!",
+        "  ID: 75d269d1-cd24-4e2f-b590-9b65af95679a",
+        "  Title: Call mom",
+        "  Priority: medium",
+        "  Due: 2024-12-25",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

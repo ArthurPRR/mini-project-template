@@ -1,0 +1,136 @@
+# Task Manager
+
+A CLI-based task management application built with Python.
+
+## Features
+
+- **Add tasks**: Create new tasks with title, description, priority, and due date
+- **View tasks**: List all tasks with various filters and formatting options
+- **Show task details**: View detailed information about a specific task
+- **Update tasks**: Modify task properties including title, description, priority, status, and due date
+- **Delete tasks**: Remove tasks from the system
+- **Statistics**: View task counts by status, priority, and overdue tasks
+- **Data persistence**: Tasks are saved to a JSON file for persistence
+
+## Installation
+
+1. Clone this repository or copy the `task_manager` directory
+2. Ensure you have Python 3.6+ installed
+
+## Usage
+
+### Basic Commands
+
+```bash
+# Show help
+python task.py --help
+
+# Add a task
+python task.py add "Buy groceries" --description "Milk, eggs, bread" --priority high
+
+# Add a task with due date
+python task.py add "Call mom" --priority medium --due 2024-12-25
+
+# List all tasks
+python task.py list
+
+# List tasks with short format
+python task.py list --short
+
+# Filter tasks by status
+python task.py list --status completed
+python task.py list --status pending
+python task.py list --status in_progress
+
+# Filter tasks by priority
+python task.py list --priority high
+python task.py list --priority medium
+
+# Show overdue tasks
+python task.py list --overdue
+
+# View task details
+python task.py show <task-id>
+
+# Update a task
+python task.py update <task-id> --status completed
+python task.py update <task-id> --priority high --due 2024-12-31
+python task.py update <task-id> --title "New title" --description "New description"
+
+# Delete a task
+python task.py delete <task-id> --force
+python task.py delete <task-id>  # Will prompt for confirmation
+
+# Show statistics
+python task.py stats
+```
+
+### Alternative Usage
+
+You can also run the task manager as a module:
+
+```bash
+python -m task_manager add "New task"
+python -m task_manager list
+```
+
+## Project Structure
+
+```
+task_manager/
+├── __init__.py          # Package initialization
+├── __main__.py           # Entry point for python -m task_manager
+├── main.py               # Main application entry point
+├── models.py             # Data models (Task, TaskStatus, TaskPriority)
+├── storage.py            # Data persistence layer
+└── cli.py                # Command-line interface
+
+task.py                  # Convenience entry point script
+requirements.txt         # Dependencies (currently none - uses stdlib)
+tasks.json               # Task data storage (created automatically)
+```
+
+## Data Model
+
+### Task
+- `id`: Unique identifier (UUID)
+- `title`: Task title (required)
+- `description`: Task description (optional)
+- `status`: One of: pending, in_progress, completed, archived
+- `priority`: One of: low, medium, high, critical
+- `due_date`: Due date (optional, YYYY-MM-DD format)
+- `created_at`: Creation timestamp
+- `updated_at`: Last update timestamp
+
+## Agent Integration
+
+This task manager is designed to be usable by agents (like Mistral Vibe) through its CLI interface. Agents can:
+
+1. **Add tasks**: `python task.py add "Task title" --description "description"`
+2. **List tasks**: `python task.py list --short` (compact format for parsing)
+3. **Update tasks**: `python task.py update <id> --status completed`
+4. **Get task details**: `python task.py show <id>`
+5. **Delete tasks**: `python task.py delete <id> --force`
+
+The `--short` flag on the list command provides a more parseable output format for agents.
+
+## Future Enhancements
+
+- Web-based UI
+- Task categories/tags
+- Recurring tasks
+- Search functionality
+- Export/import tasks
+- Multiple task lists/projects
+- User authentication for multi-user support
+
+## License
+
+This is part of a class project and is provided as-is.
+
+## Cleanup
+
+To remove all task data:
+```bash
+rm -f tasks.json
+```

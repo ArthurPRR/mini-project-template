@@ -1,0 +1,57 @@
+{
+  "seq": 37,
+  "received_at": "2026-11-28T10:26:47.262549+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xFB04qWjA",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py --help"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py --help",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "usage: task.py [-h] {add,list,show,update,delete,stats} ...",
+        "",
+        "Task Manager CLI",
+        "",
+        "positional arguments:",
+        "  {add,list,show,update,delete,stats}",
+        "                        Available commands",
+        "    add                 Add a new task",
+        "    list                List tasks",
+        "    show                Show task details",
+        "    update              Update a task",
+        "    delete              Delete a task",
+        "    stats               Show task statistics",
+        "",
+        "options:",
+        "  -h, --help            show this help message and exit",
+        "",
+        "Examples:",
+        "  task add \"Buy groceries\" --description \"Milk, eggs, bread\"",
+        "  task add \"Call mom\" --priority high --due 2024-01-15",
+        "  task list",
+        "  task list --status completed",
+        "  task list --priority high",
+        "  task show <task-id>",
+        "  task update <task-id> --status completed",
+        "  task delete <task-id>",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

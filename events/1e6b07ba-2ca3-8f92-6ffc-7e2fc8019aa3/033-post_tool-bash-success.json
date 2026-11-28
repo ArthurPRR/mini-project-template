@@ -1,0 +1,61 @@
+{
+  "seq": 33,
+  "received_at": "2026-11-28T10:26:43.037367+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ktqHj85D2",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py --help"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py --help",
+      "returncode": 1,
+      "stderr": [
+        "Traceback (most recent call last):",
+        "  File \"/home/arpierre/Documents/S9/Agent/mini-project-template/task.py\", line 12, in <module>",
+        "    from task_manager.main import main",
+        "  File \"/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/main.py\", line 12, in <module>",
+        "    from .storage import TaskStorage",
+        "  File \"/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/storage.py\", line 9, in <module>",
+        "    from .models import Task, TaskStatus, TaskPriority",
+        "  File \"/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/models.py\", line 28, in <module>",
+        "    @dataclass",
+        "     ^^^^^^^^^",
+        "  File \"/home/arpierre/.pyenv/versions/3.13.3/lib/python3.13/dataclasses.py\", line 1305, in dataclass",
+        "    return wrap(cls)",
+        "  File \"/home/arpierre/.pyenv/versions/3.13.3/lib/python3.13/dataclasses.py\", line 1295, in wrap",
+        "    return _process_class(cls, init, repr, eq, order, unsafe_hash,",
+        "                          frozen, match_args, kw_only, slots,",
+        "                          weakref_slot)",
+        "  File \"/home/arpierre/.pyenv/versions/3.13.3/lib/python3.13/dataclasses.py\", line 1078, in _process_class",
+        "    _init_fn(all_init_fields,",
+        "    ~~~~~~~~^^^^^^^^^^^^^^^^^",
+        "             std_init_fields,",
+        "             ^^^^^^^^^^^^^^^^",
+        "    ...<9 lines>...",
+        "             slots,",
+        "             ^^^^^^",
+        "             )",
+        "             ^",
+        "  File \"/home/arpierre/.pyenv/versions/3.13.3/lib/python3.13/dataclasses.py\", line 627, in _init_fn",
+        "    raise TypeError(f'non-default argument {f.name!r} '",
+        "                    f'follows default argument {seen_default.name!r}')",
+        "TypeError: non-default argument 'title' follows default argument 'id'",
+        ""
+      ],
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

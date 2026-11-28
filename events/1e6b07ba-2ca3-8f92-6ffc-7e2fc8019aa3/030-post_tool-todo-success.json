@@ -1,0 +1,95 @@
+{
+  "seq": 30,
+  "received_at": "2026-11-28T10:24:20.146542+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "cAAPiw4QQ",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Create task manager directory structure",
+          "id": "1",
+          "status": "completed"
+        },
+        {
+          "content": "Create main task model and storage",
+          "id": "2",
+          "status": "completed"
+        },
+        {
+          "content": "Create CLI interface with add/view/update/delete commands",
+          "id": "3",
+          "status": "completed"
+        },
+        {
+          "content": "Create data persistence layer",
+          "id": "4",
+          "status": "completed"
+        },
+        {
+          "content": "Add basic error handling and validation",
+          "id": "5",
+          "status": "completed"
+        },
+        {
+          "content": "Test the application",
+          "id": "6",
+          "status": "in_progress"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 6 todos",
+      "todos": [
+        {
+          "content": "Create task manager directory structure",
+          "id": "1",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Create main task model and storage",
+          "id": "2",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Create CLI interface with add/view/update/delete commands",
+          "id": "3",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Create data persistence layer",
+          "id": "4",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Add basic error handling and validation",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Test the application",
+          "id": "6",
+          "priority": "medium",
+          "status": "in_progress"
+        }
+      ],
+      "total_count": 6,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
