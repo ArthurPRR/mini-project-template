@@ -1,0 +1,44 @@
+{
+  "seq": 121,
+  "received_at": "2026-11-28T14:23:55.859066+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VsFYdXelo",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_overlay3.py && rm /tmp/test_overlay3.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_overlay3.py && rm /tmp/test_overlay3.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "HEADER : Réunion d'équipe à 10h",
+        "META   : Priorité : Haute  •  Échéance : 2026-11-28",
+        "DESC   : Point avancement projet GL",
+        "LIST   :",
+        "   ▶ [H] Réunion d'équipe à 10h   -> selectionnee",
+        "   ○ [C] Corriger le bug de login ",
+        "   ○ [C] Préparer les slides de soutenance ",
+        "   ○ [H] Rédiger le chapitre 3 du rappor… ",
+        "   ○ [M] Faire les courses ",
+        "   ○ [M] Running 30 min ",
+        "   ○ [M] Appeler le plombier pour la fuite ",
+        "   ○ [L] Répondre aux e-mails du matin ",
+        "   ○ [L] Lire 30 minutes ",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3029
+  }
+}

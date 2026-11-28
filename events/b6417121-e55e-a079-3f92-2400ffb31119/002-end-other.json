@@ -1,0 +1,13 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-28T14:18:44.610578+00:00",
+  "hook_event_name": "session_end",
+  "event": {
+    "hook_event_name": "session_end",
+    "session_id": "b6417121-e55e-a079-3f92-2400ffb31119",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/b6417121-e55e-a079-3f92-2400ffb31119",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "reason": "other"
+  }
+}

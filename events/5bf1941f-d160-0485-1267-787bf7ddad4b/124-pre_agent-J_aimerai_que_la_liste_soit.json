@@ -1,0 +1,15 @@
+{
+  "seq": 124,
+  "received_at": "2026-11-28T14:26:50.324901+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-011715a0d3936d841827efbfb789314d",
+    "prompt": "J'aimerai que la liste soit dépliable pour ne pas l'avoir tout le temps, que les tâches soient triées par priorité décroissante et j'ai un petit bug qui me remet la sélection sur la première tâche en cliquant sur une autre"
+  }
+}

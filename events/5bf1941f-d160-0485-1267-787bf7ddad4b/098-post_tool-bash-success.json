@@ -1,0 +1,53 @@
+{
+  "seq": 98,
+  "received_at": "2026-11-28T14:21:18.903758+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "MzCCd2OA4",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && timeout 2 python3 task.py overlay; echo \"exit: $? (124 = OK)\" && python3 task.py list"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && timeout 2 python3 task.py overlay; echo \"exit: $? (124 = OK)\" && python3 task.py list",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "exit: 124 (124 = OK)",
+        "",
+        "1. Rédiger le rapport GL",
+        "   ID: ac33af8f-f099-49c6-87e1-4a458416790f",
+        "   Status: COMPLETED",
+        "   Priority: HIGH",
+        "   Due: 2026-11-30",
+        "   Created: 2026-11-28 15:21",
+        "",
+        "2. Préparer la soutenance",
+        "   ID: 209dfd61-645e-43fe-b479-a89f8a14b774",
+        "   Status: COMPLETED",
+        "   Priority: CRITICAL",
+        "   Due: No due date",
+        "   Created: 2026-11-28 15:21",
+        "",
+        "3. Fix bug login",
+        "   ID: f597589a-64a9-4175-8805-9f263a8facd6",
+        "   Status: COMPLETED",
+        "   Priority: MEDIUM",
+        "   Due: No due date",
+        "   Created: 2026-11-28 15:21",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10431
+  }
+}

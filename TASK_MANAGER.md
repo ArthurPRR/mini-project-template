@@ -73,12 +73,17 @@ python task.py overlay
 
 `python task.py overlay` opens a small window that stays on top of all other
 windows and displays the current task (the one with status `in_progress`):
-title, priority (color-coded), due date and description. The overlay polls
+title, priority (color-coded), due date and description. If several tasks are
+in progress, the most recently updated one is shown. Below the current task,
+a **collapsible, selectable list of open tasks** (pending and in-progress,
+sorted by decreasing priority) lets you pick any task and act on it with two
+buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark
+it completed). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the
+list (it starts collapsed); the current task is marked ▶ and preselected when
+nothing else is selected. The overlay polls
 `tasks.json` every 2 seconds, so it updates automatically when you change a
-task through the CLI. A **✓ Terminer** button marks the displayed task as
-completed. If several tasks are in progress, the most recently updated one is
-shown. The overlay uses tkinter (Python standard library), so it needs a
-display (X11/Wayland) but no extra dependencies.
+task through the CLI. The overlay uses tkinter (Python standard library), so
+it needs a display (X11/Wayland) but no extra dependencies.
 
 ### Alternative Usage
 

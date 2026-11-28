@@ -1,0 +1,40 @@
+{
+  "seq": 99,
+  "received_at": "2026-11-28T14:21:23.992583+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "0RutgNacd",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "old_string": [
+        "`python task.py overlay` opens a small window that stays on top of all other",
+        "windows and displays the current task (the one with status `in_progress`):",
+        "title, priority (color-coded), due date and description. The overlay polls",
+        "`tasks.json` every 2 seconds, so it updates automatically when you change a",
+        "task through the CLI. A **✓ Terminer** button marks the displayed task as",
+        "completed. If several tasks are in progress, the most recently updated one is",
+        "shown. The overlay uses tkinter (Python standard library), so it needs a",
+        "display (X11/Wayland) but no extra dependencies."
+      ],
+      "new_string": [
+        "`python task.py overlay` opens a small window that stays on top of all other",
+        "windows and displays the current task (the one with status `in_progress`):",
+        "title, priority (color-coded), due date and description. If several tasks are",
+        "in progress, the most recently updated one is shown. Below the current task,",
+        "a **selectable list of open tasks** (pending and in-progress, sorted by status",
+        "then priority) lets you pick any task and act on it with two buttons:",
+        "**▶ En cours** (set it as the current task) and **✓ Terminer** (mark it",
+        "completed). The current task is preselected in the list. The overlay polls",
+        "`tasks.json` every 2 seconds, so it updates automatically when you change a",
+        "task through the CLI. The overlay uses tkinter (Python standard library), so",
+        "it needs a display (X11/Wayland) but no extra dependencies."
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "seq": 112,
+  "received_at": "2026-11-28T14:23:17.478909+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "L1YjpTedi",
+    "tool_input": {
+      "file_path": "/tmp/set_status.py",
+      "content": [
+        "import sys, os",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.models import TaskStatus",
+        "",
+        "st = TaskStorage(\"tasks.json\")",
+        "for t in st.get_all_tasks():",
+        "    if \"Réunion\" in t.title:",
+        "        st.update_task(t.id, {\"status\": TaskStatus.IN_PROGRESS})",
+        "        print(\"in_progress ->\", t.title, t.id)",
+        "    if \"Revoir le cours\" in t.title:",
+        "        st.update_task(t.id, {\"status\": TaskStatus.COMPLETED})",
+        "        print(\"completed   ->\", t.title, t.id)",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 581,
+      "file_existed": false,
+      "path": "/tmp/set_status.py"
+    },
+    "tool_error": null,
+    "duration_ms": 2677
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "seq": 132,
+  "received_at": "2026-11-28T14:27:48.027071+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "PnURD0PeW",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "new_string": [
+        "        ids = [t.id for t in self.listed_tasks]",
+        "        if self.selected_id not in ids:",
+        "            # The selected task disappeared (e.g. completed via the CLI):",
+        "            # fall back to the current task. A selection made by the user",
+        "            # is deliberately preserved across refreshes.",
+        "            self.selected_id = task.id if task is not None and task.id in ids else None"
+      ],
+      "old_string": [
+        "        ids = [t.id for t in self.listed_tasks]",
+        "        if task is not None and task.id in ids:",
+        "            self.selected_id = task.id",
+        "        elif self.selected_id not in ids:",
+        "            self.selected_id = None"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "lines_changed": 6,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 266
+  }
+}

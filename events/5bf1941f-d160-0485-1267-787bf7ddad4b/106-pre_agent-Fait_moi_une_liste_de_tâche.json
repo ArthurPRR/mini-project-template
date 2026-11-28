@@ -1,0 +1,15 @@
+{
+  "seq": 106,
+  "received_at": "2026-11-28T14:22:53.354456+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-d226090a345836b4c568f2f0d69f3071",
+    "prompt": "Fait moi une liste de tâche (une dizaine) d'une journée classique pour tester stp"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 85,
+  "received_at": "2026-11-28T12:48:48.056419+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-6ef01483715434a1068b910e5b889364",
+    "prompt": "q"
+  }
+}

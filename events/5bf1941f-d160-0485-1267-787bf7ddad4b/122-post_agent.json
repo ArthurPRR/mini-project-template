@@ -1,0 +1,34 @@
+{
+  "seq": 122,
+  "received_at": "2026-11-28T14:24:00.456569+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-d226090a345836b4c568f2f0d69f3071",
+    "response_text": [
+      "Voilà, 10 tâches d'une journée classique sont enregistrées dans `tasks.json` :",
+      "",
+      "| # | Tâche | Priorité | Échéance | Statut |",
+      "|---|-------|----------|----------|--------|",
+      "| 1 | Répondre aux e-mails du matin | basse | aujourd'hui | pending |",
+      "| 2 | **Réunion d'équipe à 10h** | haute | aujourd'hui | **in_progress** |",
+      "| 3 | Rédiger le chapitre 3 du rapport GL | haute | aujourd'hui | pending |",
+      "| 4 | Préparer les slides de soutenance | critique | +3 j | pending |",
+      "| 5 | Faire les courses | moyenne | aujourd'hui | pending |",
+      "| 6 | Lire 30 minutes | basse | — | pending |",
+      "| 7 | Corriger le bug de login | critique | **hier (en retard)** | pending |",
+      "| 8 | Running 30 min | moyenne | aujourd'hui | pending |",
+      "| 9 | Appeler le plombier pour la fuite | moyenne | demain | pending |",
+      "| 10 | Revoir le cours de génie logiciel | moyenne | — | completed |",
+      "",
+      "L'overlay affichera donc en haut **« Réunion d'équipe à 10h »** (haute, échéance aujourd'hui, présélectionnée dans la liste) et en dessous la liste des 9 tâches ouvertes triées par priorité — dont le bug de login en retard qui montrera « EN RETARD » si vous le mettez en cours. La tâche « Revoir le cours » terminée n'apparaît pas dans la liste.",
+      "",
+      "Lancez `python3 task.py overlay` pour tester, ou modifiez via `python3 task.py list --short` / `update <id> --status ...` pour voir l'overlay se rafraîchir tout seul."
+    ]
+  }
+}

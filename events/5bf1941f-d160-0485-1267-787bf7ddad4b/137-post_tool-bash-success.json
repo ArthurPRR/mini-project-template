@@ -1,0 +1,49 @@
+{
+  "seq": 137,
+  "received_at": "2026-11-28T14:28:02.605881+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "UYH6BQV0y",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_overlay4.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_overlay4.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "collapsed by default: True | list mapped: 0",
+        "after toggle  -> visible: True | list mapped: 1",
+        "   ▶ [C] Corriger le bug de login",
+        "   ○ [C] Préparer les slides de soutenance",
+        "   ▶ [H] Réunion d'équipe à 10h",
+        "   ○ [H] Rédiger le chapitre 3 du rappor…",
+        "   ○ [M] Faire les courses",
+        "   ○ [M] Running 30 min",
+        "   ○ [M] Appeler le plombier pour la fuite",
+        "   ○ [L] Répondre aux e-mails du matin",
+        "   ○ [L] Lire 30 minutes",
+        "priority order: ['C', 'C', 'H', 'H', 'M', 'M', 'M', 'L', 'L'] -> décroissante: True",
+        "",
+        "selected: Faire les courses | id ok: True",
+        "after 2 refreshes -> selected: Faire les courses | preserved: True | listbox shows same: True",
+        "",
+        "re-collapsed: True | list mapped: 0",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1087
+  }
+}

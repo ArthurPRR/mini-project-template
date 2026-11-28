@@ -1,0 +1,15 @@
+{
+  "seq": 88,
+  "received_at": "2026-11-28T14:19:27.255589+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-d47d17849656ca0a8d04e852e1a9a424",
+    "prompt": "Maintenant, j'aimerai qu'on puisse aussi choisir une tâche dans la liste (pour changer ou après avoir terminé une tâche)"
+  }
+}

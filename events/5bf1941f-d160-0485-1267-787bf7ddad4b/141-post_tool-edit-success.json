@@ -1,0 +1,41 @@
+{
+  "seq": 141,
+  "received_at": "2026-11-28T14:28:11.023834+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Lg08yYhbW",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "new_string": [
+        "in progress, the most recently updated one is shown. Below the current task,",
+        "a **collapsible, selectable list of open tasks** (pending and in-progress,",
+        "sorted by decreasing priority) lets you pick any task and act on it with two",
+        "buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark",
+        "it completed). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the",
+        "list (it starts collapsed); the current task is marked ▶ and preselected when",
+        "nothing else is selected. The overlay polls"
+      ],
+      "old_string": [
+        "in progress, the most recently updated one is shown. Below the current task,",
+        "a **selectable list of open tasks** (pending and in-progress, sorted by status",
+        "then priority) lets you pick any task and act on it with two buttons:",
+        "**▶ En cours** (set it as the current task) and **✓ Terminer** (mark it",
+        "completed). The current task is preselected in the list. The overlay polls"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "lines_changed": 7,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 136
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "seq": 125,
+  "received_at": "2026-11-28T14:27:47.214767+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "m8WDdW7L9",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "def get_open_tasks(storage: TaskStorage) -> List[Task]:",
+        "    \"\"\"Return pending and in-progress tasks, sorted for display.",
+        "",
+        "    In-progress tasks come first (most recently updated first), then",
+        "    pending tasks ordered by priority, due date and creation date.",
+        "    \"\"\"",
+        "    tasks = [",
+        "        t for t in storage.get_all_tasks()",
+        "        if t.status in (TaskStatus.PENDING, TaskStatus.IN_PROGRESS)",
+        "    ]",
+        "    in_progress = sorted(",
+        "        (t for t in tasks if t.status == TaskStatus.IN_PROGRESS),",
+        "        key=lambda t: t.updated_at, reverse=True,",
+        "    )",
+        "    pending = sorted(",
+        "        (t for t in tasks if t.status == TaskStatus.PENDING),",
+        "        key=lambda t: (PRIORITY_ORDER[t.priority], t.due_date or date.max, t.created_at),",
+        "    )",
+        "    return in_progress + pending"
+      ],
+      "new_string": [
+        "def get_open_tasks(storage: TaskStorage) -> List[Task]:",
+        "    \"\"\"Return pending and in-progress tasks sorted by decreasing priority,",
+        "    then by due date and creation date.\"\"\"",
+        "    tasks = [",
+        "        t for t in storage.get_all_tasks()",
+        "        if t.status in (TaskStatus.PENDING, TaskStatus.IN_PROGRESS)",
+        "    ]",
+        "    return sorted(",
+        "        tasks,",
+        "        key=lambda t: (PRIORITY_ORDER[t.priority], t.due_date or date.max, t.created_at),",
+        "    )"
+      ]
+    }
+  }
+}

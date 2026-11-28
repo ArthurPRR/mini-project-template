@@ -1,0 +1,26 @@
+{
+  "seq": 104,
+  "received_at": "2026-11-28T14:22:04.584414+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-d47d17849656ca0a8d04e852e1a9a424",
+    "response_text": [
+      "C'est en place. L'overlay permet maintenant de **choisir une tâche dans une liste** :",
+      "",
+      "**Nouveau dans `task_manager/overlay.py`**",
+      "- Sous la tâche en cours affichée en haut, une **liste cliquable** (`Listbox` avec scrollbar) montre toutes les tâches ouvertes : `▶` = en cours, `○` = en attente, avec une étiquette de priorité `[C]/[H]/[M]/[L]`. Tri : tâches en cours d'abord, puis par priorité/échéance.",
+      "- Deux boutons agissent sur la **tâche sélectionnée** : **▶ En cours** (la passe en `in_progress`, elle devient alors la tâche affichée en haut) et **✓ Terminer** (la passe en `completed`, elle disparaît de la liste). La tâche en cours est automatiquement présélectionnée ; sans sélection, les boutons sont désactivés.",
+      "- Le polling toutes les 2 s est conservé : la liste et la sélection se rafraîchissent aussi quand vous modifiez des tâches via le CLI.",
+      "",
+      "**Vérifié par test automatisé** : tri de la liste (en cours d'abord, puis C avant H), présélection de la tâche en cours, sélection de « Rédiger le rapport GL » + « ▶ En cours » → statut `in_progress` et bascule de l'affichage principal, sélection de « Préparer la soutenance » + « ✓ Terminer » → `completed` et retirée de la liste, état vide (« Aucune tâche en cours 🎉 », boutons désactivés), `-topmost` à 1, et lancement réel via `python3 task.py overlay`. Doc mise à jour dans `TASK_MANAGER.md`.",
+      "",
+      "Usage : `python3 task.py overlay`, puis cliquez une tâche dans la liste et utilisez ▶ / ✓."
+    ]
+  }
+}

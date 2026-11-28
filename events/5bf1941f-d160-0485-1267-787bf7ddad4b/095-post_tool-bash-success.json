@@ -1,0 +1,51 @@
+{
+  "seq": 95,
+  "received_at": "2026-11-28T14:21:03.474743+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1jwrGD2ze",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_overlay2.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_overlay2.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "header      : Fix bug login",
+        "list        : ['▶ [M] Fix bug login', '○ [C] Préparer la soutenance', '○ [H] Rédiger le rapport GL']",
+        "selected id : f597589a == current f597589a",
+        "buttons     : normal normal",
+        "",
+        "selected A  : True",
+        "A status    : in_progress",
+        "header now  : Rédiger le rapport GL",
+        "list        : ['▶ [H] Rédiger le rapport GL', '▶ [M] Fix bug login', '○ [C] Préparer la soutenance']",
+        "selected    : ac33af8f == A ac33af8f",
+        "",
+        "B status    : completed",
+        "list        : ['▶ [H] Rédiger le rapport GL', '▶ [M] Fix bug login']",
+        "",
+        "header      : Aucune tâche en cours 🎉",
+        "list size   : 0",
+        "buttons     : disabled disabled",
+        "topmost     : 1",
+        "",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1677
+  }
+}

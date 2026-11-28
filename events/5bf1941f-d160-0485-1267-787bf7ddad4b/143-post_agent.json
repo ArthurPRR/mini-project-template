@@ -1,0 +1,25 @@
+{
+  "seq": 143,
+  "received_at": "2026-11-28T14:28:20.425956+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-011715a0d3936d841827efbfb789314d",
+    "response_text": [
+      "Les trois changements sont faits dans `task_manager/overlay.py` et vérifiés :",
+      "",
+      "1. **Liste repliable** — un bouton « CHOISIR UNE TÂCHE ▸/▾ » au-dessus de la liste permet de la déplier/replier. Elle démarre **repliée**, la fenêtre reste donc compacte (juste la tâche en cours + boutons) et s'agrandit seulement quand vous la dépliez.",
+      "",
+      "2. **Tri par priorité décroissante** — `get_open_tasks` trie maintenant toutes les tâches ouvertes par priorité (critique → haute → moyenne → basse), puis échéance, puis date de création. La tâche en cours garde son marqueur ▶ mais n'est plus forcément en tête. Résultat avec vos 10 tâches : `C, C, H, H, M, M, M, L, L`.",
+      "",
+      "3. **Bug de sélection corrigé** — la cause était le rafraîchissement toutes les 2 s : `refresh()` resélectionnait systématiquement la tâche en cours, écrasant votre clic. Maintenant, la sélection n'est réinitialisée que si la tâche sélectionnée a disparu (ex. terminée via le CLI) ; dans ce cas on retombe sur la tâche en cours. Test : sélection de « Faire les courses » puis deux `refresh()` simulant le poll → la sélection reste bien sur « Faire les courses ».",
+      "",
+      "Testé aussi : repliage/dépliage effectif (la liste est bien mappée/démappée) et lancement réel via `python3 task.py overlay`. Doc mise à jour dans `TASK_MANAGER.md`."
+    ]
+  }
+}

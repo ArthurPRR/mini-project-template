@@ -1,0 +1,60 @@
+{
+  "seq": 115,
+  "received_at": "2026-11-28T14:23:22.768089+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "IO37aK7aO",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 /tmp/set_status.py && rm /tmp/set_status.py && python3 task.py list --short && python3 task.py stats | tail -12"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 /tmp/set_status.py && rm /tmp/set_status.py && python3 task.py list --short && python3 task.py stats | tail -12",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "in_progress -> Réunion d'équipe à 10h 76f78731-afd9-409d-8b81-e9a0812b9b51",
+        "completed   -> Revoir le cours de génie logiciel 0ef1bd6b-f4d2-4b87-bd4f-4bf55f3b0eaf",
+        "",
+        "ID                                   Title                          Priority   Status          Due         ",
+        "----------------------------------------------------------------------------------------------------",
+        "27e2b3ee...                         Répondre aux e-mails du mati   LOW        pending         2026-11-28  ",
+        "76f78731...                         Réunion d'équipe à 10h         HIG        in_progress     2026-11-28  ",
+        "54081e6c...                         Rédiger le chapitre 3 du rap   HIG        pending         2026-11-28  ",
+        "03d74ccf...                         Préparer les slides de soute   CRI        pending         2026-12-01  ",
+        "9e0667c7...                         Faire les courses              MED        pending         2026-11-28  ",
+        "675b41a4...                         Lire 30 minutes                LOW        pending         -           ",
+        "8647880d...                         Corriger le bug de login       CRI        pending         2026-11-27  ",
+        "7a4deed6...                         Running 30 min                 MED        pending         2026-11-28  ",
+        "a90fe543...                         Appeler le plombier pour la    MED        pending         2026-11-29  ",
+        "0ef1bd6b...                         Revoir le cours de génie log   MED        completed       -           ",
+        "",
+        "Total: 10 tasks",
+        "  PENDING     : 8",
+        "  IN_PROGRESS : 1",
+        "  COMPLETED   : 1",
+        "  ARCHIVED    : 0",
+        "",
+        "By Priority:",
+        "  LOW       : 2",
+        "  MEDIUM    : 4",
+        "  HIGH      : 2",
+        "  CRITICAL  : 2",
+        "",
+        "Overdue Tasks: 1",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2268
+  }
+}

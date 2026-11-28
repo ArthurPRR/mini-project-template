@@ -1,0 +1,55 @@
+{
+  "seq": 103,
+  "received_at": "2026-11-28T14:21:58.457618+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "EnevdHwZ3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && rm -f tasks.json /tmp/test_overlay2.py && git status --short && git diff --stat"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && rm -f tasks.json /tmp/test_overlay2.py && git status --short && git diff --stat",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M TASK_MANAGER.md",
+        " M task_manager/overlay.py",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/085-pre_agent-q.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/086-end-exit.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/087-start-resume.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/088-pre_agent-Maintenant_j_aimerai_qu_on.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/089-pre_tool-write_file.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/090-post_tool-write_file-success.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/091-pre_tool-write_file.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/092-notify-approval_requested-write_file.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/093-post_tool-write_file-success.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/094-pre_tool-bash.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/095-post_tool-bash-success.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/096-pre_tool-bash.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/097-notify-approval_requested-bash.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/098-post_tool-bash-success.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/099-pre_tool-edit.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/100-pre_tool-bash.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/101-notify-approval_requested-bash.json",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/102-post_tool-edit-success.json",
+        "?? events/b6417121-e55e-a079-3f92-2400ffb31119/",
+        " TASK_MANAGER.md         |  13 +--",
+        " task_manager/overlay.py | 206 +++++++++++++++++++++++++++++++++++++-----------",
+        " 2 files changed, 166 insertions(+), 53 deletions(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 34259
+  }
+}
