@@ -1,0 +1,39 @@
+{
+  "seq": 64,
+  "received_at": "2026-11-28T12:43:16.831900+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "qHQ2hvlrm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/check_xwd.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/check_xwd.py",
+      "returncode": 1,
+      "stderr": [
+        "Traceback (most recent call last):",
+        "  File \"/tmp/check_xwd.py\", line 7, in <module>",
+        "    (header_size, ver, fmt, depth, width, height, xoffset, byte_order,",
+        "    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "    ...<2 lines>...",
+        "     bits_per_rgb, cmap_entries, ncolors, win_w, win_h, win_x, win_y, bdr) = hdr",
+        "     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "ValueError: not enough values to unpack (expected 26, got 25)",
+        ""
+      ],
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 132
+  }
+}

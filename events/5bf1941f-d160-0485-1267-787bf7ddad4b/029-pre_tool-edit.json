@@ -1,0 +1,29 @@
+{
+  "seq": 29,
+  "received_at": "2026-11-28T12:41:35.332511+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "L6QcBmUHN",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "old_string": [
+        "        elif args.command == 'stats':",
+        "            self.handle_stats(args)",
+        "        else:"
+      ],
+      "new_string": [
+        "        elif args.command == 'stats':",
+        "            self.handle_stats(args)",
+        "        elif args.command == 'overlay':",
+        "            self.handle_overlay(args)",
+        "        else:"
+      ]
+    }
+  }
+}

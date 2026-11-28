@@ -1,0 +1,18 @@
+{
+  "seq": 54,
+  "received_at": "2026-11-28T12:42:42.973228+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BEbWgs3MR",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 task.py update 5e428e42-79c0-4514-b359-2bd2b218a578 --status in_progress >/dev/null && (python3 task.py overlay & echo $! > /tmp/ov.pid) && sleep 2 && (command -v import && import -window root /tmp/overlay.png || command -v xwd && xwd -root -out /tmp/overlay.xwd) ; kill $(cat /tmp/ov.pid) 2>/dev/null; ls -la /tmp/overlay.* 2>/dev/null"
+    }
+  }
+}

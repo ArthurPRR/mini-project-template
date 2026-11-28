@@ -1,0 +1,31 @@
+{
+  "seq": 46,
+  "received_at": "2026-11-28T12:42:14.831871+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "CPapgYUjj",
+    "tool_input": {
+      "file_path": "/tmp/test_topmost.py",
+      "content": [
+        "import sys, os",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.overlay import TaskOverlay",
+        "",
+        "ov = TaskOverlay(TaskStorage(\"tasks.json\"))",
+        "ov.root.update()  # map the window so WM hints apply",
+        "print(\"topmost after update:\", ov.root.attributes(\"-topmost\"))",
+        "print(\"all attributes:\", ov.root.attributes())",
+        "ov.root.destroy()",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 59,
+  "received_at": "2026-11-28T12:42:54.577073+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HJ3rA1zw3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "command -v xwdtopnm pnmtopng convert magick 2>/dev/null; python3 -c \"import PIL; print('PIL', PIL.__version__)\" 2>&1 | head -1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "command -v xwdtopnm pnmtopng convert magick 2>/dev/null; python3 -c \"import PIL; print('PIL', PIL.__version__)\" 2>&1 | head -1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Traceback (most recent call last):",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3011
+  }
+}

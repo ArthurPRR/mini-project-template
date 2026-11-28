@@ -1,0 +1,15 @@
+{
+  "seq": 1,
+  "received_at": "2026-11-28T12:36:54.214557+00:00",
+  "hook_event_name": "session_start",
+  "event": {
+    "hook_event_name": "session_start",
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "source": "startup",
+    "agent_name": "default",
+    "model": "mistral-large-4-0"
+  }
+}

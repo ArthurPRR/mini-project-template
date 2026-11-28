@@ -1,0 +1,49 @@
+{
+  "seq": 76,
+  "received_at": "2026-11-28T12:43:34.040793+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "61Vfyeyhv",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "new_string": [
+        "# Show statistics",
+        "python task.py stats",
+        "",
+        "# Launch the always-on-top overlay showing the current task",
+        "python task.py overlay",
+        "```",
+        "",
+        "### Overlay GUI",
+        "",
+        "`python task.py overlay` opens a small window that stays on top of all other",
+        "windows and displays the current task (the one with status `in_progress`):",
+        "title, priority (color-coded), due date and description. The overlay polls",
+        "`tasks.json` every 2 seconds, so it updates automatically when you change a",
+        "task through the CLI. A **✓ Terminer** button marks the displayed task as",
+        "completed. If several tasks are in progress, the most recently updated one is",
+        "shown. The overlay uses tkinter (Python standard library), so it needs a",
+        "display (X11/Wayland) but no extra dependencies."
+      ],
+      "old_string": [
+        "# Show statistics",
+        "python task.py stats",
+        "```"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 300
+  }
+}

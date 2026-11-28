@@ -1,0 +1,34 @@
+{
+  "seq": 78,
+  "received_at": "2026-11-28T12:43:34.245986+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "LZePONOmy",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "new_string": [
+        "├── storage.py            # Data persistence layer",
+        "├── overlay.py            # Always-on-top GUI overlay (tkinter)",
+        "└── cli.py                # Command-line interface"
+      ],
+      "old_string": [
+        "├── storage.py            # Data persistence layer",
+        "└── cli.py                # Command-line interface"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 392
+  }
+}

@@ -10,6 +10,7 @@ A CLI-based task management application built with Python.
 - **Update tasks**: Modify task properties including title, description, priority, status, and due date
 - **Delete tasks**: Remove tasks from the system
 - **Statistics**: View task counts by status, priority, and overdue tasks
+- **Overlay GUI**: Always-on-top window showing the current in-progress task
 - **Data persistence**: Tasks are saved to a JSON file for persistence
 
 ## Installation
@@ -63,7 +64,21 @@ python task.py delete <task-id>  # Will prompt for confirmation
 
 # Show statistics
 python task.py stats
+
+# Launch the always-on-top overlay showing the current task
+python task.py overlay
 ```
+
+### Overlay GUI
+
+`python task.py overlay` opens a small window that stays on top of all other
+windows and displays the current task (the one with status `in_progress`):
+title, priority (color-coded), due date and description. The overlay polls
+`tasks.json` every 2 seconds, so it updates automatically when you change a
+task through the CLI. A **✓ Terminer** button marks the displayed task as
+completed. If several tasks are in progress, the most recently updated one is
+shown. The overlay uses tkinter (Python standard library), so it needs a
+display (X11/Wayland) but no extra dependencies.
 
 ### Alternative Usage
 
@@ -83,6 +98,7 @@ task_manager/
 ├── main.py               # Main application entry point
 ├── models.py             # Data models (Task, TaskStatus, TaskPriority)
 ├── storage.py            # Data persistence layer
+├── overlay.py            # Always-on-top GUI overlay (tkinter)
 └── cli.py                # Command-line interface
 
 task.py                  # Convenience entry point script

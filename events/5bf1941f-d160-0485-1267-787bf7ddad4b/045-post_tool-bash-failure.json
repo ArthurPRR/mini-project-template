@@ -1,0 +1,36 @@
+{
+  "seq": 45,
+  "received_at": "2026-11-28T12:42:12.657776+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eveLpzmC2",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && python3 - <<'EOF'",
+        "import sys, os",
+        "sys.path.insert(0, os.getcwd())",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.overlay import TaskOverlay",
+        "",
+        "ov = TaskOverlay(TaskStorage(\"tasks.json\"))",
+        "ov.root.update()  # mappe la fenêtre",
+        "print(\"topmost after update:\", ov.root.attributes(\"-topmost\"))",
+        "print(\"all attributes:\", ov.root.attributes())",
+        "ov.root.destroy()",
+        "EOF"
+      ]
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "Command denied: 'python3' is not allowed as a standalone command. Do not attempt to run this command.",
+    "tool_error": "Command denied: 'python3' is not allowed as a standalone command. Do not attempt to run this command.",
+    "duration_ms": 66
+  }
+}

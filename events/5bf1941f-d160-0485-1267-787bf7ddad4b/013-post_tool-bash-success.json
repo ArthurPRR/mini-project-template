@@ -1,0 +1,44 @@
+{
+  "seq": 13,
+  "received_at": "2026-11-28T12:40:29.856786+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "e2DziCvXs",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la task_manager/ && cat requirements.txt"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la task_manager/ && cat requirements.txt",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 48",
+        "drwxr-xr-x 3 debian debian  4096 Nov 28 13:38 .",
+        "drwxr-xr-x 6 debian debian  4096 Nov 28 13:39 ..",
+        "-rw-r--r-- 1 debian debian 12466 Nov 28 13:34 cli.py",
+        "-rw-r--r-- 1 debian debian    86 Nov 28 13:34 __init__.py",
+        "-rw-r--r-- 1 debian debian   153 Nov 28 13:34 __main__.py",
+        "-rw-r--r-- 1 debian debian   901 Nov 28 13:34 main.py",
+        "-rw-r--r-- 1 debian debian  3415 Nov 28 13:34 models.py",
+        "drwxr-xr-x 2 debian debian  4096 Nov 28 13:38 __pycache__",
+        "-rw-r--r-- 1 debian debian  3695 Nov 28 13:34 storage.py",
+        "# Task Manager dependencies",
+        "# For now, only standard library is used",
+        "# Add any additional dependencies here as needed",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 203
+  }
+}

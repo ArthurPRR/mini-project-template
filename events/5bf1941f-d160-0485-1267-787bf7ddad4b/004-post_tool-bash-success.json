@@ -1,0 +1,48 @@
+{
+  "seq": 4,
+  "received_at": "2026-11-28T12:36:58.923114+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AURW5cFz8",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la && git log --oneline -3 && git status --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la && git log --oneline -3 && git status --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 48",
+        "drwxr-xr-x 6 debian debian 4096 Nov 28 13:34 .",
+        "drwxr-xr-x 6 debian debian 4096 Nov 28 13:34 ..",
+        "-rw-r--r-- 1 debian debian 1152 Nov 28 13:34 AGENTS.md",
+        "drwxr-xr-x 4 debian debian 4096 Nov 28 13:36 events",
+        "drwxr-xr-x 8 debian debian 4096 Nov 28 13:35 .git",
+        "-rw-r--r-- 1 debian debian  522 Nov 28 13:34 .gitignore",
+        "-rw-r--r-- 1 debian debian 2915 Nov 28 13:34 README.md",
+        "-rw-r--r-- 1 debian debian  118 Nov 28 13:34 requirements.txt",
+        "drwxr-xr-x 2 debian debian 4096 Nov 28 13:34 task_manager",
+        "-rw-r--r-- 1 debian debian 3888 Nov 28 13:34 TASK_MANAGER.md",
+        "-rwxr-xr-x 1 debian debian  328 Nov 28 13:34 task.py",
+        "drwxr-xr-x 3 debian debian 4096 Nov 28 13:34 .vibe",
+        "65e6ef2 feat : task manager first version",
+        "a5851d0 Revise README for project guidelines and deadlines",
+        "ba9eb13 Add project requirements and timeline to README",
+        "?? events/5bf1941f-d160-0485-1267-787bf7ddad4b/",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 118
+  }
+}

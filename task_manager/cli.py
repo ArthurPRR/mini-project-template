@@ -33,6 +33,7 @@ Examples:
   task show <task-id>
   task update <task-id> --status completed
   task delete <task-id>
+  task overlay
 ''')
         )
         
@@ -93,7 +94,10 @@ Examples:
         
         # Status command
         status_parser = subparsers.add_parser('stats', help='Show task statistics')
-        
+
+        # Overlay command
+        subparsers.add_parser('overlay', help='Launch the always-on-top overlay showing the current task')
+
         args = parser.parse_args()
         
         if not args.command:
@@ -113,6 +117,8 @@ Examples:
             self.handle_delete(args)
         elif args.command == 'stats':
             self.handle_stats(args)
+        elif args.command == 'overlay':
+            self.handle_overlay(args)
         else:
             parser.print_help()
     
@@ -323,3 +329,13 @@ Examples:
             print(f"  {priority.value.upper():<10}: {count}")
         
         print(f"\nOverdue Tasks: {overdue_count}")
+
+    def handle_overlay(self, args):
+        """Handle the overlay command: launch the always-on-top GUI window"""
+        try:
+            from .overlay import run_overlay
+        except ImportError as e:
+            print(f"Cannot start the overlay: {e}")
+            print("The overlay requires tkinter (Python standard library with Tk support).")
+            return
+        run_overlay(self.storage.storage_file)

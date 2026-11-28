@@ -1,0 +1,29 @@
+{
+  "seq": 73,
+  "received_at": "2026-11-28T12:43:33.395089+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "XVt18ivVK",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/requirements.txt",
+      "old_string": [
+        "# Task Manager dependencies",
+        "# For now, only standard library is used",
+        "# Add any additional dependencies here as needed"
+      ],
+      "new_string": [
+        "# Task Manager dependencies",
+        "# Only the Python standard library is used.",
+        "# The overlay GUI (task.py overlay) uses tkinter, which ships with Python",
+        "# but requires Tk support installed on the system (e.g. python3-tk).",
+        "# Add any additional dependencies here as needed"
+      ]
+    }
+  }
+}

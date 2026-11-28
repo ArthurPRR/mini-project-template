@@ -1,0 +1,41 @@
+{
+  "seq": 53,
+  "received_at": "2026-11-28T12:42:31.055119+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "7oKecepxX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 task.py --help 2>&1 | tail -8 && echo \"---\" && timeout 3 python3 task.py overlay; echo \"exit code: $? (124 = mainloop lancée puis interrompue par timeout)\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 task.py --help 2>&1 | tail -8 && echo \"---\" && timeout 3 python3 task.py overlay; echo \"exit code: $? (124 = mainloop lancée puis interrompue par timeout)\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  task add \"Call mom\" --priority high --due 2024-01-15",
+        "  task list",
+        "  task list --status completed",
+        "  task list --priority high",
+        "  task show <task-id>",
+        "  task update <task-id> --status completed",
+        "  task delete <task-id>",
+        "  task overlay",
+        "---",
+        "exit code: 124 (124 = mainloop lancée puis interrompue par timeout)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5442
+  }
+}

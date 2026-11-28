@@ -1,0 +1,34 @@
+{
+  "seq": 69,
+  "received_at": "2026-11-28T12:43:24.358050+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1G7kVWgS1",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/check_xwd.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/check_xwd.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "screen 1920x1080 depth=24 bpp=24 byte_order=0 ncolors=256",
+        "overlay background pixels (#1e1e2e) found in top-right region: 720",
+        "most common colors in region: [('#1e1e2e', 720), ('#000000', 79), ('#282828', 73), ('#2a2a2a', 42), ('#292929', 42)]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 94
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "seq": 36,
+  "received_at": "2026-11-28T12:41:39.731166+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pmlpIL1lr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && rm -f tasks.json && python3 task.py add \"Rédiger le rapport GL\" -d \"Chapitre 3 à terminer\" -p high --due 2024-12-01 && python3 task.py add \"Préparer la soutenance\" -p critical && python3 task.py list --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && rm -f tasks.json && python3 task.py add \"Rédiger le rapport GL\" -d \"Chapitre 3 à terminer\" -p high --due 2024-12-01 && python3 task.py add \"Préparer la soutenance\" -p critical && python3 task.py list --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Task added successfully!",
+        "  ID: 5e428e42-79c0-4514-b359-2bd2b218a578",
+        "  Title: Rédiger le rapport GL",
+        "  Priority: high",
+        "  Due: 2024-12-01",
+        "Task added successfully!",
+        "  ID: 10b5813b-1dbc-4cd0-a46e-3661f90a7a3e",
+        "  Title: Préparer la soutenance",
+        "  Priority: critical",
+        "",
+        "ID                                   Title                          Priority   Status          Due         ",
+        "----------------------------------------------------------------------------------------------------",
+        "5e428e42...                         Rédiger le rapport GL          HIG        pending         2024-12-01  ",
+        "10b5813b...                         Préparer la soutenance         CRI        pending         -           ",
+        "",
+        "Total: 2 tasks",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 365
+  }
+}

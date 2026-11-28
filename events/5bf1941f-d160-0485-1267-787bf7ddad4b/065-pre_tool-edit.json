@@ -1,0 +1,29 @@
+{
+  "seq": 65,
+  "received_at": "2026-11-28T12:43:20.163719+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Q4YIlbaDK",
+    "tool_input": {
+      "file_path": "/tmp/check_xwd.py",
+      "old_string": [
+        "(header_size, ver, fmt, depth, width, height, xoffset, byte_order,",
+        " byte_per_pxl_pad, bitmap_unit, bitmap_bit_order, bitmap_pad,",
+        " bpp, bytes_per_line, visual_class, rmask, gmask, bmask,",
+        " bits_per_rgb, cmap_entries, ncolors, win_w, win_h, win_x, win_y, bdr) = hdr"
+      ],
+      "new_string": [
+        "(header_size, ver, fmt, depth, width, height, xoffset, byte_order,",
+        " bitmap_unit, bitmap_bit_order, bitmap_pad,",
+        " bpp, bytes_per_line, visual_class, rmask, gmask, bmask,",
+        " bits_per_rgb, cmap_entries, ncolors, win_w, win_h, win_x, win_y, bdr) = hdr"
+      ]
+    }
+  }
+}

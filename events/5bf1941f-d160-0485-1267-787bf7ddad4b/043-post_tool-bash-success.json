@@ -1,0 +1,48 @@
+{
+  "seq": 43,
+  "received_at": "2026-11-28T12:42:06.322002+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pF61M1DoL",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 /tmp/test_overlay.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 /tmp/test_overlay.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "current task: Préparer la soutenance | count: 2",
+        "title label : Préparer la soutenance",
+        "meta label  : Priorité : Critique | fg: #c62828",
+        "desc label  : ",
+        "count label : +1 autre(s) tâche(s) en cours",
+        "topmost     : 0",
+        "geometry    : 248x156+1652+20",
+        "done btn    : normal",
+        "",
+        "after mark_done -> current: Rédiger le rapport GL | count: 1",
+        "title label : Rédiger le rapport GL",
+        "done btn    : normal",
+        "",
+        "after 2nd mark_done -> title: Aucune tâche en cours 🎉",
+        "done btn    : disabled",
+        "",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1076
+  }
+}

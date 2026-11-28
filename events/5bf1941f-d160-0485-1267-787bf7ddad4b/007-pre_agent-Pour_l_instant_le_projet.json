@@ -1,0 +1,15 @@
+{
+  "seq": 7,
+  "received_at": "2026-11-28T12:40:25.056377+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-2ad55b7b59a184b9a768d0b6e6c87351",
+    "prompt": "Pour l'instant le projet permet de gérer une liste de tâches, j'aimerai ajouter une petite interface graphique qui passe au dessus de tous les autres éléments graphiques et qui affiche la tâche en cours"
+  }
+}

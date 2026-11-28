@@ -1,0 +1,31 @@
+{
+  "seq": 30,
+  "received_at": "2026-11-28T12:41:35.353079+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "NczPywgjk",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "old_string": "        print(f\"\\nOverdue Tasks: {overdue_count}\")",
+      "new_string": [
+        "        print(f\"\\nOverdue Tasks: {overdue_count}\")",
+        "",
+        "    def handle_overlay(self, args):",
+        "        \"\"\"Handle the overlay command: launch the always-on-top GUI window\"\"\"",
+        "        try:",
+        "            from .overlay import run_overlay",
+        "        except ImportError as e:",
+        "            print(f\"Cannot start the overlay: {e}\")",
+        "            print(\"The overlay requires tkinter (Python standard library with Tk support).\")",
+        "            return",
+        "        run_overlay(self.storage.storage_file)"
+      ]
+    }
+  }
+}
