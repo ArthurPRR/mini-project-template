@@ -1,0 +1,46 @@
+{
+  "seq": 318,
+  "received_at": "2026-11-28T14:49:59.330222+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "dqawYd5u3",
+    "tool_input": {
+      "file_path": "/tmp/test_render4.py",
+      "content": [
+        "import tkinter as tk, subprocess, time, struct",
+        "",
+        "root = tk.Tk()",
+        "root.geometry(\"260x120+500+400\")",
+        "root.configure(bg=\"#000000\")",
+        "tk.Label(root, text=\"AB\", bg=\"#000000\", fg=\"#ffffff\", font=(\"dejavu sans\", 24)).place(x=10, y=5)",
+        "tk.Label(root, text=\"▶✓✕●▸▾○\", bg=\"#000000\", fg=\"#ff0000\", font=(\"dejavu sans\", 24)).place(x=10, y=50)",
+        "root.update()",
+        "print(\"window at:\", root.winfo_rootx(), root.winfo_rooty(), root.winfo_width(), root.winfo_height())",
+        "time.sleep(0.6)",
+        "subprocess.run([\"xwd\", \"-root\", \"-out\", \"/tmp/font4.xwd\"], check=True)",
+        "root.destroy()",
+        "",
+        "data = open(\"/tmp/font4.xwd\", \"rb\").read()",
+        "hdr = struct.unpack(\">25I\", data[:100])",
+        "(hs, ver, fmt, depth, W, H, xo, bo, bu, bbo, bp, bpp, bpl,",
+        " vc, rmask, gmask, bmask, bprgb, cmap, ncolors, *_r) = hdr",
+        "off = hs + ncolors * 12",
+        "def px(a, b):",
+        "    row = off + b * bpl",
+        "    (v,) = struct.unpack(\"<I\", data[row + a * 3: row + a * 3 + 4].ljust(4, b\"\\0\"))",
+        "    return ((v & rmask) >> 16, (v & gmask) >> 8, v & bmask)",
+        "white = [(x, y) for y in range(H) for x in range(W) if px(x, y) == (255, 255, 255)]",
+        "red = [(x, y) for y in range(H) for x in range(W) if px(x, y) == (255, 0, 0)]",
+        "print(\"white px:\", len(white), \"bbox:\", (min(p[0] for p in white), min(p[1] for p in white), max(p[0] for p in white), max(p[1] for p in white)) if white else None)",
+        "print(\"red px:\", len(red), \"bbox:\", (min(p[0] for p in red), min(p[1] for p in red), max(p[0] for p in red), max(p[1] for p in red)) if red else None)",
+        ""
+      ]
+    }
+  }
+}

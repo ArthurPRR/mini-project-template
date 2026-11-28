@@ -1,0 +1,44 @@
+{
+  "seq": 164,
+  "received_at": "2026-11-28T14:33:15.848400+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "R1WMLBBgF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/reset_and_visual.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/reset_and_visual.py",
+      "returncode": 1,
+      "stderr": [
+        "Traceback (most recent call last):",
+        "  File \"/tmp/reset_and_visual.py\", line 29, in <module>",
+        "    w, h, x, y = int(nums[1]), int(nums[2]), int(nums[3]), int(nums[4])",
+        "                                                               ~~~~^^^",
+        "IndexError: list index out of range",
+        ""
+      ],
+      "stdout": [
+        "header : Corriger le bug de login",
+        "badge  : CRITIQUE bg: #f38ba8",
+        "stripe : #f38ba8",
+        "toggle : 'CHOISIR UNE TÂCHE (9)  ▾'",
+        "list   : [' ▶ [C] Corriger le bug de login', ' ▶ [C] Préparer les slides de soutenance', \" ▶ [H] Réunion d'équipe à 10h\"] ...",
+        "buttons: #89b4fa #a6e3a1",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2415
+  }
+}

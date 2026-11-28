@@ -1,0 +1,44 @@
+{
+  "seq": 157,
+  "received_at": "2026-11-28T14:32:09.405746+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4Px6oO4lX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_overlay5.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_overlay5.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "header : Corriger le bug de login",
+        "badge  : CRITIQUE bg: #f38ba8",
+        "stripe : #f38ba8 (high -> #fab387)",
+        "toggle : 'CHOISIR UNE TÂCHE (9)  ▸' | visible: False",
+        "toggle : 'CHOISIR UNE TÂCHE (9)  ▾' | visible: True",
+        "list[0:3]: [' ▶ [C] Corriger le bug de login', ' ▶ [C] Préparer les slides de soutenance', \" ▶ [H] Réunion d'équipe à 10h\"]",
+        "priority desc: True",
+        "selection preserved: True",
+        "start btn bg: #89b4fa | done btn bg: #a6e3a1",
+        "geometry: 352x305+1548+20",
+        "stripe pixel: ('0xf3', '0x8b', '0xa8') (expect fab387)",
+        "card pixel  : ('0x1e', '0x1e', '0x2e') (expect 1e1e2e)",
+        "VISUAL MISMATCH",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2661
+  }
+}

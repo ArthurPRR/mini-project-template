@@ -1,0 +1,29 @@
+{
+  "seq": 177,
+  "received_at": "2026-11-28T14:34:25.553548+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ReM5E01Nf",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "old_string": [
+        "it completed). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the",
+        "list (it starts collapsed); the current task is marked ▶ and preselected when",
+        "nothing else is selected. The overlay polls"
+      ],
+      "new_string": [
+        "it completed). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the",
+        "list (it starts collapsed); the current task is marked ▶ and preselected when",
+        "nothing else is selected. Visually it is a dark floating card (Catppuccin",
+        "Mocha palette) with a left accent stripe and a badge colored by the current",
+        "task's priority, and flat colored action buttons. The overlay polls"
+      ]
+    }
+  }
+}

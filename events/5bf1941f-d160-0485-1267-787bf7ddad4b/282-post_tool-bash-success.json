@@ -1,0 +1,41 @@
+{
+  "seq": 282,
+  "received_at": "2026-11-28T14:47:32.285091+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "8Kn110Lib",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_fonts.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_fonts.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "non-ASCII chars used: Â(U+00C2) É(U+00C9) â(U+00E2) é(U+00E9) •(U+2022) …(U+2026) ▶(U+25B6) ▸(U+25B8) ▾(U+25BE) ○(U+25CB) ●(U+25CF) ✓(U+2713) ✕(U+2715)",
+        "NOT covered by DejaVu Sans: none",
+        "resolved font: TkDefaultFont",
+        "title label family: fixed",
+        "caption: '● TÂCHE EN COURS'",
+        "toggle : 'CHOISIR UNE TÂCHE (9)  ▸'",
+        "start btn: '▶ En cours' | done btn: '✓ Terminer' | close: '✕'",
+        "list item 0: ' ▶ [C] Corriger le bug de login'",
+        "empty-state text check: True",
+        "CHECK FAILED",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1340
+  }
+}

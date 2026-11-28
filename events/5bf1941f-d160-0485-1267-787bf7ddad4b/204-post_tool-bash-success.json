@@ -1,0 +1,33 @@
+{
+  "seq": 204,
+  "received_at": "2026-11-28T14:37:27.364437+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "aEcGDF9xu",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_xshape.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_xshape.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "corner: ('0x9a', '0x6d', '0x48') center: ('0x1e', '0x1e', '0x2e')",
+        "ROUNDED OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2121
+  }
+}

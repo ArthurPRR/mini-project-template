@@ -1,0 +1,32 @@
+{
+  "seq": 247,
+  "received_at": "2026-11-28T14:42:44.553253+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HU7ZvQZCy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && timeout 2 python3 task.py overlay; echo \"overlay exit: $? (124 = OK)\"; rm -f /tmp/test_overlay6.py /tmp/debug_shape.py /tmp/debug_scroll.py /tmp/test_xshape.py /tmp/test_xshape2.py /tmp/shape.xwd /tmp/ov_collapsed.xwd /tmp/ov_expanded.xwd"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && timeout 2 python3 task.py overlay; echo \"overlay exit: $? (124 = OK)\"; rm -f /tmp/test_overlay6.py /tmp/debug_shape.py /tmp/debug_scroll.py /tmp/test_xshape.py /tmp/test_xshape2.py /tmp/shape.xwd /tmp/ov_collapsed.xwd /tmp/ov_expanded.xwd",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "overlay exit: 124 (124 = OK)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 16032
+  }
+}

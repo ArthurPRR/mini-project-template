@@ -1,0 +1,33 @@
+{
+  "seq": 265,
+  "received_at": "2026-11-28T14:47:01.502630+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "XL4NsukpJ",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": "    # --- rounded card plumbing (X11/XShape) ---",
+      "new_string": [
+        "    def _resolve_font(self) -> str:",
+        "        \"\"\"Pick an installed font family that covers the overlay's glyphs.\"\"\"",
+        "        import tkinter.font as tkfont",
+        "        try:",
+        "            families = set(tkfont.families(self.root))",
+        "        except Exception:",
+        "            return FONT",
+        "        for fam in PREFERRED_FONTS:",
+        "            if fam in families:",
+        "                return fam",
+        "        return \"TkDefaultFont\"",
+        "",
+        "    # --- rounded card plumbing (X11/XShape) ---"
+      ]
+    }
+  }
+}

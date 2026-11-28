@@ -1,0 +1,42 @@
+{
+  "seq": 262,
+  "received_at": "2026-11-28T14:46:37.000371+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xQ5qvfqel",
+    "tool_input": {
+      "timeout": 120,
+      "command": "for cp in 25CF 25CB 25B8 25BE 25B6 2713 2715 2022 2026 00D7 23F1; do n=$(fc-list \":charset=$cp\" family 2>/dev/null | grep -ci \"dejavu sans\"); echo \"U+$cp DejaVuSans=$n\"; done"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "for cp in 25CF 25CB 25B8 25BE 25B6 2713 2715 2022 2026 00D7 23F1; do n=$(fc-list \":charset=$cp\" family 2>/dev/null | grep -ci \"dejavu sans\"); echo \"U+$cp DejaVuSans=$n\"; done",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "U+25CF DejaVuSans=3",
+        "U+25CB DejaVuSans=3",
+        "U+25B8 DejaVuSans=3",
+        "U+25BE DejaVuSans=3",
+        "U+25B6 DejaVuSans=3",
+        "U+2713 DejaVuSans=3",
+        "U+2715 DejaVuSans=3",
+        "U+2022 DejaVuSans=3",
+        "U+2026 DejaVuSans=4",
+        "U+00D7 DejaVuSans=4",
+        "U+23F1 DejaVuSans=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 7200
+  }
+}

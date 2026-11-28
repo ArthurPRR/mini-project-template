@@ -1,0 +1,15 @@
+{
+  "seq": 250,
+  "received_at": "2026-11-28T14:44:29.685991+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3abb697a13ddfe75ca87a39a9002cf7a",
+    "prompt": "Des éléments visuels ne sont pas bien affichés : la fermeture en haut à droite, l'élément avant tache en cours en haut à gauche, la flèche à la fin de Choisir une tache et les éléments avant en cours et terminer"
+  }
+}

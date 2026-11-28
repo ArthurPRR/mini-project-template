@@ -1,0 +1,18 @@
+{
+  "seq": 251,
+  "received_at": "2026-11-28T14:44:57.645815+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0j1pNBbxZ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "fc-list 2>/dev/null | head -20; echo \"---\"; for cp in 23F1 2715 25B8 25BE 25B6 2713 25CB 2022 2026 00D7 25CF; do f=$(fc-list \":charset=$cp\" family 2>/dev/null | sort -u | tr '\\n' ',' | head -c 120); echo \"U+$cp -> ${f:-AUCUNE}\"; done"
+    }
+  }
+}

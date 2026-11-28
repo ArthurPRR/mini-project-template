@@ -1,0 +1,23 @@
+{
+  "seq": 248,
+  "received_at": "2026-11-28T14:42:51.035238+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-4f29c370198c69436d87cecf66b3f966",
+    "response_text": [
+      "Les deux demandes sont faites dans `task_manager/overlay.py` :",
+      "",
+      "**1. Rendu arrondi / flottant** — Sur X11, la fenêtre est maintenant une **vraie carte sans bordure aux coins arrondis** (rayon 14 px) : `overrideredirect` + masque de forme via l'extension **XShape** (libXext en ctypes, aucune dépendance Python ajoutée). Le contenu est dessiné sur un `Canvas` (rectangle arrondi rempli + liseré subtil), la fenêtre se **déplace par glisser-déposer** (il n'y a plus de barre de titre), et le masque est réappliqué à chaque redimensionnement (dépliage de la liste). Si X11/XShape est indisponible, repli automatique sur une fenêtre classique. Vérifié par captures d'écran analysées en pixels : coin transparent (bureau visible) et carte correcte, **avant et après** dépliage de la liste.",
+      "",
+      "**2. Bug du scroll au refresh** — La cause : à chaque poll, le `see()` de la sélection faisait remonter la liste. Corrigé : on restaure le `yview` après reconstruction de la liste, et on ne scroll vers la sélection que si celle-ci a *changé* et est hors vue. Test : scroll en bas `(0.333, 1.0)` → deux refresh → identique. La sélection utilisateur reste elle aussi préservée.",
+      "",
+      "Lancement réel `python3 task.py overlay` toujours OK. Doc mise à jour dans `TASK_MANAGER.md`."
+    ]
+  }
+}

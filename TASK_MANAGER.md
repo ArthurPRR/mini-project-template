@@ -80,7 +80,13 @@ sorted by decreasing priority) lets you pick any task and act on it with two
 buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark
 it completed). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the
 list (it starts collapsed); the current task is marked ▶ and preselected when
-nothing else is selected. The overlay polls
+nothing else is selected. Visually it is a dark floating card (Catppuccin
+Mocha palette) with **rounded corners** (XShape on X11, normal window
+otherwise), a left accent stripe and a badge colored by the current task's
+priority, and flat colored action buttons; the card can be moved by dragging
+it. The overlay uses a font that covers its symbol glyphs (▶ ✓ ✕ ▸ ▾ ○ ●),
+falling back to DejaVu Sans, which it registers with the X server if needed.
+The overlay polls
 `tasks.json` every 2 seconds, so it updates automatically when you change a
 task through the CLI. The overlay uses tkinter (Python standard library), so
 it needs a display (X11/Wayland) but no extra dependencies.

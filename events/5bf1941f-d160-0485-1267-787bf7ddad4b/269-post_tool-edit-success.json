@@ -1,0 +1,32 @@
+{
+  "seq": 269,
+  "received_at": "2026-11-28T14:47:02.299067+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "llqLnenaV",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "new_string": [
+        "# TkDefaultFont may resolve to a font without the symbol glyphs used by the",
+        "# overlay (▶ ✓ ✕ ▸ ▾ ○ ● …, e.g. Helvetica). DejaVu Sans covers them all.",
+        "PREFERRED_FONTS = (\"DejaVu Sans\", \"Noto Sans\", \"Liberation Sans\", \"Arial\")",
+        "FONT = PREFERRED_FONTS[0]"
+      ],
+      "old_string": "FONT = \"TkDefaultFont\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 408
+  }
+}

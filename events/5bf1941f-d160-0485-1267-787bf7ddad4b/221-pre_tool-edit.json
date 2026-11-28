@@ -1,0 +1,57 @@
+{
+  "seq": 221,
+  "received_at": "2026-11-28T14:40:12.145906+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Zorhf5F1z",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "        yview = self.listbox.yview()",
+        "        self.listed_tasks = get_open_tasks(self.storage)",
+        "        self.listbox.delete(0, tk.END)",
+        "        for t in self.listed_tasks:",
+        "            self.listbox.insert(tk.END, self._format_item(t))",
+        "        self.listbox.yview_moveto(yview[0])",
+        "",
+        "        ids = [t.id for t in self.listed_tasks]",
+        "        if self.selected_id not in ids:",
+        "            self.selected_id = task.id if task is not None and task.id in ids else None",
+        "        if self.selected_id:",
+        "            index = ids.index(self.selected_id)",
+        "            self.listbox.selection_clear(0, tk.END)",
+        "            self.listbox.selection_set(index)",
+        "            self.listbox.see(index)",
+        "        else:",
+        "            self.listbox.selection_clear(0, tk.END)"
+      ],
+      "new_string": [
+        "        yview = self.listbox.yview()",
+        "        self.listed_tasks = get_open_tasks(self.storage)",
+        "        self.listbox.delete(0, tk.END)",
+        "        for t in self.listed_tasks:",
+        "            self.listbox.insert(tk.END, self._format_item(t))",
+        "        self.listbox.yview_moveto(yview[0])  # keep the scroll position across refreshes",
+        "",
+        "        ids = [t.id for t in self.listed_tasks]",
+        "        if self.selected_id not in ids:",
+        "            self.selected_id = task.id if task is not None and task.id in ids else None",
+        "        if self.selected_id:",
+        "            index = ids.index(self.selected_id)",
+        "            self.listbox.selection_clear(0, tk.END)",
+        "            self.listbox.selection_set(index)",
+        "            # only scroll if the selection is actually out of view",
+        "            if self.listbox.bbox(index) is None:",
+        "                self.listbox.see(index)",
+        "        else:",
+        "            self.listbox.selection_clear(0, tk.END)"
+      ]
+    }
+  }
+}

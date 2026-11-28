@@ -1,0 +1,34 @@
+{
+  "seq": 236,
+  "received_at": "2026-11-28T14:42:06.802826+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "qE1wR5Xf2",
+    "tool_input": {
+      "file_path": "/tmp/test_overlay6.py",
+      "old_string": [
+        "# expand list -> window grows, shape must be reapplied",
+        "ov.toggle_list()",
+        "ov.root.update()",
+        "time.sleep(0.4)",
+        "shoot(\"/tmp/ov_expanded.xwd\")"
+      ],
+      "new_string": [
+        "# expand list -> window grows, shape must be reapplied",
+        "ov.toggle_list()",
+        "ov.root.update()",
+        "time.sleep(0.4)",
+        "ov.root.update()  # let the final ConfigureNotify + after_idle run (mainloop does this continuously)",
+        "time.sleep(0.2)",
+        "ov.root.update()",
+        "shoot(\"/tmp/ov_expanded.xwd\")"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "seq": 304,
+  "received_at": "2026-11-28T14:49:14.793898+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "rv5flTYOc",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /usr/share/fonts/truetype/dejavu/ | head -5; mkfontscale /usr/share/fonts/truetype/dejavu; echo \"mkfontscale rc=$?\"; ls -la /usr/share/fonts/truetype/dejavu/fonts.scale 2>/dev/null || echo \"no fonts.scale (not writable)\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /usr/share/fonts/truetype/dejavu/ | head -5; mkfontscale /usr/share/fonts/truetype/dejavu; echo \"mkfontscale rc=$?\"; ls -la /usr/share/fonts/truetype/dejavu/fonts.scale 2>/dev/null || echo \"no fonts.scale (not writable)\"",
+      "returncode": 0,
+      "stderr": [
+        "/usr/share/fonts/truetype/dejavu/fonts.scale: fopen(w): Permission denied",
+        ""
+      ],
+      "stdout": [
+        "total 10044",
+        "drwxr-xr-x  2 root root   4096 Jul 11  2023 .",
+        "drwxr-xr-x 16 root root   4096 Jan 19  2026 ..",
+        "-rw-r--r--  1 root root 577192 Mar 10  2023 DejaVuMathTeXGyre.ttf",
+        "-rw-r--r--  1 root root 645600 Mar 10  2023 DejaVuSans-BoldOblique.ttf",
+        "mkfontscale rc=0",
+        "no fonts.scale (not writable)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1391
+  }
+}

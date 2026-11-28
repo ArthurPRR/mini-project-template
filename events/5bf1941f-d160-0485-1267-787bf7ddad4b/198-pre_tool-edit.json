@@ -1,0 +1,29 @@
+{
+  "seq": 198,
+  "received_at": "2026-11-28T14:37:20.859899+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "QWJ68WGPL",
+    "tool_input": {
+      "file_path": "/tmp/test_xshape.py",
+      "old_string": [
+        "xext.XShapeCombineMask.argtypes = [c_void_p, c_ulong, c_int, c_int, c_int, c_ulong, c_int]",
+        "",
+        "ShapeBounding, ShapeSet = 0, 0"
+      ],
+      "new_string": [
+        "xext.XShapeCombineMask.argtypes = [c_void_p, c_ulong, c_int, c_int, c_int, c_ulong, c_int]",
+        "x11.XQueryTree.argtypes = [c_void_p, c_ulong, ctypes.POINTER(c_ulong), ctypes.POINTER(c_ulong), ctypes.POINTER(ctypes.POINTER(c_ulong)), ctypes.POINTER(c_uint)]",
+        "x11.XQueryTree.restype = c_int",
+        "",
+        "ShapeBounding, ShapeSet = 0, 0"
+      ]
+    }
+  }
+}

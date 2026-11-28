@@ -1,0 +1,15 @@
+{
+  "seq": 145,
+  "received_at": "2026-11-28T14:30:10.217037+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-6f6279789dc37a4972e0b8e41e93d00b",
+    "prompt": "J'aimerai améliorer visuellement l'overlay stp, je ne le trouve pas très brau"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "seq": 218,
+  "received_at": "2026-11-28T14:39:51.003817+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "MRFsb7ARW",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/debug_shape.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/debug_shape.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  _apply_shape ok | rounded: True | win: 378 x 265",
+        "  _apply_shape ok | rounded: True | win: 351 x 220",
+        "after init: rounded = True",
+        "  _apply_shape ok | rounded: True | win: 351 x 220",
+        "after toggle: rounded = True | overrideredirect: True | win: 351 x 312",
+        "  _apply_shape ok | rounded: True | win: 351 x 312",
+        "after manual re-apply: rounded = True",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1602
+  }
+}

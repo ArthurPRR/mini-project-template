@@ -1,0 +1,56 @@
+{
+  "seq": 216,
+  "received_at": "2026-11-28T14:39:46.806122+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "LMAn5SOBH",
+    "tool_input": {
+      "file_path": "/tmp/debug_shape.py",
+      "content": [
+        "import sys, os, time, traceback",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "from task_manager.storage import TaskStorage",
+        "import task_manager.overlay as ovmod",
+        "",
+        "orig = ovmod.TaskOverlay._apply_shape",
+        "def traced(self):",
+        "    try:",
+        "        orig(self)",
+        "        print(\"  _apply_shape ok | rounded:\", self.rounded, \"| win:\", self.root.winfo_width(), \"x\", self.root.winfo_height())",
+        "    except Exception:",
+        "        traceback.print_exc()",
+        "ovmod.TaskOverlay._apply_shape = traced",
+        "",
+        "ov = ovmod.TaskOverlay(TaskStorage(\"tasks.json\"))",
+        "ov.root.update()",
+        "time.sleep(0.3)",
+        "print(\"after init: rounded =\", ov.rounded)",
+        "ov.toggle_list()",
+        "ov.root.update()",
+        "time.sleep(0.3)",
+        "print(\"after toggle: rounded =\", ov.rounded, \"| overrideredirect:\", bool(ov.root.overrideredirect()),",
+        "      \"| win:\", ov.root.winfo_width(), \"x\", ov.root.winfo_height())",
+        "# force re-apply now that size is final",
+        "ov._apply_shape()",
+        "print(\"after manual re-apply: rounded =\", ov.rounded)",
+        "ov.root.destroy()",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 1022,
+      "file_existed": false,
+      "path": "/tmp/debug_shape.py"
+    },
+    "tool_error": null,
+    "duration_ms": 3709
+  }
+}

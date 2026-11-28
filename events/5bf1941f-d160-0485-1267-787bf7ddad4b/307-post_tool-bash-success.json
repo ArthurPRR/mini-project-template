@@ -1,0 +1,34 @@
+{
+  "seq": 307,
+  "received_at": "2026-11-28T14:49:23.015143+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "yCrni4Zgf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "mkdir -p ~/.fonts && cp /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ~/.fonts/ && mkfontscale ~/.fonts && mkfontdir ~/.fonts && xset fp+ ~/.fonts && xset fp rehash && xlsfonts | grep -i \"dejavu sans\" | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "mkdir -p ~/.fonts && cp /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ~/.fonts/ && mkfontscale ~/.fonts && mkfontdir ~/.fonts && xset fp+ ~/.fonts && xset fp rehash && xlsfonts | grep -i \"dejavu sans\" | head -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "-misc-dejavu sans-bold-r-normal--0-0-0-0-p-0-adobe-standard",
+        "-misc-dejavu sans-bold-r-normal--0-0-0-0-p-0-ascii-0",
+        "-misc-dejavu sans-bold-r-normal--0-0-0-0-p-0-ibm-cp437",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2366
+  }
+}

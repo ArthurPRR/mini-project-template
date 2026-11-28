@@ -1,0 +1,38 @@
+{
+  "seq": 202,
+  "received_at": "2026-11-28T14:37:22.588739+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "pBb3q2Rk1",
+    "tool_input": {
+      "file_path": "/tmp/test_xshape.py",
+      "new_string": [
+        "dpy = x11.XOpenDisplay(None)",
+        "inner = ctypes.c_ulong(root.winfo_id())",
+        "root_ret, parent_ret, children, nchildren = c_ulong(), c_ulong(), ctypes.POINTER(c_ulong)(), c_uint()",
+        "x11.XQueryTree(dpy, inner, ctypes.byref(root_ret), ctypes.byref(parent_ret), ctypes.byref(children), ctypes.byref(nchildren))",
+        "win = parent_ret if parent_ret.value != root_ret.value else inner  # shape the visible toplevel",
+        "w, h, r = root.winfo_width(), root.winfo_height(), 16"
+      ],
+      "old_string": [
+        "dpy = x11.XOpenDisplay(None)",
+        "win = ctypes.c_ulong(root.winfo_id())",
+        "w, h, r = root.winfo_width(), root.winfo_height(), 16"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/tmp/test_xshape.py",
+      "lines_changed": 6,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 1471
+  }
+}

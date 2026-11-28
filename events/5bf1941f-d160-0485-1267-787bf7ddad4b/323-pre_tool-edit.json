@@ -1,0 +1,31 @@
+{
+  "seq": 323,
+  "received_at": "2026-11-28T14:50:28.820125+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "3CjySr6Ra",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "# TkDefaultFont may resolve to a font without the symbol glyphs used by the",
+        "# overlay (▶ ✓ ✕ ▸ ▾ ○ ● …, e.g. Helvetica). DejaVu Sans covers them all.",
+        "PREFERRED_FONTS = (\"DejaVu Sans\", \"Noto Sans\", \"Liberation Sans\", \"Arial\")",
+        "FONT = PREFERRED_FONTS[0]"
+      ],
+      "new_string": [
+        "# TkDefaultFont may resolve to a font without the symbol glyphs used by the",
+        "# overlay (▶ ✓ ✕ ▸ ▾ ○ ● …, e.g. Helvetica on minimal X servers).",
+        "# DejaVu Sans covers them all; on core-X-font systems its family name is",
+        "# lowercased (\"dejavu sans\"), hence the case-insensitive lookup below.",
+        "PREFERRED_FONTS = (\"DejaVu Sans\", \"Noto Sans\", \"Liberation Sans\", \"Arial\")",
+        "FONT = PREFERRED_FONTS[0]"
+      ]
+    }
+  }
+}

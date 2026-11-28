@@ -1,0 +1,63 @@
+{
+  "seq": 253,
+  "received_at": "2026-11-28T14:45:20.641257+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0j1pNBbxZ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "fc-list 2>/dev/null | head -20; echo \"---\"; for cp in 23F1 2715 25B8 25BE 25B6 2713 25CB 2022 2026 00D7 25CF; do f=$(fc-list \":charset=$cp\" family 2>/dev/null | sort -u | tr '\\n' ',' | head -c 120); echo \"U+$cp -> ${f:-AUCUNE}\"; done"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "fc-list 2>/dev/null | head -20; echo \"---\"; for cp in 23F1 2715 25B8 25BE 25B6 2713 25CB 2022 2026 00D7 25CF; do f=$(fc-list \":charset=$cp\" family 2>/dev/null | sort -u | tr '\\n' ',' | head -c 120); echo \"U+$cp -> ${f:-AUCUNE}\"; done",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/usr/share/fonts/truetype/lato/Lato-Medium.ttf: Lato,Lato Medium:style=Medium,Regular",
+        "/usr/share/fonts/truetype/lato/Lato-SemiboldItalic.ttf: Lato,Lato Semibold:style=Semibold Italic,Italic",
+        "/usr/share/texmf/fonts/opentype/public/lm/lmmonolt10-oblique.otf: Latin Modern Mono Light,LM Mono Light 10:style=10 Oblique,Italic",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf: DejaVu Serif:style=Bold",
+        "/usr/share/fonts/opentype/urw-base35/URWBookman-LightItalic.otf: URW Bookman:style=Light Italic",
+        "/usr/share/texmf/fonts/opentype/public/lm/lmmono10-italic.otf: Latin Modern Mono,LM Mono 10:style=10 Italic,Italic",
+        "/usr/share/fonts/opentype/urw-base35/URWBookman-Light.otf: URW Bookman:style=Light",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf: DejaVu Sans Mono:style=Book",
+        "/usr/share/fonts/type1/texlive-fonts-recommended/putb8a.pfb: Utopia:style=Bold",
+        "/usr/share/fonts/truetype/liberation2/LiberationMono-Bold.ttf: Liberation Mono:style=Bold",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Oblique.ttf: DejaVu Sans,DejaVu Sans Condensed:style=Condensed Oblique,Oblique",
+        "/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrebonum-bold.otf: TeX Gyre Bonum:style=Bold",
+        "/usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf: Latin Modern Roman,LM Roman 10:style=10 Bold,Bold",
+        "/usr/share/texmf/fonts/opentype/public/lm/lmroman7-italic.otf: Latin Modern Roman,LM Roman 7:style=7 Italic,Italic",
+        "/usr/share/fonts/truetype/lato/Lato-LightItalic.ttf: Lato,Lato Light:style=Light Italic,Italic",
+        "/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Italic.otf: Nimbus Mono PS:style=Italic",
+        "/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf: Noto Sans Mono:style=Regular",
+        "/usr/share/fonts/X11/Type1/c0649bt_.pfb: Bitstream Charter:style=Italic",
+        "/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-italic.otf: TeX Gyre Cursor:style=Italic",
+        "/usr/share/fonts/opentype/urw-base35/P052-Italic.otf: P052:style=Italic",
+        "---",
+        "U+23F1 -> Noto Color Emoji,Symbola,",
+        "U+2715 -> D050000L,DejaVu Sans,DejaVu Sans,DejaVu Sans Condensed,DejaVu Sans Mono,Symbola,",
+        "U+25B8 -> DejaVu Sans,DejaVu Sans,DejaVu Sans Condensed,DejaVu Sans Mono,DejaVu Serif,DejaVu Serif,DejaVu Serif Condensed,Noto San",
+        "U+25BE -> DejaVu Sans,DejaVu Sans,DejaVu Sans Condensed,DejaVu Sans Mono,DejaVu Serif,DejaVu Serif,DejaVu Serif Condensed,Noto San",
+        "U+25B6 -> DejaVu Math TeX Gyre,DejaVu Sans,DejaVu Sans,DejaVu Sans Condensed,DejaVu Sans Mono,DejaVu Serif,DejaVu Serif,DejaVu Ser",
+        "U+2713 -> D050000L,DejaVu Math TeX Gyre,DejaVu Sans,DejaVu Sans,DejaVu Sans Condensed,DejaVu Sans Mono,Latin Modern Math,MathJax_A",
+        "U+25CB -> C059,Cantarell,Cantarell,Cantarell Extra Bold,Cantarell,Cantarell Light,Cantarell,Cantarell Thin,DejaVu Math TeX Gyre,De",
+        "U+2022 -> Bitstream Charter,C059,Cantarell,Cantarell,Cantarell Extra Bold,Cantarell,Cantarell Light,Cantarell,Cantarell Thin,Couri",
+        "U+2026 -> Bitstream Charter,C059,Cantarell,Cantarell,Cantarell Extra Bold,Cantarell,Cantarell Light,Cantarell,Cantarell Thin,Couri",
+        "U+00D7 -> Bitstream Charter,C059,Cantarell,Cantarell,Cantarell Extra Bold,Cantarell,Cantarell Light,Cantarell,Cantarell Thin,Couri",
+        "U+25CF -> C059,Cantarell,Cantarell,Cantarell Extra Bold,Cantarell,Cantarell Light,Cantarell,Cantarell Thin,D050000L,DejaVu Math Te",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 22683
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "seq": 293,
+  "received_at": "2026-11-28T14:48:39.825090+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "jNo31X6GB",
+    "tool_input": {
+      "file_path": "/tmp/test_render.py",
+      "content": [
+        "import tkinter as tk, subprocess, time, struct",
+        "",
+        "root = tk.Tk()",
+        "root.geometry(\"200x120+500+400\")",
+        "root.configure(bg=\"#000000\")",
+        "for i, fam in enumerate((\"DejaVu Sans\", \"fixed\", \"helvetica\")):",
+        "    tk.Label(root, text=\"▶✓✕●\", bg=\"#000000\", fg=\"#ffffff\",",
+        "             font=(fam, 24)).place(x=10, y=5 + i * 38)",
+        "root.update()",
+        "time.sleep(0.5)",
+        "subprocess.run([\"xwd\", \"-root\", \"-out\", \"/tmp/font.xwd\"], check=True)",
+        "root.destroy()",
+        "",
+        "data = open(\"/tmp/font.xwd\", \"rb\").read()",
+        "hdr = struct.unpack(\">25I\", data[:100])",
+        "(hs, ver, fmt, depth, W, H, xo, bo, bu, bbo, bp, bpp, bpl,",
+        " vc, rmask, gmask, bmask, bprgb, cmap, ncolors, *_r) = hdr",
+        "off = hs + ncolors * 12",
+        "def px(a, b):",
+        "    row = off + b * bpl",
+        "    (v,) = struct.unpack(\"<I\", data[row + a * 3: row + a * 3 + 4].ljust(4, b\"\\0\"))",
+        "    return ((v & rmask) >> 16, (v & gmask) >> 8, v & bmask)",
+        "",
+        "for i, fam in enumerate((\"DejaVu Sans\", \"fixed\", \"helvetica\")):",
+        "    y0 = 405 + i * 38",
+        "    lit = sum(1 for yy in range(y0, y0 + 30) for xx in range(510, 650) if px(xx, yy) == (255, 255, 255))",
+        "    print(f\"{fam}: white pixels in row = {lit}\")",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 1074,
+      "file_existed": false,
+      "path": "/tmp/test_render.py"
+    },
+    "tool_error": null,
+    "duration_ms": 3370
+  }
+}

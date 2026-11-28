@@ -1,0 +1,63 @@
+{
+  "seq": 329,
+  "received_at": "2026-11-28T14:50:38.117065+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "1vRdAprNX",
+    "tool_input": {
+      "file_path": "/tmp/test_font5.py",
+      "content": [
+        "import sys, os, subprocess",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "",
+        "# simulate fresh X server font path",
+        "subprocess.run([\"xset\", \"fp-\", os.path.expanduser(\"~/.fonts\")], capture_output=True)",
+        "subprocess.run([\"xset\", \"fp\", \"rehash\"], capture_output=True)",
+        "",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.overlay import TaskOverlay",
+        "import tkinter.font as tkfont",
+        "",
+        "ov = TaskOverlay(TaskStorage(\"tasks.json\"))",
+        "ov.root.update_idletasks()",
+        "print(\"resolved font:\", ov.font)",
+        "f = tkfont.Font(family=ov.font, size=12)",
+        "print(\"family actual:\", f.actual(\"family\"), \"| measure '▶✓✕▸▾○●•…':\", f.measure(\"▶✓✕▸▾○●•…\"))",
+        "",
+        "# regression: rounded, toggle, scroll, selection",
+        "print(\"rounded:\", ov.rounded)",
+        "ov.toggle_list(); ov.root.update_idletasks()",
+        "print(\"toggle:\", repr(ov.list_toggle.cget(\"text\")), \"| list size:\", ov.listbox.size())",
+        "ov.listbox.yview_moveto(1.0); ov.root.update()",
+        "yv = ov.listbox.yview()",
+        "ov.refresh(); ov.refresh()",
+        "print(\"scroll preserved:\", ov.listbox.yview() == yv, tuple(round(v,3) for v in ov.listbox.yview()))",
+        "target = next(t for t in ov.listed_tasks if \"courses\" in t.title)",
+        "idx = [t.id for t in ov.listed_tasks].index(target.id)",
+        "ov.listbox.selection_clear(0, \"end\"); ov.listbox.selection_set(idx); ov._on_select()",
+        "ov.refresh()",
+        "print(\"selection preserved:\", ov.selected_id == target.id)",
+        "print(\"caption:\", repr(ov.caption.cget(\"text\")), \"| close:\", repr(ov.close_button.cget(\"text\")))",
+        "print(\"btns:\", repr(ov.start_button.cget(\"text\")), repr(ov.done_button.cget(\"text\")))",
+        "ov.root.destroy()",
+        "print(\"OK\")",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 1637,
+      "file_existed": false,
+      "path": "/tmp/test_font5.py"
+    },
+    "tool_error": null,
+    "duration_ms": 763
+  }
+}

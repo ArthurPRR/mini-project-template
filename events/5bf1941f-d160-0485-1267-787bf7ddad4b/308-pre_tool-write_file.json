@@ -1,0 +1,47 @@
+{
+  "seq": 308,
+  "received_at": "2026-11-28T14:49:30.219221+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "nvZiqlqov",
+    "tool_input": {
+      "file_path": "/tmp/test_render2.py",
+      "content": [
+        "import tkinter as tk, tkinter.font as tkfont, subprocess, time, struct",
+        "",
+        "root = tk.Tk()",
+        "fams = [f for f in tkfont.families(root) if \"dejavu\" in f.lower()]",
+        "print(\"dejavu families in Tk:\", fams[:5])",
+        "f = tkfont.Font(family=\"dejavu sans\", size=24)",
+        "print(\"actual family:\", f.actual(\"family\"), \"| measure ▶✓✕●:\", f.measure(\"▶✓✕●\"))",
+        "",
+        "root.geometry(\"200x80+500+400\")",
+        "root.configure(bg=\"#000000\")",
+        "tk.Label(root, text=\"▶✓✕●\", bg=\"#000000\", fg=\"#ffffff\", font=(\"dejavu sans\", 24)).place(x=10, y=10)",
+        "root.update()",
+        "time.sleep(0.5)",
+        "subprocess.run([\"xwd\", \"-root\", \"-out\", \"/tmp/font2.xwd\"], check=True)",
+        "root.destroy()",
+        "",
+        "data = open(\"/tmp/font2.xwd\", \"rb\").read()",
+        "hdr = struct.unpack(\">25I\", data[:100])",
+        "(hs, ver, fmt, depth, W, H, xo, bo, bu, bbo, bp, bpp, bpl,",
+        " vc, rmask, gmask, bmask, bprgb, cmap, ncolors, *_r) = hdr",
+        "off = hs + ncolors * 12",
+        "def px(a, b):",
+        "    row = off + b * bpl",
+        "    (v,) = struct.unpack(\"<I\", data[row + a * 3: row + a * 3 + 4].ljust(4, b\"\\0\"))",
+        "    return ((v & rmask) >> 16, (v & gmask) >> 8, v & bmask)",
+        "lit = sum(1 for yy in range(410, 450) for xx in range(510, 650) if px(xx, yy) == (255, 255, 255))",
+        "print(\"white pixels for 4 glyphs at 24px:\", lit, \"(tofu boxes ~90/glyph = ~360; solid glyphs less)\")",
+        ""
+      ]
+    }
+  }
+}

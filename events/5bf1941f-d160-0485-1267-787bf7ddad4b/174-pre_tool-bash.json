@@ -1,0 +1,18 @@
+{
+  "seq": 174,
+  "received_at": "2026-11-28T14:34:12.109076+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VdVQPXJ9U",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && ID=$(python3 task.py list --short | grep \"Running\" | awk '{print $1}' | tr -d '.') && FULL=$(python3 -c \"import json; print([t['id'] for t in json.load(open('tasks.json')) if 'Running' in t['title']][0])\") && python3 task.py update $FULL --status in_progress >/dev/null && python3 task.py update $FULL --status pending >/dev/null && python3 task.py show $FULL | grep Status && timeout 2 python3 task.py overlay; echo \"overlay exit: $? (124 = OK)\"; rm -f /tmp/reset_and_visual.py /tmp/ov2.xwd /tmp/ov3.xwd /tmp/transp.xwd /tmp/test_transp.py"
+    }
+  }
+}

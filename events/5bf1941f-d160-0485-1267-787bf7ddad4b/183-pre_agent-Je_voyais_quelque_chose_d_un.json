@@ -1,0 +1,15 @@
+{
+  "seq": 183,
+  "received_at": "2026-11-28T14:35:34.822826+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-4f29c370198c69436d87cecf66b3f966",
+    "prompt": "Je voyais quelque chose d'un peu plus actuel, lisse / arrodi. Autre bug sur le refresh, la liste remonte à chaque fois"
+  }
+}

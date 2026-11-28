@@ -1,0 +1,47 @@
+{
+  "seq": 173,
+  "received_at": "2026-11-28T14:34:06.118385+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "MtMi7Gl69",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 /tmp/reset_and_visual.py && python3 task.py list --short | head -6"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 /tmp/reset_and_visual.py && python3 task.py list --short | head -6",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "header : Réunion d'équipe à 10h",
+        "badge  : HAUTE bg: #fab387",
+        "stripe : #fab387",
+        "toggle : 'CHOISIR UNE TÂCHE (9)  ▾'",
+        "list   : [' ○ [C] Corriger le bug de login', ' ○ [C] Préparer les slides de soutenance', \" ▶ [H] Réunion d'équipe à 10h\"] ...",
+        "buttons: #89b4fa #a6e3a1",
+        "",
+        "screenshot: stripe ('0xfa', '0xb3', '0x87') card ('0x1e', '0x1e', '0x2e') list ('0x11', '0x11', '0x1b')",
+        "stripe == badge color: True | card == BG: True | list == BG_INSET: True",
+        "OK",
+        "",
+        "ID                                   Title                          Priority   Status          Due         ",
+        "----------------------------------------------------------------------------------------------------",
+        "27e2b3ee...                         Répondre aux e-mails du mati   LOW        pending         2026-11-28  ",
+        "76f78731...                         Réunion d'équipe à 10h         HIG        in_progress     2026-11-28  ",
+        "54081e6c...                         Rédiger le chapitre 3 du rap   HIG        pending         2026-11-28  ",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2632
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seq": 168,
+  "received_at": "2026-11-28T14:33:27.284040+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "gNL5AJMpE",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/storage.py",
+      "new_string": [
+        "        if 'status' in updates:",
+        "            if updates['status'] == TaskStatus.COMPLETED:",
+        "                task.mark_complete()",
+        "            elif updates['status'] == TaskStatus.IN_PROGRESS:",
+        "                task.mark_in_progress()",
+        "            else:",
+        "                # pending / archived",
+        "                task.status = updates['status']",
+        "                task.updated_at = datetime.now()"
+      ],
+      "old_string": [
+        "        if 'status' in updates:",
+        "            if updates['status'] == TaskStatus.COMPLETED:",
+        "                task.mark_complete()",
+        "            elif updates['status'] == TaskStatus.IN_PROGRESS:",
+        "                task.mark_in_progress()"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/storage.py",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 145
+  }
+}

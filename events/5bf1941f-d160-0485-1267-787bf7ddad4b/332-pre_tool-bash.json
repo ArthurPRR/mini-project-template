@@ -1,0 +1,26 @@
+{
+  "seq": 332,
+  "received_at": "2026-11-28T14:50:50.763907+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "QgGcwznHr",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import subprocess",
+        "src = open('task_manager/overlay.py', encoding='utf-8').read()",
+        "chars = sorted({c for c in src if ord(c) > 127})",
+        "bad = [f'U+{ord(c):04X}' for c in chars if 'DejaVu Sans' not in subprocess.run(['fc-list', f':charset={ord(c):04X}', 'family'], capture_output=True, text=True).stdout]",
+        "print('uncovered glyphs:', bad if bad else 'none')",
+        "\" && timeout 2 python3 task.py overlay; echo \"overlay exit: $? (124 = OK)\"; rm -f /tmp/test_fonts.py /tmp/test_font2.py /tmp/test_render.py /tmp/test_render2.py /tmp/test_render3.py /tmp/test_render4.py /tmp/test_font5.py /tmp/font*.xwd"
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seq": 287,
+  "received_at": "2026-11-28T14:47:49.467102+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "7NHHCawaM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_font2.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_font2.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "windowingsystem: x11",
+        "Xft enabled: 1.3333333333333333 | package require?",
+        "num families: 65 | sample: ['avant garde gothic', 'avantgarde', 'bitstream charter', 'bookman', 'century schoolbook l', 'charter', 'clean', 'clearlyu', 'clearlyu alternate glyphs', 'clearlyu arabic', 'clearlyu arabic extra', 'clearlyu devanagari', 'clearlyu devangari extra', 'clearlyu ligature', 'clearlyu pua']",
+        "requested 'DejaVu Sans' -> actual 'fixed', width of '▶✓✕⏱●': 40",
+        "requested 'Noto Sans' -> actual 'fixed', width of '▶✓✕⏱●': 40",
+        "requested 'Liberation Sans' -> actual 'fixed', width of '▶✓✕⏱●': 40",
+        "requested 'Symbola' -> actual 'fixed', width of '▶✓✕⏱●': 40",
+        "requested 'Noto Sans Symbols 2' -> actual 'fixed', width of '▶✓✕⏱●': 40",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 772
+  }
+}

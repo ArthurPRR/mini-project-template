@@ -1,0 +1,55 @@
+{
+  "seq": 229,
+  "received_at": "2026-11-28T14:41:25.994607+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "zhrtBZ3bx",
+    "tool_input": {
+      "file_path": "/tmp/debug_scroll.py",
+      "content": [
+        "import sys, os",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.overlay import TaskOverlay, get_open_tasks",
+        "",
+        "ov = TaskOverlay(TaskStorage(\"tasks.json\"))",
+        "ov.toggle_list()",
+        "ov.root.update()",
+        "",
+        "ov.listbox.yview_moveto(1.0)",
+        "ov.root.update()",
+        "print(\"after moveto(1.0):\", tuple(round(v,3) for v in ov.listbox.yview()))",
+        "",
+        "# simulate what refresh does",
+        "saved = ov.listbox.yview()",
+        "tasks = get_open_tasks(ov.storage)",
+        "ov.listbox.delete(0, \"end\")",
+        "for t in tasks:",
+        "    ov.listbox.insert(\"end\", ov._format_item(t))",
+        "ov.root.update_idletasks()",
+        "print(\"after reinsert, before moveto:\", tuple(round(v,3) for v in ov.listbox.yview()))",
+        "ov.listbox.yview_moveto(saved[0])",
+        "ov.root.update_idletasks()",
+        "print(\"after moveto(saved):\", tuple(round(v,3) for v in ov.listbox.yview()))",
+        "print(\"bbox(2):\", ov.listbox.bbox(2), \"| size:\", ov.listbox.size(), \"| visible height lines:\", ov.listbox.winfo_height())",
+        "ov.root.destroy()",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 1027,
+      "file_existed": false,
+      "path": "/tmp/debug_scroll.py"
+    },
+    "tool_error": null,
+    "duration_ms": 9322
+  }
+}

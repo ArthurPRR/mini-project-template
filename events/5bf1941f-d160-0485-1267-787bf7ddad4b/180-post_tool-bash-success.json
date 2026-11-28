@@ -1,0 +1,38 @@
+{
+  "seq": 180,
+  "received_at": "2026-11-28T14:34:25.945349+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0VrLujJVj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && git status --short | grep -v events/ && git diff --stat | tail -4"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && git status --short | grep -v events/ && git diff --stat | tail -4",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M TASK_MANAGER.md",
+        " M task_manager/overlay.py",
+        " M task_manager/storage.py",
+        " TASK_MANAGER.md         |   4 +-",
+        " task_manager/overlay.py | 191 +++++++++++++++++++++++++++++++-----------------",
+        " task_manager/storage.py |   5 ++",
+        " 3 files changed, 131 insertions(+), 69 deletions(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 141
+  }
+}

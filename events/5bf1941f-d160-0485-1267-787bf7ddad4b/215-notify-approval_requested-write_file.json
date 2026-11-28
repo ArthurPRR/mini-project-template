@@ -1,0 +1,16 @@
+{
+  "seq": 215,
+  "received_at": "2026-11-28T14:39:43.155770+00:00",
+  "hook_event_name": "notification",
+  "event": {
+    "hook_event_name": "notification",
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "notification_type": "approval_requested",
+    "message": "Vibe needs your approval to run file_system.write_file",
+    "agent_name": "default",
+    "tool_name": "file_system.write_file"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "seq": 254,
+  "received_at": "2026-11-28T14:45:30.291161+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "K7KxxSZCE",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "for cp in 25CF 25CB 23F1 2715 25B8 25BE 25B6 2713; do f=$(fc-list \":charset=$cp family=DejaVu Sans\" 2>/dev/null | head -1); echo \"U+$cp in DejaVu Sans: ${f:-NO}\"; done; python3 -c \"",
+        "import tkinter as tk, tkinter.font as f",
+        "r = tk.Tk(); print('TkDefaultFont ->', f.nametofont('TkDefaultFont').actual('family')); r.destroy()\""
+      ]
+    }
+  }
+}

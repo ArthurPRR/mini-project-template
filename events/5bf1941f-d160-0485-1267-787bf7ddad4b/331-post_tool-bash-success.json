@@ -1,0 +1,40 @@
+{
+  "seq": 331,
+  "received_at": "2026-11-28T14:50:45.364999+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fT7mYIqWZ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_font5.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_font5.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "resolved font: dejavu sans",
+        "family actual: dejavu sans | measure '▶✓✕▸▾○●•…': 110",
+        "rounded: True",
+        "toggle: 'CHOISIR UNE TÂCHE (9)  ▾' | list size: 9",
+        "scroll preserved: True (0.333, 1.0)",
+        "selection preserved: True",
+        "caption: '● TÂCHE EN COURS' | close: '✕'",
+        "btns: '▶ En cours' '✓ Terminer'",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1275
+  }
+}

@@ -4,6 +4,7 @@ Task storage and persistence
 
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 from typing import List, Optional
 from .models import Task, TaskStatus, TaskPriority
@@ -79,6 +80,10 @@ class TaskStorage:
                 task.mark_complete()
             elif updates['status'] == TaskStatus.IN_PROGRESS:
                 task.mark_in_progress()
+            else:
+                # pending / archived
+                task.status = updates['status']
+                task.updated_at = datetime.now()
         
         self.save()
         return task

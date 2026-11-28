@@ -1,0 +1,32 @@
+{
+  "seq": 277,
+  "received_at": "2026-11-28T14:47:10.362957+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "SztSOhIky",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && sed -i 's/(FONT, /(self.font, /g' task_manager/overlay.py && grep -n \"FONT\" task_manager/overlay.py | grep -v PREFERRED_FONTS | grep -v \"FONT = \""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && sed -i 's/(FONT, /(self.font, /g' task_manager/overlay.py && grep -n \"FONT\" task_manager/overlay.py | grep -v PREFERRED_FONTS | grep -v \"FONT = \"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "310:            return FONT",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1948
+  }
+}

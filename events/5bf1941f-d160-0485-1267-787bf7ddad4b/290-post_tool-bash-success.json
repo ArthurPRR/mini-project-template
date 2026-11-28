@@ -1,0 +1,54 @@
+{
+  "seq": 290,
+  "received_at": "2026-11-28T14:48:14.265508+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HWBtJK95E",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ldd $(python3 -c \"import tkinter, os; print(os.path.join(os.path.dirname(tkinter.__file__), '_tkinter.so'))\" 2>/dev/null || echo /usr/lib/python3/dist-packages/_tkinter*.so) 2>/dev/null | grep -i -E \"xft|fontconfig|freetype\"; ls /usr/lib/x86_64-linux-gnu/libtk* /usr/lib/libtk* 2>/dev/null; ldd /usr/lib/x86_64-linux-gnu/libtk8.6.so 2>/dev/null | grep -iE \"xft|fontconfig|freetype\"; echo \"---xlsfonts---\"; xlsfonts 2>/dev/null | grep -iE \"dejavu|symbola|noto|symbol\" | head; echo \"---count---\"; xlsfonts 2>/dev/null | wc -l; xlsfonts 2>/dev/null | grep -iE \"8859-15|8859-1;\" | head -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ldd $(python3 -c \"import tkinter, os; print(os.path.join(os.path.dirname(tkinter.__file__), '_tkinter.so'))\" 2>/dev/null || echo /usr/lib/python3/dist-packages/_tkinter*.so) 2>/dev/null | grep -i -E \"xft|fontconfig|freetype\"; ls /usr/lib/x86_64-linux-gnu/libtk* /usr/lib/libtk* 2>/dev/null; ldd /usr/lib/x86_64-linux-gnu/libtk8.6.so 2>/dev/null | grep -iE \"xft|fontconfig|freetype\"; echo \"---xlsfonts---\"; xlsfonts 2>/dev/null | grep -iE \"dejavu|symbola|noto|symbol\" | head; echo \"---count---\"; xlsfonts 2>/dev/null | wc -l; xlsfonts 2>/dev/null | grep -iE \"8859-15|8859-1;\" | head -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/usr/lib/x86_64-linux-gnu/libtk8.6.so",
+        "/usr/lib/x86_64-linux-gnu/libtk8.6.so.0",
+        "\tlibXft.so.2 => /lib/x86_64-linux-gnu/libXft.so.2 (0x00007f2d80d28000)",
+        "\tlibfontconfig.so.1 => /lib/x86_64-linux-gnu/libfontconfig.so.1 (0x00007f2d80cdd000)",
+        "\tlibfreetype.so.6 => /lib/x86_64-linux-gnu/libfreetype.so.6 (0x00007f2d80808000)",
+        "---xlsfonts---",
+        "-adobe-symbol-medium-r-normal--0-0-0-0-p-0-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--0-0-100-100-p-0-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--0-0-75-75-p-0-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--10-100-75-75-p-61-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--10-100-75-75-p-61-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--11-80-100-100-p-61-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--11-80-100-100-p-61-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--12-120-75-75-p-74-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--12-120-75-75-p-74-adobe-fontspecific",
+        "-adobe-symbol-medium-r-normal--14-100-100-100-p-85-adobe-fontspecific",
+        "---count---",
+        "2875",
+        "-adobe-avant garde gothic-book-o-normal--0-0-0-0-p-0-iso8859-15",
+        "-adobe-avant garde gothic-book-r-normal--0-0-0-0-p-0-iso8859-15",
+        "-adobe-avant garde gothic-demi-o-normal--0-0-0-0-p-0-iso8859-15",
+        "-adobe-avant garde gothic-demi-r-normal--0-0-0-0-p-0-iso8859-15",
+        "-adobe-avantgarde-book-o-normal--0-0-0-0-p-0-iso8859-15",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3543
+  }
+}

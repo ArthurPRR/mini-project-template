@@ -1,0 +1,29 @@
+{
+  "seq": 337,
+  "received_at": "2026-11-28T14:51:04.810979+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3abb697a13ddfe75ca87a39a9002cf7a",
+    "response_text": [
+      "Corrigé. Le problème venait de la police : `TkDefaultFont` vaut **helvetica** ici (polices core X11), qui ne contient aucun des symboles ▶ ✓ ✕ ▸ ▾ ⏱ — ils s'affichaient en cases « tofu ».",
+      "",
+      "**Corrections dans `task_manager/overlay.py`**",
+      "- L'overlay résout maintenant une police qui couvre tous ses glyphes (**DejaVu Sans**, insensible à la casse car en core X11 elle s'appelle « dejavu sans »), avec repli sur `TkDefaultFont`.",
+      "- Si aucune police symbole n'est enregistrée auprès du serveur X, l'overlay s'en charge lui-même : copie de DejaVu dans `~/.fonts` + `mkfontscale`/`xset fp+` (testé en retirant le chemin du serveur : la police est réenregistrée automatiquement et resélectionnée).",
+      "- `⏱` et `🎉` (absents de DejaVu) remplacés par `●` et `✓`.",
+      "",
+      "**Vérifié**",
+      "- Chaque caractère non-ASCII du fichier est confirmé couvert par DejaVu Sans (`fc-list :charset=…`) : « uncovered glyphs: none ».",
+      "- Rendu réel testé par capture d'écran : les glyphes dessinent des formes pleines (1363 px pour la ligne de symboles à 24 px, contre ~90/glyphe pour une case tofu), `font.measure` proportionnel (110 vs 40 en « fixed »).",
+      "- Régression complète toujours OK : coins arrondis, liste repliable, scroll conservé au refresh, sélection conservée, lancement `python3 task.py overlay`.",
+      "",
+      "Note : l'enregistrement de `~/.fonts` dans le font path du serveur X est local et réversible (`xset fp- ~/.fonts`), et l'overlay le refera tout seul si besoin."
+    ]
+  }
+}

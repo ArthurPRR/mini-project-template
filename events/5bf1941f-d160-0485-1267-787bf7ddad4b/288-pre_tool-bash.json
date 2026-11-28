@@ -1,0 +1,18 @@
+{
+  "seq": 288,
+  "received_at": "2026-11-28T14:48:10.577180+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HWBtJK95E",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ldd $(python3 -c \"import tkinter, os; print(os.path.join(os.path.dirname(tkinter.__file__), '_tkinter.so'))\" 2>/dev/null || echo /usr/lib/python3/dist-packages/_tkinter*.so) 2>/dev/null | grep -i -E \"xft|fontconfig|freetype\"; ls /usr/lib/x86_64-linux-gnu/libtk* /usr/lib/libtk* 2>/dev/null; ldd /usr/lib/x86_64-linux-gnu/libtk8.6.so 2>/dev/null | grep -iE \"xft|fontconfig|freetype\"; echo \"---xlsfonts---\"; xlsfonts 2>/dev/null | grep -iE \"dejavu|symbola|noto|symbol\" | head; echo \"---count---\"; xlsfonts 2>/dev/null | wc -l; xlsfonts 2>/dev/null | grep -iE \"8859-15|8859-1;\" | head -5"
+    }
+  }
+}

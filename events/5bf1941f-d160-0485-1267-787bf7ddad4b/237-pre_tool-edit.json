@@ -1,0 +1,19 @@
+{
+  "seq": 237,
+  "received_at": "2026-11-28T14:42:06.848314+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "7Z6YEYb0P",
+    "tool_input": {
+      "file_path": "/tmp/test_overlay6.py",
+      "old_string": "print(\"scroll preserved:\", abs(yv_after[0] - yv_before[0]) < 0.01 and yv_after[0] > 0.5)",
+      "new_string": "print(\"scroll preserved:\", abs(yv_after[0] - yv_before[0]) < 0.01 and abs(yv_after[1] - yv_before[1]) < 0.01)"
+    }
+  }
+}

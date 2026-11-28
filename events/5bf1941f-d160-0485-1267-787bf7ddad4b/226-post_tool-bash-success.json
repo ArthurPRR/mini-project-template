@@ -1,0 +1,41 @@
+{
+  "seq": 226,
+  "received_at": "2026-11-28T14:40:17.957876+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2sbwKVw2Z",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_overlay6.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_overlay6.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "rounded mode: True | overrideredirect: True",
+        "header: Réunion d'équipe à 10h | badge: HAUTE #fab387",
+        "collapsed corner: ('0x0', '0x0', '0x0') center: ('0x1e', '0x1e', '0x2e')",
+        "corner transparent: True | card ok: True",
+        "expanded: (351, 220) -> (351, 312) | corner transparent: True | bottom card ok: True",
+        "list size: 9 | toggle: 'CHOISIR UNE TÂCHE (9)  ▾'",
+        "scroll before: (0.333, 1.0) after 2 refreshes: (0.222, 0.889)",
+        "scroll preserved: False",
+        "selection preserved: True",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3052
+  }
+}

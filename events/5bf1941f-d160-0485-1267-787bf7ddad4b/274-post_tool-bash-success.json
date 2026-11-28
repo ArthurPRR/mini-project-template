@@ -1,0 +1,39 @@
+{
+  "seq": 274,
+  "received_at": "2026-11-28T14:47:02.857393+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "8EpnhpmQ4",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"(FONT,\" task_manager/overlay.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"(FONT,\" task_manager/overlay.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "223:            font=(FONT, 8, \"bold\"), padx=7, pady=2,",
+        "230:            font=(FONT, 13, \"bold\"), wraplength=self.WIDTH - 32, justify=\"left\",",
+        "236:            font=(FONT, 9), wraplength=self.WIDTH - 32, justify=\"left\",",
+        "242:            font=(FONT, 9), wraplength=self.WIDTH - 32, justify=\"left\",",
+        "247:            self.card, text=\"\", bg=BG, fg=FG_MUTED, font=(FONT, 8, \"italic\"),",
+        "257:            font=(FONT, 9, \"bold\"), cursor=\"hand2\",",
+        "266:            font=(FONT, 9), relief=\"flat\", highlightthickness=0,",
+        "415:            font=(FONT, 8 if small else 9, \"bold\"),",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 569
+  }
+}

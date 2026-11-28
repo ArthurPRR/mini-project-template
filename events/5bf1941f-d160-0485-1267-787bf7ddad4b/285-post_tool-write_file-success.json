@@ -1,0 +1,40 @@
+{
+  "seq": 285,
+  "received_at": "2026-11-28T14:47:45.859922+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "LIykMKzIB",
+    "tool_input": {
+      "file_path": "/tmp/test_font2.py",
+      "content": [
+        "import tkinter as tk",
+        "import tkinter.font as tkfont",
+        "",
+        "root = tk.Tk()",
+        "print(\"windowingsystem:\", root.tk.call(\"tk\", \"windowingsystem\"))",
+        "print(\"Xft enabled:\", root.tk.call(\"tk\", \"scaling\"), \"| package require?\")",
+        "fams = tkfont.families(root)",
+        "print(\"num families:\", len(fams), \"| sample:\", sorted(fams)[:15])",
+        "for fam in (\"DejaVu Sans\", \"Noto Sans\", \"Liberation Sans\", \"Symbola\", \"Noto Sans Symbols 2\"):",
+        "    f = tkfont.Font(family=fam, size=12)",
+        "    print(f\"requested {fam!r} -> actual {f.actual('family')!r}, width of '▶✓✕⏱●': {f.measure('▶✓✕●')}\")",
+        "root.destroy()",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 574,
+      "file_existed": false,
+      "path": "/tmp/test_font2.py"
+    },
+    "tool_error": null,
+    "duration_ms": 4832
+  }
+}

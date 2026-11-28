@@ -1,12 +1,16 @@
 """
 Always-on-top overlay window showing the current (in-progress) task,
-with a selectable list of open tasks to start or complete them.
+with a collapsible, selectable list of open tasks to start or complete them.
 
 Uses tkinter from the standard library, so no extra dependencies are needed.
 The overlay polls the JSON storage file periodically, so it stays in sync
 with changes made through the CLI (e.g. `task.py update <id> --status ...`).
+
+On X11 the window is drawn as a rounded, borderless card (via the XShape
+extension); on other windowing systems it falls back to a normal window.
 """
 
+import math
 import os
 import tkinter as tk
 from datetime import date
@@ -17,11 +21,24 @@ from .storage import TaskStorage
 
 POLL_INTERVAL_MS = 2000  # refresh delay between two reads of tasks.json
 
+# Catppuccin Mocha palette
+BG = "#1e1e2e"          # card background
+BG_INSET = "#11111b"    # listbox background
+BORDER = "#313244"      # card outline / separators
+FG = "#cdd6f4"          # main text
+FG_DIM = "#a6adc8"      # secondary text
+FG_MUTED = "#6c7086"    # captions
+SELECT = "#585b70"
+TEXT_DARK = "#11111b"
+
+RADIUS = 14   # rounded corner radius of the card
+PAD = 10      # padding between the window edge and the card content
+
 PRIORITY_COLORS = {
-    TaskPriority.LOW: "#2e7d32",
-    TaskPriority.MEDIUM: "#1565c0",
-    TaskPriority.HIGH: "#ef6c00",
-    TaskPriority.CRITICAL: "#c62828",
+    TaskPriority.LOW: "#a6e3a1",
+    TaskPriority.MEDIUM: "#89b4fa",
+    TaskPriority.HIGH: "#fab387",
+    TaskPriority.CRITICAL: "#f38ba8",
 }
 
 PRIORITY_LABELS = {
@@ -45,11 +62,19 @@ PRIORITY_ORDER = {
     TaskPriority.LOW: 3,
 }
 
-BG = "#1e1e2e"
-BG_LIST = "#11111b"
-FG = "#cdd6f4"
-FG_DIM = "#a6adc8"
-FG_MUTED = "#6c7086"
+BTN_START = "#89b4fa"       # blue
+BTN_START_HOVER = "#a9c6fb"
+BTN_DONE = "#a6e3a1"        # green
+BTN_DONE_HOVER = "#c0eabb"
+BTN_NEUTRAL = "#313244"     # gray
+BTN_NEUTRAL_HOVER = "#45475a"
+
+# TkDefaultFont may resolve to a font without the symbol glyphs used by the
+# overlay (▶ ✓ ✕ ▸ ▾ ○ ● …, e.g. Helvetica on minimal X servers).
+# DejaVu Sans covers them all; on core-X-font systems its family name is
+# lowercased ("dejavu sans"), hence the case-insensitive lookup below.
+PREFERRED_FONTS = ("DejaVu Sans", "Noto Sans", "Liberation Sans", "Arial")
+FONT = PREFERRED_FONTS[0]
 
 
 def get_current_task(storage: TaskStorage) -> Tuple[Optional[Task], int]:
@@ -80,74 +105,167 @@ def get_open_tasks(storage: TaskStorage) -> List[Task]:
     )
 
 
-class TaskOverlay:
-    """Small always-on-top window: current task on top, selectable task list below."""
+def _load_xshape():
+    """Load libX11/libXext with proper ctypes signatures for rounded windows.
 
-    WIDTH = 340
-    LIST_HEIGHT = 5
+    Returns (x11, xext) or None when unavailable (non-X11 systems).
+    """
+    import ctypes
+    import ctypes.util
+    try:
+        x11 = ctypes.CDLL(ctypes.util.find_library("X11"))
+        xext = ctypes.CDLL(ctypes.util.find_library("Xext"))
+    except Exception:
+        return None
+    p, l, i, u = ctypes.c_void_p, ctypes.c_ulong, ctypes.c_int, ctypes.c_uint
+    x11.XOpenDisplay.restype = p
+    x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+    x11.XDefaultRootWindow.restype = l
+    x11.XDefaultRootWindow.argtypes = [p]
+    x11.XCreatePixmap.restype = l
+    x11.XCreatePixmap.argtypes = [p, l, u, u, u]
+    x11.XCreateGC.restype = p
+    x11.XCreateGC.argtypes = [p, l, l, p]
+    x11.XSetForeground.argtypes = [p, p, l]
+    x11.XFillRectangle.argtypes = [p, l, p, i, i, u, u]
+    x11.XFillArc.argtypes = [p, l, p, i, i, u, u, i, i]
+    x11.XFreePixmap.argtypes = [p, l]
+    x11.XFreeGC.argtypes = [p, p]
+    x11.XFlush.argtypes = [p]
+    x11.XQueryTree.restype = i
+    x11.XQueryTree.argtypes = [p, l, ctypes.POINTER(l), ctypes.POINTER(l),
+                                ctypes.POINTER(ctypes.POINTER(l)), ctypes.POINTER(u)]
+    xext.XShapeCombineMask.argtypes = [p, l, i, i, i, l, i]
+    return x11, xext
+
+
+def _rounded_rect_points(w: int, h: int, r: int, step: int = 5) -> List[float]:
+    """Polygon points approximating a rounded rectangle (for Canvas)."""
+    pts: List[float] = []
+    for cx, cy, a0 in ((w - r, r, 0), (w - r, h - r, 90), (r, h - r, 180), (r, r, 270)):
+        for a in range(a0, a0 + 91, step):
+            rad = math.radians(a)
+            pts += [cx + r * math.cos(rad), cy + r * math.sin(rad)]
+    return pts
+
+
+class TaskOverlay:
+    """Small always-on-top window: current task on top, collapsible task list below."""
+
+    WIDTH = 360
+    LIST_HEIGHT = 6
 
     def __init__(self, storage: TaskStorage):
         self.storage = storage
         self.current_task: Optional[Task] = None
         self.listed_tasks: List[Task] = []
         self.selected_id: Optional[str] = None
+        self.list_visible = False
 
         self.root = tk.Tk()
         self.root.title("Tâche en cours")
         self.root.attributes("-topmost", True)   # stay above all other windows
-        self.root.attributes("-alpha", 0.95)
+        self.root.attributes("-alpha", 0.97)
         self.root.resizable(False, False)
         self.root.configure(bg=BG)
+        self.font = self._resolve_font()
 
-        # --- Header: current task ---
-        tk.Label(
-            self.root, text="⏱ TÂCHE EN COURS", bg=BG, fg=FG,
-            font=("TkDefaultFont", 9, "bold"),
-        ).pack(padx=12, pady=(10, 2), anchor="w")
+        # Rounded borderless card on X11; normal decorated window otherwise
+        self.rounded = False
+        self._xshape = None
+        self._xdisplay = None
+        self._shape_win = None
+        try:
+            if self.root.tk.call("tk", "windowingsystem") == "x11":
+                self._xshape = _load_xshape()
+                if self._xshape is not None:
+                    self.rounded = True
+        except Exception:
+            self.rounded = False
 
-        self.title_label = tk.Label(
-            self.root, text="", bg=BG, fg=FG,
-            font=("TkDefaultFont", 12, "bold"), wraplength=self.WIDTH - 24,
-            justify="left",
+        if self.rounded:
+            self.root.overrideredirect(True)
+            self._xdisplay = self._xshape[0].XOpenDisplay(None)
+            self._last_w = self._last_h = 0
+            self.canvas = tk.Canvas(self.root, bg=BG, highlightthickness=0)
+            self.canvas.pack(fill="both", expand=True)
+            self.canvas.bind("<Configure>", lambda e: self._draw_card())
+            self.content = tk.Frame(self.canvas, bg=BG)
+            self._win_item = self.canvas.create_window(PAD, PAD, anchor="nw", window=self.content)
+            self.content.bind("<Configure>", self._on_content_resize)
+            # re-apply the rounded mask once the window itself has its final size
+            self.root.bind("<Configure>", self._on_root_configure)
+            self.canvas.bind("<Button-1>", self._drag_start)
+            self.canvas.bind("<B1-Motion>", self._drag_move)
+        else:
+            self.content = tk.Frame(self.root, bg=BG)
+            self.content.pack(fill="both", expand=True)
+
+        # Accent stripe on the left edge, colored by the current task priority
+        self.stripe = tk.Frame(self.content, bg=BORDER, width=5)
+        self.stripe.pack(side="left", fill="y")
+
+        self.card = tk.Frame(self.content, bg=BG)
+        self.card.pack(side="left", fill="both", expand=True)
+
+        # --- Header row: caption, priority badge, close button ---
+        header = tk.Frame(self.card, bg=BG)
+        header.pack(padx=14, pady=(12, 2), fill="x")
+        self.caption = tk.Label(
+            header, text="● TÂCHE EN COURS", bg=BG, fg=FG_MUTED,
+            font=(self.font, 9, "bold"),
         )
-        self.title_label.pack(padx=12, pady=2, anchor="w")
+        self.caption.pack(side="left")
+        self.close_button = self._make_button(
+            header, "✕", BTN_NEUTRAL, FG_DIM, self.root.destroy, hover=BTN_NEUTRAL_HOVER, small=True,
+        )
+        self.close_button.pack(side="right")
+        self.badge = tk.Label(
+            header, text="", bg=BG, fg=TEXT_DARK,
+            font=(self.font, 8, "bold"), padx=7, pady=2,
+        )
+        self.badge.pack(side="right", padx=(0, 6))
+
+        # --- Current task ---
+        self.title_label = tk.Label(
+            self.card, text="", bg=BG, fg=FG,
+            font=(self.font, 13, "bold"), wraplength=self.WIDTH - 32, justify="left",
+        )
+        self.title_label.pack(padx=14, pady=(2, 2), anchor="w")
 
         self.meta_label = tk.Label(
-            self.root, text="", bg=BG, fg=FG_DIM,
-            font=("TkDefaultFont", 9), wraplength=self.WIDTH - 24, justify="left",
+            self.card, text="", bg=BG, fg=FG_DIM,
+            font=(self.font, 9), wraplength=self.WIDTH - 32, justify="left",
         )
-        self.meta_label.pack(padx=12, pady=2, anchor="w")
+        self.meta_label.pack(padx=14, pady=1, anchor="w")
 
         self.desc_label = tk.Label(
-            self.root, text="", bg=BG, fg=FG_DIM,
-            font=("TkDefaultFont", 9), wraplength=self.WIDTH - 24, justify="left",
+            self.card, text="", bg=BG, fg=FG_DIM,
+            font=(self.font, 9), wraplength=self.WIDTH - 32, justify="left",
         )
-        self.desc_label.pack(padx=12, pady=2, anchor="w")
+        self.desc_label.pack(padx=14, pady=1, anchor="w")
 
         self.count_label = tk.Label(
-            self.root, text="", bg=BG, fg=FG_MUTED,
-            font=("TkDefaultFont", 8, "italic"),
+            self.card, text="", bg=BG, fg=FG_MUTED, font=(self.font, 8, "italic"),
         )
-        self.count_label.pack(padx=12, pady=(2, 0), anchor="w")
+        self.count_label.pack(padx=14, pady=(2, 0), anchor="w")
 
         # --- Collapsible, selectable list of open tasks ---
-        tk.Frame(self.root, bg="#313244", height=1).pack(fill="x", padx=12, pady=(6, 4))
+        tk.Frame(self.card, bg=BORDER, height=1).pack(fill="x", padx=14, pady=(8, 6))
 
-        self.list_visible = False  # the list starts collapsed
         self.list_toggle = tk.Button(
-            self.root, text="CHOISIR UNE TÂCHE  ▸", anchor="w",
-            command=self.toggle_list, bg=BG, fg=FG,
-            activebackground=BG, activeforeground=FG, relief="flat",
-            font=("TkDefaultFont", 9, "bold"), cursor="hand2",
+            self.card, text="", anchor="w", command=self.toggle_list,
+            bg=BG, fg=FG, activebackground=BG, activeforeground=FG, relief="flat",
+            font=(self.font, 9, "bold"), cursor="hand2",
         )
-        self.list_toggle.pack(padx=12, fill="x")
+        self.list_toggle.pack(padx=14, fill="x")
 
-        self.list_frame = tk.Frame(self.root, bg=BG)  # packed only when expanded
+        self.list_frame = tk.Frame(self.card, bg=BG)  # packed only when expanded
 
         self.listbox = tk.Listbox(
-            self.list_frame, height=self.LIST_HEIGHT, bg=BG_LIST, fg=FG,
-            selectbackground="#45475a", selectforeground=FG, activestyle="none",
-            font=("TkDefaultFont", 9), relief="flat", highlightthickness=0,
+            self.list_frame, height=self.LIST_HEIGHT, bg=BG_INSET, fg=FG,
+            selectbackground=SELECT, selectforeground=FG, activestyle="none",
+            font=(self.font, 9), relief="flat", highlightthickness=0,
             exportselection=False,
         )
         scrollbar = tk.Scrollbar(self.list_frame, orient="vertical", command=self.listbox.yview)
@@ -157,28 +275,147 @@ class TaskOverlay:
         self.listbox.bind("<<ListboxSelect>>", self._on_select)
 
         # --- Buttons acting on the selected task ---
-        self.buttons = tk.Frame(self.root, bg=BG)
-        self.buttons.pack(padx=12, pady=(6, 10), anchor="e")
-        self.start_button = tk.Button(
-            self.buttons, text="▶ En cours", command=self.mark_selected_in_progress,
-            font=("TkDefaultFont", 9), relief="flat", cursor="hand2",
+        self.buttons = tk.Frame(self.card, bg=BG)
+        self.buttons.pack(padx=14, pady=(8, 12), anchor="e")
+        self.start_button = self._make_button(
+            self.buttons, "▶ En cours", BTN_START, TEXT_DARK, self.mark_selected_in_progress,
+            hover=BTN_START_HOVER,
         )
         self.start_button.pack(side="left", padx=(0, 6))
-        self.done_button = tk.Button(
-            self.buttons, text="✓ Terminer", command=self.mark_selected_done,
-            font=("TkDefaultFont", 9), relief="flat", cursor="hand2",
+        self.done_button = self._make_button(
+            self.buttons, "✓ Terminer", BTN_DONE, TEXT_DARK, self.mark_selected_done,
+            hover=BTN_DONE_HOVER,
         )
-        self.done_button.pack(side="left", padx=(0, 6))
-        tk.Button(
-            self.buttons, text="✕ Fermer", command=self.root.destroy,
-            font=("TkDefaultFont", 9), relief="flat", cursor="hand2",
-        ).pack(side="left")
+        self.done_button.pack(side="left")
+
+        # Drag the card by its background/header (borderless window has no title bar)
+        for w in (header, self.caption, self.title_label, self.meta_label,
+                  self.desc_label, self.count_label):
+            w.bind("<Button-1>", self._drag_start)
+            w.bind("<B1-Motion>", self._drag_move)
 
         self.root.protocol("WM_DELETE_WINDOW", self.root.destroy)
 
         self.refresh()
+        self.root.update_idletasks()
         self.center_top_right()
+        if self.rounded:
+            self.root.after_idle(self._apply_shape)
         self.root.after(POLL_INTERVAL_MS, self._poll)
+
+    def _resolve_font(self) -> str:
+        """Pick an installed font family that covers the overlay's glyphs."""
+        import tkinter.font as tkfont
+
+        def lookup():
+            try:
+                fams = list(tkfont.families(self.root))
+            except Exception:
+                return None
+            lower = {f.lower(): f for f in fams}
+            for pref in PREFERRED_FONTS:
+                if pref.lower() in lower:
+                    return lower[pref.lower()]
+            return None
+
+        found = lookup()
+        if found is None:
+            self._ensure_symbol_font()
+            found = lookup()
+        return found or "TkDefaultFont"
+
+    def _ensure_symbol_font(self):
+        """Best effort: expose DejaVu Sans to the X server so core-X-font Tk
+        can render the overlay's symbol glyphs. Local and reversible."""
+        import shutil
+        import subprocess
+        src_dir = "/usr/share/fonts/truetype/dejavu"
+        user_fonts = os.path.expanduser("~/.fonts")
+        try:
+            os.makedirs(user_fonts, exist_ok=True)
+            for name in ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf"):
+                src = os.path.join(src_dir, name)
+                dst = os.path.join(user_fonts, name)
+                if os.path.exists(src) and not os.path.exists(dst):
+                    shutil.copy(src, dst)
+            if os.path.exists(os.path.join(user_fonts, "DejaVuSans.ttf")):
+                subprocess.run(["mkfontscale", user_fonts], capture_output=True)
+                subprocess.run(["mkfontdir", user_fonts], capture_output=True)
+                subprocess.run(["xset", "fp+", user_fonts], capture_output=True)
+                subprocess.run(["xset", "fp", "rehash"], capture_output=True)
+        except Exception:
+            pass
+
+    # --- rounded card plumbing (X11/XShape) ---
+
+    def _on_content_resize(self, event):
+        if not self.rounded:
+            return
+        self.canvas.config(width=event.width + 2 * PAD, height=event.height + 2 * PAD)
+        self.canvas.coords(self._win_item, PAD, PAD)
+        self._draw_card()
+
+    def _on_root_configure(self, event):
+        if not self.rounded:
+            return
+        if event.width == self._last_w and event.height == self._last_h:
+            return
+        self._last_w, self._last_h = event.width, event.height
+        self.root.after_idle(self._apply_shape)
+
+    def _draw_card(self):
+        """Redraw the rounded card background + outline on the canvas."""
+        if not self.rounded:
+            return
+        w = self.canvas.winfo_width()
+        h = self.canvas.winfo_height()
+        if w < 2 * RADIUS or h < 2 * RADIUS:
+            return
+        self.canvas.delete("card")
+        pts = _rounded_rect_points(w, h, RADIUS)
+        self.canvas.create_polygon(*pts, fill=BG, outline=BORDER, width=1, tags="card")
+
+    def _apply_shape(self):
+        """Clip the window to a rounded rectangle using the XShape extension."""
+        if not self.rounded:
+            return
+        try:
+            import ctypes
+            x11, xext = self._xshape
+            dpy = self._xdisplay
+            if self._shape_win is None:
+                inner = ctypes.c_ulong(self.root.winfo_id())
+                root_ret, parent_ret = ctypes.c_ulong(), ctypes.c_ulong()
+                children = ctypes.POINTER(ctypes.c_ulong)()
+                n = ctypes.c_uint()
+                x11.XQueryTree(dpy, inner, ctypes.byref(root_ret), ctypes.byref(parent_ret),
+                               ctypes.byref(children), ctypes.byref(n))
+                self._shape_win = parent_ret if parent_ret.value != root_ret.value else inner
+            w = self.root.winfo_width()
+            h = self.root.winfo_height()
+            if w < 2 * RADIUS or h < 2 * RADIUS:
+                return
+            r = RADIUS
+            mask = x11.XCreatePixmap(dpy, x11.XDefaultRootWindow(dpy), w, h, 1)
+            gc = x11.XCreateGC(dpy, mask, 0, None)
+            x11.XSetForeground(dpy, gc, 1)
+            x11.XFillRectangle(dpy, mask, gc, 0, r, w, h - 2 * r)
+            x11.XFillRectangle(dpy, mask, gc, r, 0, w - 2 * r, h)
+            for cx, cy in ((r, r), (w - r, r), (r, h - r), (w - r, h - r)):
+                x11.XFillArc(dpy, mask, gc, cx - r, cy - r, 2 * r, 2 * r, 0, 23040)
+            xext.XShapeCombineMask(dpy, self._shape_win, 0, 0, 0, mask, 0)  # ShapeBounding, ShapeSet
+            x11.XFreePixmap(dpy, mask)
+            x11.XFreeGC(dpy, gc)
+            x11.XFlush(dpy)
+        except Exception:
+            # graceful fallback: normal decorated window
+            self.rounded = False
+            try:
+                self.root.overrideredirect(False)
+            except Exception:
+                pass
+
+    # --- window placement / dragging ---
 
     def center_top_right(self):
         """Place the window in the top-right corner of the screen."""
@@ -187,29 +424,64 @@ class TaskOverlay:
         sw = self.root.winfo_screenwidth()
         self.root.geometry(f"+{sw - w - 20}+20")
 
+    def _drag_start(self, event):
+        self._drag_dx = event.x_root - self.root.winfo_x()
+        self._drag_dy = event.y_root - self.root.winfo_y()
+
+    def _drag_move(self, event):
+        self.root.geometry(f"+{event.x_root - self._drag_dx}+{event.y_root - self._drag_dy}")
+
+    # --- periodic refresh ---
+
     def _poll(self):
         """Periodic refresh: reload tasks and reschedule."""
         self.refresh()
         self.root.after(POLL_INTERVAL_MS, self._poll)
 
+    # --- widgets helpers ---
+
+    def _make_button(self, parent, text, bg, fg, command, hover=None, small=False):
+        """Create a flat, colored button with a hover effect."""
+        btn = tk.Button(
+            parent, text=text, command=command, bg=bg, fg=fg,
+            activebackground=bg, activeforeground=fg, relief="flat",
+            font=(self.font, 8 if small else 9, "bold"),
+            padx=4 if small else 10, pady=1 if small else 4,
+            cursor="hand2", disabledforeground=FG_MUTED,
+        )
+        if hover:
+            btn.bind("<Enter>", lambda e, b=btn, c=hover: self._on_hover(b, c))
+            btn.bind("<Leave>", lambda e, b=btn, c=bg: self._on_hover(b, c))
+        return btn
+
+    @staticmethod
+    def _on_hover(btn, color):
+        if str(btn.cget("state")) != "disabled":
+            btn.config(bg=color)
+
     def toggle_list(self):
         """Expand/collapse the task list."""
         if self.list_visible:
             self.list_frame.pack_forget()
-            self.list_toggle.config(text="CHOISIR UNE TÂCHE  ▸")
             self.list_visible = False
         else:
-            self.list_frame.pack(padx=12, pady=(2, 4), fill="x", before=self.buttons)
-            self.list_toggle.config(text="CHOISIR UNE TÂCHE  ▾")
+            self.list_frame.pack(padx=14, pady=(2, 4), fill="x", before=self.buttons)
             self.list_visible = True
+        self._update_toggle_text()
         self.root.update_idletasks()
+
+    def _update_toggle_text(self):
+        arrow = "▾" if self.list_visible else "▸"
+        self.list_toggle.config(
+            text=f"CHOISIR UNE TÂCHE ({len(self.listed_tasks)})  {arrow}"
+        )
 
     @staticmethod
     def _format_item(task: Task) -> str:
         marker = "▶" if task.status == TaskStatus.IN_PROGRESS else "○"
         tag = PRIORITY_TAG[task.priority]
-        title = task.title if len(task.title) <= 34 else task.title[:31] + "…"
-        return f"{marker} [{tag}] {title}"
+        title = task.title if len(task.title) <= 36 else task.title[:33] + "…"
+        return f" {marker} [{tag}] {title}"
 
     def _on_select(self, event=None):
         """Track the task selected in the listbox."""
@@ -231,15 +503,21 @@ class TaskOverlay:
         task, count = get_current_task(self.storage)
         self.current_task = task
 
-        # Header
+        # Header: accent stripe + priority badge follow the current task
         if task is None:
-            self.title_label.config(text="Aucune tâche en cours 🎉")
+            self.stripe.config(bg=BORDER)
+            self.badge.config(text="", bg=BG)
+            self.title_label.config(text="✓ Aucune tâche en cours")
             self.meta_label.config(text="", fg=FG_DIM)
             self.desc_label.config(text="")
             self.count_label.config(text="")
         else:
-            self.title_label.config(text=task.title)
             color = PRIORITY_COLORS.get(task.priority, FG_DIM)
+            self.stripe.config(bg=color)
+            self.badge.config(
+                text=PRIORITY_LABELS.get(task.priority, "").upper(), bg=color,
+            )
+            self.title_label.config(text=task.title)
             meta_parts = [f"Priorité : {PRIORITY_LABELS.get(task.priority, task.priority.value)}"]
             if task.due_date:
                 due_str = f"Échéance : {task.due_date.isoformat()}"
@@ -253,25 +531,33 @@ class TaskOverlay:
             else:
                 self.count_label.config(text="")
 
-        # List of open tasks; preselect the current task when there is one
+        # List of open tasks. Keep the current scroll position across
+        # refreshes, and preserve the user's selection: only fall back to the
+        # current task when the selected task has disappeared.
+        yview = self.listbox.yview()
         self.listed_tasks = get_open_tasks(self.storage)
         self.listbox.delete(0, tk.END)
         for t in self.listed_tasks:
             self.listbox.insert(tk.END, self._format_item(t))
+        self.listbox.yview_moveto(yview[0])  # keep the scroll position across refreshes
 
         ids = [t.id for t in self.listed_tasks]
+        previous_selected = self.selected_id
         if self.selected_id not in ids:
-            # The selected task disappeared (e.g. completed via the CLI):
-            # fall back to the current task. A selection made by the user
-            # is deliberately preserved across refreshes.
             self.selected_id = task.id if task is not None and task.id in ids else None
+        selection_changed = self.selected_id != previous_selected
         if self.selected_id:
+            index = ids.index(self.selected_id)
             self.listbox.selection_clear(0, tk.END)
-            self.listbox.selection_set(ids.index(self.selected_id))
-            self.listbox.see(ids.index(self.selected_id))
+            self.listbox.selection_set(index)
+            # only scroll when the selection itself changed and is out of view,
+            # so the poll does not move the list under the user's cursor
+            if selection_changed and self.listbox.bbox(index) is None:
+                self.listbox.see(index)
         else:
             self.listbox.selection_clear(0, tk.END)
         self._update_buttons()
+        self._update_toggle_text()
 
     def mark_selected_in_progress(self):
         """Set the selected task as the current (in-progress) one."""
