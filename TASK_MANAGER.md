@@ -12,6 +12,7 @@ A CLI-based task management application built with Python.
 - **Statistics**: View task counts by status, priority, and overdue tasks
 - **Overlay GUI**: Always-on-top window showing the current in-progress task
 - **Data persistence**: Tasks are saved to a JSON file for persistence
+- **Notifications**: Get desktop notifications for task due dates, completions, and status changes (fully toggleable)
 
 ## Installation
 
@@ -67,6 +68,32 @@ python task.py stats
 
 # Launch the always-on-top overlay showing the current task
 python task.py overlay
+python task.py overlay
+```
+
+### Notification Commands
+
+```bash
+# Enable notifications
+python task.py notify on
+
+# Disable notifications
+python task.py notify off
+
+# Send a test notification
+python task.py notify test
+
+# Start the background notification monitor
+python task.py notify start
+
+# Stop the notification monitor (press Ctrl+C in its terminal)
+python task.py notify stop
+
+# Show current notification settings
+python task.py notify status
+
+# Create default notification config file
+python task.py notify config
 ```
 
 ### Overlay GUI
@@ -110,11 +137,13 @@ task_manager/
 ├── models.py             # Data models (Task, TaskStatus, TaskPriority)
 ├── storage.py            # Data persistence layer
 ├── overlay.py            # Always-on-top GUI overlay (tkinter)
-└── cli.py                # Command-line interface
+├── cli.py                # Command-line interface
+└── notifications.py      # Notification system (desktop notifications, monitoring)
 
 task.py                  # Convenience entry point script
-requirements.txt         # Dependencies (currently none - uses stdlib)
+requirements.txt         # Dependencies (tomli, tomli_w for TOML support)
 tasks.json               # Task data storage (created automatically)
+notifications.toml       # Notification configuration (created automatically)
 ```
 
 ## Data Model
@@ -140,6 +169,51 @@ This task manager is designed to be usable by agents (like Mistral Vibe) through
 5. **Delete tasks**: `python task.py delete <id> --force`
 
 The `--short` flag on the list command provides a more parseable output format for agents.
+
+## Notification System
+
+The task manager includes a **fully toggleable notification system** for important task events. Notifications are disabled by default.
+
+### Configuration
+
+Edit `notifications.toml` to customize the notification system:
+
+```toml
+[notifications]
+enabled = true              # Enable/disable all notifications
+check_interval_seconds = 30 # How often to check for changes
+
+# Notification triggers
+notify_on_due_soon = true      # Notify when task due within X hours
+due_soon_hours = 24            # Hours threshold for "due soon"
+notify_on_due_today = true     # Notify when task due today
+notify_on_overdue = true       # Notify when task is overdue
+notify_on_completed = true     # Notify when task is completed
+notify_on_added = true         # Notify when new task is added
+notify_on_status_change = true # Notify when task status changes
+
+# Sound options
+use_sound = false
+# sound_command = "paplay /usr/share/sounds/freedesktop/stereo/complete.oga"  # Linux
+# sound_command = "afplay /System/Library/Sounds/Ping.aiff"                 # macOS
+# sound_command = "powershell -Command \"[System.Media.SystemSounds]::Beep.Play()\""  # Windows
+```
+
+### How It Works
+
+1. The notification monitor runs as a **background process** (`task.py notify start`)
+2. It checks `tasks.json` periodically (default: every 30 seconds)
+3. When triggered, it sends **desktop notifications** using:
+   - `notify-send` on Linux
+   - `osascript` on macOS
+   - `win10toast` or PowerShell on Windows
+4. All notifications can be **individually toggled** in the config file
+
+### Requirements
+
+- **tomli** and **tomli_w**: For TOML configuration file support (`pip install tomli tomli_w`)
+- **win10toast** (optional): For better Windows notifications (`pip install win10toast`)
+- Platform-specific notification systems (usually pre-installed)
 
 ## Future Enhancements
 

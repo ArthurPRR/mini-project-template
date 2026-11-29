@@ -1,5 +1,10 @@
 # Task Manager dependencies
-# Only the Python standard library is used.
 # The overlay GUI (task.py overlay) uses tkinter, which ships with Python
 # but requires Tk support installed on the system (e.g. python3-tk).
-# Add any additional dependencies here as needed
+
+# For notification configuration (TOML file support)
+tomli>=2.0.0
+ tomli_w>=1.0.0
+
+# Optional: For better Windows notifications
+# win10toast>=1.0.0

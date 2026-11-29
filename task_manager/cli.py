@@ -98,6 +98,31 @@ Examples:
         # Overlay command
         subparsers.add_parser('overlay', help='Launch the always-on-top overlay showing the current task')
 
+        # Notification commands
+        notify_parser = subparsers.add_parser('notify', help='Manage notifications')
+        notify_subparsers = notify_parser.add_subparsers(dest='notify_command', help='Notification commands')
+        
+        # notify on - Enable notifications
+        notify_on_parser = notify_subparsers.add_parser('on', help='Enable notifications')
+        
+        # notify off - Disable notifications
+        notify_off_parser = notify_subparsers.add_parser('off', help='Disable notifications')
+        
+        # notify test - Send a test notification
+        notify_test_parser = notify_subparsers.add_parser('test', help='Send a test notification')
+        
+        # notify start - Start the notification monitor (background process)
+        notify_start_parser = notify_subparsers.add_parser('start', help='Start the notification monitor')
+        
+        # notify stop - Stop the notification monitor
+        notify_stop_parser = notify_subparsers.add_parser('stop', help='Stop the notification monitor')
+        
+        # notify status - Show notification status
+        notify_status_parser = notify_subparsers.add_parser('status', help='Show notification status')
+        
+        # notify config - Initialize notification config file
+        notify_config_parser = notify_subparsers.add_parser('config', help='Create default notification config file')
+
         args = parser.parse_args()
         
         if not args.command:
@@ -119,6 +144,8 @@ Examples:
             self.handle_stats(args)
         elif args.command == 'overlay':
             self.handle_overlay(args)
+        elif args.command == 'notify':
+            self.handle_notify(args)
         else:
             parser.print_help()
     
@@ -339,3 +366,106 @@ Examples:
             print("The overlay requires tkinter (Python standard library with Tk support).")
             return
         run_overlay(self.storage.storage_file)
+
+    def handle_notify(self, args):
+        """Handle notification commands"""
+        try:
+            from .notifications import (
+                NotificationManager,
+                NotificationConfig,
+                create_default_config,
+                get_notification_config,
+            )
+        except ImportError as e:
+            print(f"Notification system not available: {e}")
+            print("Ensure notifications.py exists and tomli_w is installed (pip install tomli_w)")
+            return
+
+        if args.notify_command == 'on':
+            self._enable_notifications()
+        elif args.notify_command == 'off':
+            self._disable_notifications()
+        elif args.notify_command == 'test':
+            self._send_test_notification()
+        elif args.notify_command == 'start':
+            self._start_notification_monitor()
+        elif args.notify_command == 'stop':
+            self._stop_notification_monitor()
+        elif args.notify_command == 'status':
+            self._show_notification_status()
+        elif args.notify_command == 'config':
+            create_default_config()
+        else:
+            print("Use: task notify <on|off|test|start|stop|status|config>")
+
+    def _enable_notifications(self):
+        """Enable notifications in the config file."""
+        try:
+            from .notifications import NotificationConfig, DEFAULT_CONFIG_PATH
+            config = NotificationConfig.load()
+            config.enabled = True
+            config.save()
+            print("Notifications enabled.")
+            print(f"Edit {DEFAULT_CONFIG_PATH} to customize settings.")
+        except Exception as e:
+            print(f"Failed to enable notifications: {e}")
+
+    def _disable_notifications(self):
+        """Disable notifications in the config file."""
+        try:
+            from .notifications import NotificationConfig
+            config = NotificationConfig.load()
+            config.enabled = False
+            config.save()
+            print("Notifications disabled.")
+        except Exception as e:
+            print(f"Failed to disable notifications: {e}")
+
+    def _send_test_notification(self):
+        """Send a test notification."""
+        try:
+            from .notifications import NotificationManager, NotificationConfig
+            config = NotificationConfig.load()
+            manager = NotificationManager(self.storage, config)
+            print("Sending test notification...")
+            manager.send_test_notification()
+        except Exception as e:
+            print(f"Failed to send test notification: {e}")
+
+    def _start_notification_monitor(self):
+        """Start the background notification monitor."""
+        try:
+            from .notifications import run_notification_monitor
+            print("Starting notification monitor...")
+            print("Press Ctrl+C to stop the monitor.")
+            run_notification_monitor(self.storage.storage_file)
+        except Exception as e:
+            print(f"Failed to start notification monitor: {e}")
+
+    def _stop_notification_monitor(self):
+        """Stop the notification monitor (kills the background process)."""
+        print("To stop the notification monitor, press Ctrl+C in its terminal window.")
+        print("Or you can disable notifications with: task notify off")
+
+    def _show_notification_status(self):
+        """Show current notification configuration."""
+        try:
+            from .notifications import NotificationConfig
+            config = NotificationConfig.load()
+            print(f"\n{'='*40}")
+            print(f"  NOTIFICATION STATUS")
+            print(f"{'='*40}")
+            print(f"Enabled: {config.enabled}")
+            print(f"Check interval: {config.check_interval_seconds} seconds")
+            print(f"\nNotification triggers:")
+            print(f"  Due soon (within {config.due_soon_hours} hours): {config.notify_on_due_soon}")
+            print(f"  Due today: {config.notify_on_due_today}")
+            print(f"  Overdue: {config.notify_on_overdue}")
+            print(f"  Completed: {config.notify_on_completed}")
+            print(f"  Added: {config.notify_on_added}")
+            print(f"  Status change: {config.notify_on_status_change}")
+            print(f"\nSound: {config.use_sound}")
+            if config.sound_command:
+                print(f"  Sound command: {config.sound_command}")
+        except Exception as e:
+            print(f"Failed to show notification status: {e}")
