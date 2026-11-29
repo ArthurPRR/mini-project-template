@@ -1,0 +1,12 @@
+[notifications]
+enabled = false
+check_interval_seconds = 30
+notify_on_due_soon = true
+due_soon_hours = 24
+notify_on_due_today = true
+notify_on_overdue = true
+notify_on_completed = true
+notify_on_added = true
+notify_on_status_change = true
+use_sound = false
+sound_command = ""

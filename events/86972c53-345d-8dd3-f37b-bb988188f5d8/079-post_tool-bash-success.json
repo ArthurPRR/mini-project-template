@@ -1,0 +1,44 @@
+{
+  "seq": 79,
+  "received_at": "2026-11-29T08:51:47.354567+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "c5hIAB4SJ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python -m pip install --break-system-packages tomli tomli_w"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python -m pip install --break-system-packages tomli tomli_w",
+      "returncode": 0,
+      "stderr": [
+        "",
+        "[notice] A new release of pip is available: 25.0.1 -> 26.3",
+        "[notice] To update, run: pip install --upgrade pip",
+        ""
+      ],
+      "stdout": [
+        "Collecting tomli",
+        "  Downloading tomli-2.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)",
+        "Collecting tomli_w",
+        "  Using cached tomli_w-1.2.0-py3-none-any.whl.metadata (5.7 kB)",
+        "Downloading tomli-2.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (283 kB)",
+        "Using cached tomli_w-1.2.0-py3-none-any.whl (6.7 kB)",
+        "Installing collected packages: tomli_w, tomli",
+        "Successfully installed tomli-2.5.0 tomli_w-1.2.0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

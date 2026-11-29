@@ -1,0 +1,46 @@
+{
+  "seq": 9,
+  "received_at": "2026-11-29T08:35:43.344377+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "y2w57So9i",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 60",
+        "drwxr-xr-x 7 arpierre arpierre 4096 Nov 29 09:32 .",
+        "drwxr-xr-x 5 arpierre arpierre 4096 Nov 28 11:18 ..",
+        "drwxr-xr-x 7 arpierre arpierre 4096 Nov 29 09:32 .git",
+        "-rw-r--r-- 1 arpierre arpierre  522 Nov 28 11:38 .gitignore",
+        "drwxr-xr-x 3 arpierre arpierre 4096 Nov 28 11:18 .vibe",
+        "-rw-r--r-- 1 arpierre arpierre 1152 Nov 28 11:18 AGENTS.md",
+        "-rw-r--r-- 1 arpierre arpierre 2915 Nov 28 11:18 README.md",
+        "-rw-r--r-- 1 arpierre arpierre 5529 Nov 29 09:32 TASK_MANAGER.md",
+        "drwxr-xr-x 6 arpierre arpierre 4096 Nov 29 09:32 events",
+        "-rw-r--r-- 1 arpierre arpierre  264 Nov 28 14:19 requirements.txt",
+        "-rwx--x--x 1 arpierre arpierre  328 Nov 28 11:24 task.py",
+        "drwxr-xr-x 3 arpierre arpierre 4096 Nov 29 09:32 task_manager",
+        "-rw-r--r-- 1 arpierre arpierre  299 Nov 28 14:21 tasks.json",
+        "drwxr-xr-x 3 arpierre arpierre 4096 Nov 28 14:19 tests",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "seq": 67,
+  "received_at": "2026-11-29T08:51:23.576819+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Zk9e1Z5iW",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py notify status"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py notify status",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Notification system not available: No module named 'tomli_w'",
+        "Ensure notifications.py exists and tomli_w is installed (pip install tomli_w)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

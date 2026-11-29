@@ -1,0 +1,15 @@
+{
+  "seq": 4,
+  "received_at": "2026-11-29T08:33:27.512399+00:00",
+  "hook_event_name": "notification",
+  "event": {
+    "hook_event_name": "notification",
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "notification_type": "turn_completed",
+    "message": "Vibe finished its turn",
+    "agent_name": "accept-edits"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seq": 28,
+  "received_at": "2026-11-29T08:36:23.559495+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "27K0N39lt",
+    "tool_input": {
+      "file_path": "notifications.toml",
+      "content": [
+        "# Notification System Configuration",
+        "# Set enabled = true to turn on notifications",
+        "",
+        "[notifications]",
+        "enabled = false",
+        "check_interval_seconds = 30  # How often to check for changes (in seconds)",
+        "",
+        "# What to notify about",
+        "notify_on_due_soon = true      # Notify when task is due within due_soon_hours",
+        "due_soon_hours = 24            # Hours before due date to trigger \"due soon\" notification",
+        "notify_on_due_today = true     # Notify when task is due today",
+        "notify_on_overdue = true       # Notify when task is past due",
+        "notify_on_completed = true     # Notify when task is marked as completed",
+        "notify_on_added = true         # Notify when a new task is added",
+        "notify_on_status_change = true # Notify when task status changes",
+        "",
+        "# Sound options",
+        "use_sound = false",
+        "# sound_command = \"\"           # Uncomment and set to enable sounds",
+        "# Examples:",
+        "#   Linux: sound_command = \"paplay /usr/share/sounds/freedesktop/stereo/complete.oga\"",
+        "#   macOS: sound_command = \"afplay /System/Library/Sounds/Ping.aiff\"",
+        "#   Windows: sound_command = \"powershell -Command \\\"[System.Media.SystemSounds]::Beep.Play()\\\"\"",
+        ""
+      ]
+    }
+  }
+}

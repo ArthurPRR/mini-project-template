@@ -1,0 +1,63 @@
+{
+  "seq": 49,
+  "received_at": "2026-11-29T08:36:57.400444+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "y3TwEhxsS",
+    "tool_input": {
+      "file_path": "TASK_MANAGER.md",
+      "new_string": [
+        "## Project Structure",
+        "",
+        "```",
+        "task_manager/",
+        "├── __init__.py          # Package initialization",
+        "├── __main__.py           # Entry point for python -m task_manager",
+        "├── main.py               # Main application entry point",
+        "├── models.py             # Data models (Task, TaskStatus, TaskPriority)",
+        "├── storage.py            # Data persistence layer",
+        "├── overlay.py            # Always-on-top GUI overlay (tkinter)",
+        "├── cli.py                # Command-line interface",
+        "└── notifications.py      # Notification system (desktop notifications, monitoring)",
+        "",
+        "task.py                  # Convenience entry point script",
+        "requirements.txt         # Dependencies (tomli, tomli_w for TOML support)",
+        "tasks.json               # Task data storage (created automatically)",
+        "notifications.toml       # Notification configuration (created automatically)",
+        "```"
+      ],
+      "old_string": [
+        "## Project Structure",
+        "",
+        "```",
+        "task_manager/",
+        "├── __init__.py          # Package initialization",
+        "├── __main__.py           # Entry point for python -m task_manager",
+        "├── main.py               # Main application entry point",
+        "├── models.py             # Data models (Task, TaskStatus, TaskPriority)",
+        "├── storage.py            # Data persistence layer",
+        "├── overlay.py            # Always-on-top GUI overlay (tkinter)",
+        "└── cli.py                # Command-line interface",
+        "",
+        "task.py                  # Convenience entry point script",
+        "requirements.txt         # Dependencies (currently none - uses stdlib)",
+        "tasks.json               # Task data storage (created automatically)",
+        "```"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/arpierre/Documents/S9/Agent/mini-project-template/TASK_MANAGER.md",
+      "lines_changed": 18,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

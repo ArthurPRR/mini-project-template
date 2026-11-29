@@ -1,0 +1,89 @@
+{
+  "seq": 27,
+  "received_at": "2026-11-29T08:36:20.976566+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "D7Hmmqd7Z",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Create notifications.py module with cross-platform desktop notifications",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Create notifications.toml config file with toggleable settings",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Add notification CLI commands to cli.py",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Create a background monitor for task events (due dates, status changes)",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Update TASK_MANAGER.md with notification usage",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Create notifications.py module with cross-platform desktop notifications",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Create notifications.toml config file with toggleable settings",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Add notification CLI commands to cli.py",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Create a background monitor for task events (due dates, status changes)",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Update TASK_MANAGER.md with notification usage",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
