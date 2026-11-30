@@ -1,0 +1,40 @@
+{
+  "seq": 376,
+  "received_at": "2026-11-30T13:20:21.535911+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OqJgMxd98",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py list --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py list --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "ID                                   Title                          Priority   Status          Due         ",
+        "----------------------------------------------------------------------------------------------------",
+        "c4a5e471...                         Buy groceries                  HIG        completed       -           ",
+        "655094d6...                         Buy groceries                  HIG        pending         -           ",
+        "0a0104b0...                         Terminer le projet             MED        pending         -           ",
+        "40cee950...                         Faire les courses              MED        pending         -           ",
+        "",
+        "Total: 4 tasks",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

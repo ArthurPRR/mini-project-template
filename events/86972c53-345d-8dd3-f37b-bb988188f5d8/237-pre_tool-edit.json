@@ -1,0 +1,59 @@
+{
+  "seq": 237,
+  "received_at": "2026-11-30T13:16:36.741913+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "bFuYpaPgp",
+    "tool_input": {
+      "file_path": "task_manager/storage.py",
+      "old_string": [
+        "    def get_overdue_tasks(self) -> List[Task]:",
+        "        \"\"\"Get tasks that are overdue\"\"\"",
+        "        from datetime import date",
+        "        today = date.today()",
+        "        return [",
+        "            task for task in self.tasks ",
+        "            if task.due_date and task.due_date < today and task.status != TaskStatus.COMPLETED",
+        "        ]"
+      ],
+      "new_string": [
+        "    def get_overdue_tasks(self) -> List[Task]:",
+        "        \"\"\"Get tasks that are overdue\"\"\"",
+        "        from datetime import date",
+        "        today = date.today()",
+        "        return [",
+        "            task for task in self.tasks ",
+        "            if task.due_date and task.due_date < today and task.status != TaskStatus.COMPLETED",
+        "        ]",
+        "    ",
+        "    def get_tasks_by_category(self, category: str) -> List[Task]:",
+        "        \"\"\"Get tasks filtered by category\"\"\"",
+        "        return [task for task in self.tasks if category in task.categories]",
+        "    ",
+        "    def get_tasks_by_tag(self, tag: str) -> List[Task]:",
+        "        \"\"\"Get tasks filtered by tag\"\"\"",
+        "        return [task for task in self.tasks if tag in task.tags]",
+        "    ",
+        "    def get_all_categories(self) -> List[str]:",
+        "        \"\"\"Get all unique categories from all tasks\"\"\"",
+        "        categories = set()",
+        "        for task in self.tasks:",
+        "            categories.update(task.categories)",
+        "        return sorted(list(categories))",
+        "    ",
+        "    def get_all_tags(self) -> List[str]:",
+        "        \"\"\"Get all unique tags from all tasks\"\"\"",
+        "        tags = set()",
+        "        for task in self.tasks:",
+        "            tags.update(task.tags)",
+        "        return sorted(list(tags))"
+      ]
+    }
+  }
+}

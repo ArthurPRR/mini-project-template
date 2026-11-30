@@ -1,0 +1,29 @@
+{
+  "seq": 158,
+  "received_at": "2026-11-30T08:55:07.889396+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "m331kpFUF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python -c \"import tkinter; root = tkinter.Tk(); root.destroy()\" 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python -c \"import tkinter; root = tkinter.Tk(); root.destroy()\" 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

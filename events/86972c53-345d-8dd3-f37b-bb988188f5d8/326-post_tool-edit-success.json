@@ -1,0 +1,49 @@
+{
+  "seq": 326,
+  "received_at": "2026-11-30T13:19:01.641352+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "qBQjGiUcn",
+    "tool_input": {
+      "file_path": "TASK_MANAGER.md",
+      "new_string": [
+        "# Filter tasks by priority",
+        "python task.py list --priority high",
+        "python task.py list --priority medium",
+        "",
+        "# Filter tasks by category",
+        "python task.py list --category work",
+        "python task.py list --category personal",
+        "",
+        "# Filter tasks by tag",
+        "python task.py list --tag urgent",
+        "python task.py list --tag backend",
+        "",
+        "# Show overdue tasks",
+        "python task.py list --overdue"
+      ],
+      "old_string": [
+        "# Filter tasks by priority",
+        "python task.py list --priority high",
+        "python task.py list --priority medium",
+        "",
+        "# Show overdue tasks",
+        "python task.py list --overdue"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/arpierre/Documents/S9/Agent/mini-project-template/TASK_MANAGER.md",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

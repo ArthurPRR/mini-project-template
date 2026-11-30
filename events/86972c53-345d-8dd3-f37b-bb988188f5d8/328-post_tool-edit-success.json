@@ -1,0 +1,41 @@
+{
+  "seq": 328,
+  "received_at": "2026-11-30T13:19:04.658271+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "5Pa3fZkmv",
+    "tool_input": {
+      "file_path": "TASK_MANAGER.md",
+      "new_string": [
+        "# Update a task",
+        "python task.py update <task-id> --status completed",
+        "python task.py update <task-id> --priority high --due 2024-12-31",
+        "",
+        "# Update task categories and tags",
+        "python task.py update <task-id> --category work --category important",
+        "python task.py update <task-id> --add-tag urgent --rm-tag old-tag",
+        "python task.py update <task-id> --clear-categories",
+        "python task.py update <task-id> --clear-tags"
+      ],
+      "old_string": [
+        "# Update a task",
+        "python task.py update <task-id> --status completed",
+        "python task.py update <task-id> --priority high --due 2024-12-31"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/arpierre/Documents/S9/Agent/mini-project-template/TASK_MANAGER.md",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

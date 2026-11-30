@@ -1,0 +1,60 @@
+{
+  "seq": 360,
+  "received_at": "2026-11-30T13:19:55.732796+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "suRLDLJqP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py update --help"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && python task.py update --help",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "usage: task.py update [-h] [-t TITLE] [-d DESCRIPTION]",
+        "                      [-p {low,medium,high,critical}]",
+        "                      [-s {pending,in_progress,completed,archived}]",
+        "                      [--due DUE] [-c CATEGORY] [--rm-category RM_CATEGORY]",
+        "                      [--clear-categories] [--add-tag ADD_TAG]",
+        "                      [--rm-tag RM_TAG] [--clear-tags]",
+        "                      task_id",
+        "",
+        "positional arguments:",
+        "  task_id               Task ID",
+        "",
+        "options:",
+        "  -h, --help            show this help message and exit",
+        "  -t, --title TITLE     New title",
+        "  -d, --description DESCRIPTION",
+        "                        New description",
+        "  -p, --priority {low,medium,high,critical}",
+        "                        New priority",
+        "  -s, --status {pending,in_progress,completed,archived}",
+        "                        New status",
+        "  --due DUE             New due date (YYYY-MM-DD)",
+        "  -c, --category CATEGORY",
+        "                        Add task category (can be used multiple times)",
+        "  --rm-category RM_CATEGORY",
+        "                        Remove task category (can be used multiple times)",
+        "  --clear-categories    Remove all categories from task",
+        "  --add-tag ADD_TAG     Add task tag (can be used multiple times)",
+        "  --rm-tag RM_TAG       Remove task tag (can be used multiple times)",
+        "  --clear-tags          Remove all tags from task",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

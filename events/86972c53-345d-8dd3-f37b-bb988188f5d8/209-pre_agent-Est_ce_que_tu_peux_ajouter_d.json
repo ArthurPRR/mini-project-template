@@ -1,0 +1,15 @@
+{
+  "seq": 209,
+  "received_at": "2026-11-30T13:15:02.417895+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/86972c53-345d-8dd3-f37b-bb988188f5d8",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "accept-edits",
+    "turn_id": "turn-2b344da95c55fd85f5fe7d5c3ac0820b",
+    "prompt": "Est ce que tu peux ajouter d'autres fonctionnalités qui ne soient pas directement en lien à l'overlay ? on pourra voir plus tard pour les intégrer"
+  }
+}
