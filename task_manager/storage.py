@@ -7,7 +7,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 from typing import List, Optional
-from .models import Task, TaskStatus, TaskPriority
+from .models import Task, SubTask, TaskStatus, TaskPriority
 
 
 class TaskStorage:
@@ -100,6 +100,35 @@ class TaskStorage:
                 self.save()
                 return True
         return False
+
+    def add_subtask(self, task_id: str, title: str) -> Optional[SubTask]:
+        """Add a subtask to a task; returns the SubTask or None"""
+        task = self.get_task(task_id)
+        if not task:
+            return None
+        sub = task.add_subtask(title)
+        self.save()
+        return sub
+
+    def toggle_subtask(self, task_id: str, subtask_id: str) -> Optional[SubTask]:
+        """Toggle a subtask's completed flag; returns the SubTask or None"""
+        task = self.get_task(task_id)
+        if not task:
+            return None
+        sub = task.toggle_subtask(subtask_id)
+        if sub is not None:
+            self.save()
+        return sub
+
+    def remove_subtask(self, task_id: str, subtask_id: str) -> bool:
+        """Remove a subtask from a task"""
+        task = self.get_task(task_id)
+        if not task:
+            return False
+        removed = task.remove_subtask(subtask_id)
+        if removed:
+            self.save()
+        return removed
     
     def get_tasks_by_status(self, status: TaskStatus) -> List[Task]:
         """Get tasks filtered by status"""

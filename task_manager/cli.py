@@ -36,6 +36,8 @@ Examples:
   task update <task-id> --status completed
   task update <task-id> --add-tag important --category personal
   task delete <task-id>
+  task subtask <task-id> add "Buy milk"
+  task subtask <task-id> toggle <subtask-id>
   task categories
   task tags
   task overlay
@@ -140,6 +142,14 @@ Examples:
         # Status command
         status_parser = subparsers.add_parser('stats', help='Show task statistics')
 
+        # Subtask command
+        subtask_parser = subparsers.add_parser('subtask', help='Manage subtasks of a task')
+        subtask_parser.add_argument('task_id', help='Task ID')
+        subtask_parser.add_argument('action', choices=['list', 'add', 'toggle', 'rm'],
+                                    help='list: show subtasks, add: add one, toggle: flip done, rm: remove')
+        subtask_parser.add_argument('value', nargs='?',
+                                    help='Subtask title (add) or subtask ID/prefix (toggle, rm)')
+
         # Overlay command
         subparsers.add_parser('overlay', help='Launch the always-on-top overlay showing the current task')
 
@@ -191,6 +201,8 @@ Examples:
             self.handle_tags(args)
         elif args.command == 'stats':
             self.handle_stats(args)
+        elif args.command == 'subtask':
+            self.handle_subtask(args)
         elif args.command == 'overlay':
             self.handle_overlay(args)
         elif args.command == 'notify':
@@ -309,9 +321,12 @@ Examples:
                 print(f"   Categories: {', '.join(task.categories)}")
             if task.tags:
                 print(f"   Tags: {', '.join(task.tags)}")
+            if task.subtasks:
+                done, total = task.subtask_progress()
+                print(f"   Subtasks: {done}/{total} done")
             if task.description:
                 print(f"   Description: {task.description}")
-    
+
     def handle_show(self, args):
         """Handle the show command"""
         task = self.storage.get_task(args.task_id)
@@ -350,7 +365,53 @@ Examples:
             print(f"Tags: {', '.join(task.tags)}")
         else:
             print(f"\nDescription: (No description)")
-    
+
+        done, total = task.subtask_progress()
+        if total:
+            print(f"\nSubtasks ({done}/{total}):")
+            for s in task.subtasks:
+                mark = "x" if s.completed else " "
+                print(f"  [{mark}] {s.title}  (id: {s.id[:8]}...)")
+
+    def handle_subtask(self, args):
+        """Handle the subtask command: list / add / toggle / rm"""
+        task = self.storage.get_task(args.task_id)
+        if not task:
+            print(f"Task with ID '{args.task_id}' not found.")
+            return
+
+        action = args.action
+        if action == 'list':
+            done, total = task.subtask_progress()
+            print(f"\nSubtasks of '{task.title}' ({done}/{total}):")
+            if not task.subtasks:
+                print("  (none)")
+            for s in task.subtasks:
+                mark = "x" if s.completed else " "
+                print(f"  [{mark}] {s.title}  (id: {s.id[:8]}...)")
+        elif action == 'add':
+            if not args.value:
+                print('Usage: task subtask <task-id> add "subtask title"')
+                return
+            sub = self.storage.add_subtask(task.id, args.value)
+            print(f"Subtask added: [{sub.id[:8]}...] {sub.title}")
+        elif action in ('toggle', 'rm'):
+            if not args.value:
+                print(f"Usage: task subtask <task-id> {action} <subtask-id>")
+                return
+            if action == 'toggle':
+                sub = self.storage.toggle_subtask(task.id, args.value)
+                if sub:
+                    state = "done" if sub.completed else "not done"
+                    print(f"Subtask '{sub.title}' -> {state} [{sub.id[:8]}...]")
+                else:
+                    print(f"Subtask '{args.value}' not found in '{task.title}'.")
+            else:
+                if self.storage.remove_subtask(task.id, args.value):
+                    print(f"Subtask '{args.value}' removed from '{task.title}'.")
+                else:
+                    print(f"Subtask '{args.value}' not found in '{task.title}'.")
+
     def handle_update(self, args):
         """Handle the update command"""
         updates = {}

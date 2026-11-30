@@ -1,0 +1,36 @@
+{
+  "seq": 412,
+  "received_at": "2026-11-30T13:36:41.887466+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "5fvBuMRmB",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "old_string": [
+        "            if task.tags:",
+        "                print(f\"   Tags: {', '.join(task.tags)}\")",
+        "            if task.description:",
+        "                print(f\"   Description: {task.description}\")",
+        "    ",
+        "    def handle_show(self, args):"
+      ],
+      "new_string": [
+        "            if task.tags:",
+        "                print(f\"   Tags: {', '.join(task.tags)}\")",
+        "            if task.subtasks:",
+        "                done, total = task.subtask_progress()",
+        "                print(f\"   Subtasks: {done}/{total} done\")",
+        "            if task.description:",
+        "                print(f\"   Description: {task.description}\")",
+        "",
+        "    def handle_show(self, args):"
+      ]
+    }
+  }
+}

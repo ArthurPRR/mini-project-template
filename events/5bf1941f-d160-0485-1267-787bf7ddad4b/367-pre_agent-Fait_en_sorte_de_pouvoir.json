@@ -1,0 +1,15 @@
+{
+  "seq": 367,
+  "received_at": "2026-11-30T13:32:58.469911+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e4f5c360dc9d64bee2cbdd6b0d0d8102",
+    "prompt": "Fait en sorte de pouvoir avoir une tâche qui contient des sous-tâches (on fera la gestion dans l'overlay après)"
+  }
+}

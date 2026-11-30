@@ -1,0 +1,60 @@
+{
+  "seq": 411,
+  "received_at": "2026-11-30T13:36:01.718066+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "CkSTFgbGf",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "limit": 25,
+      "offset": 300
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "        print(f\"\\nTotal: {len(tasks)} tasks\")",
+        "    ",
+        "    def print_detailed_list(self, tasks: List[Task]):",
+        "        \"\"\"Print a detailed list of tasks\"\"\"",
+        "        from datetime import datetime, date",
+        "        today = date.today()",
+        "        ",
+        "        for i, task in enumerate(tasks, 1):",
+        "            due_str = task.due_date.strftime('%Y-%m-%d') if task.due_date else \"No due date\"",
+        "            overdue = task.due_date and task.due_date < today and task.status != TaskStatus.COMPLETED",
+        "            ",
+        "            print(f\"\\n{i}. {task.title}\")",
+        "            print(f\"   ID: {task.id}\")",
+        "            print(f\"   Status: {task.status.value.upper()}\")",
+        "            print(f\"   Priority: {task.priority.value.upper()}\")",
+        "            print(f\"   Due: {due_str}\" + (\" (OVERDUE!)\" if overdue else \"\"))",
+        "            print(f\"   Created: {task.created_at.strftime('%Y-%m-%d %H:%M')}\")",
+        "            if task.categories:",
+        "                print(f\"   Categories: {', '.join(task.categories)}\")",
+        "            if task.tags:",
+        "                print(f\"   Tags: {', '.join(task.tags)}\")",
+        "            if task.description:",
+        "                print(f\"   Description: {task.description}\")",
+        "    ",
+        "    def handle_show(self, args):",
+        ""
+      ],
+      "file_size_bytes": 28501,
+      "lines_read": 25,
+      "next_offset": 325,
+      "offset": 300,
+      "path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "returned_bytes": 1165,
+      "total_lines": 682,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 89
+  }
+}

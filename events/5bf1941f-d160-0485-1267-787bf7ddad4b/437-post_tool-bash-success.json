@@ -1,0 +1,58 @@
+{
+  "seq": 437,
+  "received_at": "2026-11-30T13:38:34.433595+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jrvC1Q1sr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && sed -n '212,232p' TASK_MANAGER.md && python3 task.py --help >/dev/null && echo \"CLI OK\" && timeout 2 python3 task.py overlay; echo \"overlay exit: $?\" && git status --short | grep -v events/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && sed -n '212,232p' TASK_MANAGER.md && python3 task.py --help >/dev/null && echo \"CLI OK\" && timeout 2 python3 task.py overlay; echo \"overlay exit: $?\" && git status --short | grep -v events/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "## Project Structure",
+        "",
+        "```",
+        "task_manager/",
+        "├── __init__.py          # Package initialization",
+        "├── __main__.py           # Entry point for python -m task_manager",
+        "├── main.py               # Main application entry point",
+        "├── models.py             # Data models (Task, TaskStatus, TaskPriority)",
+        "├── storage.py            # Data persistence layer",
+        "├── overlay.py            # Always-on-top GUI overlay (tkinter)",
+        "├── cli.py                # Command-line interface",
+        "└── notifications.py      # Notification system (desktop notifications, monitoring)",
+        "",
+        "task.py                  # Convenience entry point script",
+        "requirements.txt         # Dependencies (tomli, tomli_w for TOML support)",
+        "tasks.json               # Task data storage (created automatically)",
+        "notifications.toml       # Notification configuration (created automatically)",
+        "```",
+        "",
+        "## Data Model",
+        "CLI OK",
+        "overlay exit: 124",
+        " M TASK_MANAGER.md",
+        " M task_manager/cli.py",
+        " M task_manager/models.py",
+        " M task_manager/storage.py",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4008
+  }
+}

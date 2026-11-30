@@ -90,9 +90,29 @@ python task.py tags
 # Show statistics
 python task.py stats
 
+# Subtasks: a task can contain checkable subtasks
+python task.py subtask <task-id> add "Buy milk"
+python task.py subtask <task-id> list
+python task.py subtask <task-id> toggle <subtask-id-or-prefix>
+python task.py subtask <task-id> rm <subtask-id-or-prefix>
+
 # Launch the always-on-top overlay showing the current task
 python task.py overlay
 ```
+
+### Subtasks
+
+A task can contain **subtasks** (small checkable items). Subtask IDs can be
+abbreviated to a unique prefix (e.g. the first 8 characters).
+
+```bash
+python task.py subtask <task-id> add "Rédiger l'intro"
+python task.py subtask <task-id> list          # shows [x]/[ ] and (done/total)
+python task.py subtask <task-id> toggle a9edc765
+python task.py subtask <task-id> rm a9edc765
+```
+
+`show <task-id>` and `list` also display the subtask progress.
 
 ### Categories and Tags
 
@@ -218,6 +238,7 @@ notifications.toml       # Notification configuration (created automatically)
 - `status`: One of: pending, in_progress, completed, archived
 - `priority`: One of: low, medium, high, critical
 - `due_date`: Due date (optional, YYYY-MM-DD format)
+- `subtasks`: List of `SubTask` objects (`id`, `title`, `completed`)
 - `created_at`: Creation timestamp
 - `updated_at`: Last update timestamp
 - `categories`: List of categories (optional, e.g., ["work", "personal"])

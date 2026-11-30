@@ -4,7 +4,7 @@ Task data models
 
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, date
-from typing import Optional, List
+from typing import Optional, List, Tuple
 from enum import Enum
 import uuid
 
@@ -26,6 +26,25 @@ class TaskPriority(Enum):
 
 
 @dataclass
+class SubTask:
+    """A small checkable item inside a task"""
+    title: str
+    completed: bool = False
+    id: str = field(default_factory=lambda: str(uuid.uuid4()))
+
+    def to_dict(self) -> dict:
+        return {"id": self.id, "title": self.title, "completed": self.completed}
+
+    @classmethod
+    def from_dict(cls, data: dict) -> 'SubTask':
+        return cls(
+            title=data.get("title", ""),
+            completed=bool(data.get("completed", False)),
+            id=data.get("id") or str(uuid.uuid4()),
+        )
+
+
+@dataclass
 class Task:
     """Represents a single task"""
     title: str
@@ -38,7 +57,8 @@ class Task:
     updated_at: datetime = field(default_factory=datetime.now)
     categories: List[str] = field(default_factory=list)
     tags: List[str] = field(default_factory=list)
-    
+    subtasks: List[SubTask] = field(default_factory=list)
+
     def to_dict(self) -> dict:
         """Convert task to dictionary for serialization"""
         data = asdict(self)
@@ -56,6 +76,8 @@ class Task:
         # Ensure categories and tags are lists (not tuples from asdict)
         data['categories'] = list(self.categories)
         data['tags'] = list(self.tags)
+        # Serialize subtasks explicitly
+        data['subtasks'] = [s.to_dict() for s in self.subtasks]
         return data
     
     @classmethod
@@ -76,6 +98,8 @@ class Task:
         # Ensure categories and tags are lists
         data['categories'] = data.get('categories', [])
         data['tags'] = data.get('tags', [])
+        # Convert subtasks back to SubTask objects (absent in older files)
+        data['subtasks'] = [SubTask.from_dict(s) for s in data.get('subtasks') or []]
         return cls(**data)
     
     def mark_complete(self):
@@ -107,6 +131,42 @@ class Task:
         """Update task due date"""
         self.due_date = due_date
         self.updated_at = datetime.now()
+
+    def add_subtask(self, title: str) -> SubTask:
+        """Add a subtask to this task"""
+        sub = SubTask(title=title)
+        self.subtasks.append(sub)
+        self.updated_at = datetime.now()
+        return sub
+
+    def find_subtask(self, subtask_id: str) -> Optional[SubTask]:
+        """Find a subtask by exact id or unique id prefix"""
+        if not subtask_id:
+            return None
+        matches = [s for s in self.subtasks if s.id == subtask_id or s.id.startswith(subtask_id)]
+        return matches[0] if len(matches) == 1 else None
+
+    def toggle_subtask(self, subtask_id: str) -> Optional[SubTask]:
+        """Toggle the completed flag of a subtask"""
+        sub = self.find_subtask(subtask_id)
+        if sub is not None:
+            sub.completed = not sub.completed
+            self.updated_at = datetime.now()
+        return sub
+
+    def remove_subtask(self, subtask_id: str) -> bool:
+        """Remove a subtask by id (or unique prefix)"""
+        sub = self.find_subtask(subtask_id)
+        if sub is None:
+            return False
+        self.subtasks.remove(sub)
+        self.updated_at = datetime.now()
+        return True
+
+    def subtask_progress(self) -> Tuple[int, int]:
+        """Return (completed subtasks, total subtasks)"""
+        done = sum(1 for s in self.subtasks if s.completed)
+        return done, len(self.subtasks)
     
     def add_category(self, category: str):
         """Add a category to the task"""

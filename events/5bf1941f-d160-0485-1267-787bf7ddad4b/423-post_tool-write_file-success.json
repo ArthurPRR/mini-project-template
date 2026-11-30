@@ -1,0 +1,55 @@
+{
+  "seq": 423,
+  "received_at": "2026-11-30T13:37:08.435652+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "Y7DGZZH06",
+    "tool_input": {
+      "file_path": "/tmp/test_subtasks.py",
+      "content": [
+        "import sys, os",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "",
+        "# backward compat: existing tasks.json predates subtasks",
+        "from task_manager.storage import TaskStorage",
+        "st = TaskStorage(\"tasks.json\")",
+        "print(\"tasks loaded:\", len(st.get_all_tasks()), \"| all have subtasks list:\",",
+        "      all(isinstance(t.subtasks, list) for t in st.get_all_tasks()))",
+        "",
+        "# model roundtrip with subtasks",
+        "from task_manager.models import Task, SubTask",
+        "t = Task(title=\"X\")",
+        "s = t.add_subtask(\"étape 1\")",
+        "t.add_subtask(\"étape 2\")",
+        "t.toggle_subtask(s.id)",
+        "d = t.to_dict()",
+        "t2 = Task.from_dict(d)",
+        "print(\"roundtrip:\", [(x.title, x.completed) for x in t2.subtasks], \"| progress:\", t2.subtask_progress())",
+        "",
+        "# overlay regression: still instantiates and lists tasks",
+        "from task_manager.overlay import TaskOverlay",
+        "ov = TaskOverlay(TaskStorage(\"tasks.json\"))",
+        "ov.root.update_idletasks()",
+        "print(\"overlay ok | header:\", ov.title_label.cget(\"text\"), \"| list size:\", ov.listbox.size(), \"| rounded:\", ov.rounded)",
+        "ov.root.destroy()",
+        "print(\"OK\")",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 1069,
+      "file_existed": false,
+      "path": "/tmp/test_subtasks.py"
+    },
+    "tool_error": null,
+    "duration_ms": 2330
+  }
+}

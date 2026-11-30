@@ -1,0 +1,28 @@
+{
+  "seq": 413,
+  "received_at": "2026-11-30T13:36:41.902971+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "5oyBJMxyS",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "old_string": [
+        "  task delete <task-id>",
+        "  task overlay"
+      ],
+      "new_string": [
+        "  task delete <task-id>",
+        "  task subtask <task-id> add \"Buy milk\"",
+        "  task subtask <task-id> list",
+        "  task subtask <task-id> toggle <subtask-id>",
+        "  task overlay"
+      ]
+    }
+  }
+}

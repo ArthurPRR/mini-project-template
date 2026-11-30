@@ -1,0 +1,31 @@
+{
+  "seq": 385,
+  "received_at": "2026-11-30T13:34:58.923522+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "wAC4DQqMN",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/models.py",
+      "old_string": [
+        "        # Ensure categories and tags are lists (not tuples from asdict)",
+        "        data['categories'] = list(self.categories)",
+        "        data['tags'] = list(self.tags)",
+        "        return data"
+      ],
+      "new_string": [
+        "        # Ensure categories and tags are lists (not tuples from asdict)",
+        "        data['categories'] = list(self.categories)",
+        "        data['tags'] = list(self.tags)",
+        "        # Serialize subtasks explicitly",
+        "        data['subtasks'] = [s.to_dict() for s in self.subtasks]",
+        "        return data"
+      ]
+    }
+  }
+}

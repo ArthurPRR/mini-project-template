@@ -1,0 +1,22 @@
+{
+  "seq": 432,
+  "received_at": "2026-11-30T13:38:01.630300+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "LjqSK7N3V",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "old_string": "- `due_date`: Due date (optional, YYYY-MM-DD format)",
+      "new_string": [
+        "- `due_date`: Due date (optional, YYYY-MM-DD format)",
+        "- `subtasks`: List of `SubTask` objects (`id`, `title`, `completed`)"
+      ]
+    }
+  }
+}

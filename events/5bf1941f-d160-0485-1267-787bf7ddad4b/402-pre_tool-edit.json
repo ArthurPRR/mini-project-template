@@ -1,0 +1,37 @@
+{
+  "seq": 402,
+  "received_at": "2026-11-30T13:35:35.640978+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ueh9kp30P",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "old_string": [
+        "        # Status command",
+        "        status_parser = subparsers.add_parser('stats', help='Show task statistics')",
+        "",
+        "        # Overlay command"
+      ],
+      "new_string": [
+        "        # Status command",
+        "        status_parser = subparsers.add_parser('stats', help='Show task statistics')",
+        "",
+        "        # Subtask command",
+        "        subtask_parser = subparsers.add_parser('subtask', help='Manage subtasks of a task')",
+        "        subtask_parser.add_argument('task_id', help='Task ID')",
+        "        subtask_parser.add_argument('action', choices=['list', 'add', 'toggle', 'rm'],",
+        "                                    help='list: show subtasks, add: add one, toggle: flip done, rm: remove')",
+        "        subtask_parser.add_argument('value', nargs='?',",
+        "                                    help='Subtask title (add) or subtask ID/prefix (toggle, rm)')",
+        "",
+        "        # Overlay command"
+      ]
+    }
+  }
+}

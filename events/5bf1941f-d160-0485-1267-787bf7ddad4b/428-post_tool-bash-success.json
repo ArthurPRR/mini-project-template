@@ -1,0 +1,35 @@
+{
+  "seq": 428,
+  "received_at": "2026-11-30T13:37:24.528167+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BlcvEZYKA",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"Data Model\\|### Task\\|due_date\\|Future Enhancements\\|subtask\" TASK_MANAGER.md | head"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"Data Model\\|### Task\\|due_date\\|Future Enhancements\\|subtask\" TASK_MANAGER.md | head",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "212:## Data Model",
+        "214:### Task",
+        "220:- `due_date`: Due date (optional, YYYY-MM-DD format)",
+        "283:## Future Enhancements",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 89
+  }
+}
