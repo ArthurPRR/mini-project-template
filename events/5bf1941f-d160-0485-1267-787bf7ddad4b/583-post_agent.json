@@ -1,0 +1,25 @@
+{
+  "seq": 583,
+  "received_at": "2026-11-30T14:06:31.019298+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-ac4d93ce5fb57f04664e7e587411f8f4",
+    "response_text": [
+      "Corrigé. Le bug : `_update_subtask_panel` reconstruisait la liste des sous-tâches à chaque poll (toutes les 2 s) sans restaurer la sélection — `delete`/`insert` la vidait, donc la sélection sautait à chaque rafraîchissement.",
+      "",
+      "**Fix dans `task_manager/overlay.py`** : après reconstruction, la sélection est restaurée **par id** (`selection_set` sur l'index retrouvé), le scroll du panneau est conservé (`yview` sauvegardé/restauré), et si la sous-tâche sélectionnée a disparu (ex. supprimée via CLI), la sélection est proprement effacée et le bouton ✕ désactivé.",
+      "",
+      "**Vérifié**",
+      "- 2 refreshs simulés → `curselection` et `_selected_sub_id` conservés, ✕ toujours actif",
+      "- Bascule de la sous-tâche sélectionnée → elle remonte en bas (cochée en dernier) mais la sélection **suit l'id**, pas la position",
+      "- Suppression via ✕ → sélection effacée, bouton désactivé",
+      "- Dataset de vérification intact (régénéré propre : 1/4, 2/4, 1/4, 0/3, 0/0, 0/0), lancement réel `python3 task.py overlay` OK"
+    ]
+  }
+}

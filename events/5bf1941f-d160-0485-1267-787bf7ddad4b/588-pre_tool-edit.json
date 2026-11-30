@@ -1,0 +1,40 @@
+{
+  "seq": 588,
+  "received_at": "2026-11-30T14:08:22.120359+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "yAkoN3Hjr",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "    def _on_sub_click(self, event):",
+        "        \"\"\"Clicking a subtask row toggles its completed flag.\"\"\"",
+        "        if not self._panel_task_id or not self._subtasks_shown:",
+        "            return",
+        "        index = self.sub_listbox.nearest(event.y)",
+        "        if 0 <= index < len(self._subtasks_shown):",
+        "            self.storage.toggle_subtask(self._panel_task_id, self._subtasks_shown[index].id)",
+        "            self.refresh()"
+      ],
+      "new_string": [
+        "    def _on_sub_click(self, event):",
+        "        \"\"\"Clicking a subtask row selects it and toggles its completed flag.\"\"\"",
+        "        if not self._panel_task_id or not self._subtasks_shown:",
+        "            return",
+        "        index = self.sub_listbox.nearest(event.y)",
+        "        if 0 <= index < len(self._subtasks_shown):",
+        "            sub = self._subtasks_shown[index]",
+        "            self._selected_sub_id = sub.id",
+        "            self.sub_rm_button.config(state=\"normal\")",
+        "            self.storage.toggle_subtask(self._panel_task_id, sub.id)",
+        "            self.refresh()"
+      ]
+    }
+  }
+}

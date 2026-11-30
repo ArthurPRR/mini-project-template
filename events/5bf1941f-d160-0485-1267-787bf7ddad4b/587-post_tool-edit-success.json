@@ -1,0 +1,37 @@
+{
+  "seq": 587,
+  "received_at": "2026-11-30T14:08:04.719494+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ui1ofWCYt",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "new_string": [
+        "        # stable order (creation order): toggling a subtask only changes its",
+        "        # mark in place, so rows never move and the selection stays aligned;",
+        "        # keep scroll and selection across refreshes",
+        "        sub_yview = self.sub_listbox.yview()",
+        "        self._subtasks_shown = list(panel_task.subtasks)"
+      ],
+      "old_string": [
+        "        # unchecked subtasks first; keep scroll and selection across refreshes",
+        "        sub_yview = self.sub_listbox.yview()",
+        "        self._subtasks_shown = sorted(panel_task.subtasks, key=lambda s: s.completed)"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 82
+  }
+}

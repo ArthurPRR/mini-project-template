@@ -1,0 +1,53 @@
+{
+  "seq": 589,
+  "received_at": "2026-11-30T14:08:22.136395+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "bvoBaxS2q",
+    "tool_input": {
+      "file_path": "/tmp/test_stable.py",
+      "content": [
+        "import sys, os",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.overlay import TaskOverlay",
+        "",
+        "ov = TaskOverlay(TaskStorage(\"tasks.json\"))",
+        "ov.toggle_subtasks()",
+        "ov.root.update_idletasks()",
+        "",
+        "print(\"initial rows:\", [ov.sub_listbox.get(i) for i in range(ov.sub_listbox.size())])",
+        "",
+        "# click row 1 (\"Préparer la démo\") -> toggles in place, no reordering",
+        "y = ov.sub_listbox.bbox(1)[1] + 2",
+        "ov._on_sub_click(type(\"E\", (), {\"y\": y})())",
+        "rows = [ov.sub_listbox.get(i) for i in range(ov.sub_listbox.size())]",
+        "cur = ov.sub_listbox.curselection()",
+        "print(\"after click row1:\", rows)",
+        "print(\"selection:\", cur, \"->\", ov.sub_listbox.get(cur[0]) if cur else None,",
+        "      \"| same id:\", ov._selected_sub_id == ov._subtasks_shown[1].id,",
+        "      \"| row1 now:\", ov.sub_listbox.get(1))",
+        "",
+        "# two refreshes -> everything stable",
+        "ov.refresh(); ov.refresh()",
+        "cur = ov.sub_listbox.curselection()",
+        "print(\"after 2 refreshes, selection:\", cur, \"->\", ov.sub_listbox.get(cur[0]) if cur else None,",
+        "      \"| rows unchanged:\", [ov.sub_listbox.get(i) for i in range(ov.sub_listbox.size())] == rows)",
+        "",
+        "st = TaskStorage(\"tasks.json\")",
+        "t = next(x for x in st.get_all_tasks() if x.id == ov._panel_task_id)",
+        "print(\"progress:\", t.subtask_progress(), \"| démo completed:\", [s.completed for s in t.subtasks])",
+        "ov.root.destroy()",
+        "print(\"OK\")",
+        ""
+      ]
+    }
+  }
+}

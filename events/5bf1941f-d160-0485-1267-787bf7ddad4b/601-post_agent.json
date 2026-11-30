@@ -1,0 +1,24 @@
+{
+  "seq": 601,
+  "received_at": "2026-11-30T14:09:37.135782+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-c2570a3fb51e1dfafa5894091f4bbfb5",
+    "response_text": [
+      "Corrigé. **Cause** : j'avais trié les sous-tâches « non cochées d'abord », donc à chaque toggle la ligne changeait de place, et la sélection (restaurée par index après reconstruction) pointait sur la mauvaise ligne.",
+      "",
+      "**Fix dans `task_manager/overlay.py`**",
+      "- Ordre **stable** (ordre de création) : `self._subtasks_shown = list(panel_task.subtasks)` — un clic change juste la coche ○/✓ **sur place**, plus aucun déplacement",
+      "- Le clic sélectionne explicitement la ligne cliquée (`_selected_sub_id`) avant le toggle, donc la sélection suit la bonne sous-tâche quoi qu'il arrive",
+      "- La restauration par id + le scroll conservé au refresh restent en place",
+      "",
+      "**Vérifié** : clic sur la ligne 1 → elle passe ✓ sans bouger, sélection = (1,) même id ; 2 refreshs → rows identiques, sélection toujours (2,) sur « Relire les slides » ; dataset régénéré propre (1/4, 2/4, 1/4, 0/3, 0/0, 0/0) ; coins arrondis OK ; lancement réel `python3 task.py overlay` OK."
+    ]
+  }
+}

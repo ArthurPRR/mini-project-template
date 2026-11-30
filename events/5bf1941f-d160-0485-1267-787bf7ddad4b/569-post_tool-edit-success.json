@@ -1,0 +1,56 @@
+{
+  "seq": 569,
+  "received_at": "2026-11-30T14:04:36.069562+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "DZeRwj5lo",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "new_string": [
+        "        # unchecked subtasks first; keep scroll and selection across refreshes",
+        "        sub_yview = self.sub_listbox.yview()",
+        "        self._subtasks_shown = sorted(panel_task.subtasks, key=lambda s: s.completed)",
+        "        self.sub_listbox.delete(0, tk.END)",
+        "        for s in self._subtasks_shown:",
+        "            mark = \"✓\" if s.completed else \"○\"",
+        "            self.sub_listbox.insert(tk.END, f\" {mark} {s.title}\")",
+        "        self.sub_listbox.yview_moveto(sub_yview[0])",
+        "",
+        "        shown_ids = [s.id for s in self._subtasks_shown]",
+        "        if self._selected_sub_id in shown_ids:",
+        "            index = shown_ids.index(self._selected_sub_id)",
+        "            self.sub_listbox.selection_clear(0, tk.END)",
+        "            self.sub_listbox.selection_set(index)",
+        "        else:",
+        "            self._selected_sub_id = None",
+        "            self.sub_listbox.selection_clear(0, tk.END)",
+        "        self.sub_rm_button.config(state=\"normal\" if self._selected_sub_id else \"disabled\")"
+      ],
+      "old_string": [
+        "        # unchecked subtasks first",
+        "        self._subtasks_shown = sorted(panel_task.subtasks, key=lambda s: s.completed)",
+        "        self.sub_listbox.delete(0, tk.END)",
+        "        for s in self._subtasks_shown:",
+        "            mark = \"✓\" if s.completed else \"○\"",
+        "            self.sub_listbox.insert(tk.END, f\" {mark} {s.title}\")",
+        "        if self._selected_sub_id not in [s.id for s in self._subtasks_shown]:",
+        "            self._selected_sub_id = None",
+        "        self.sub_rm_button.config(state=\"normal\" if self._selected_sub_id else \"disabled\")"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "lines_changed": 18,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 99
+  }
+}

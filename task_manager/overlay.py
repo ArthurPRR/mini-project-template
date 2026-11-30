@@ -660,14 +660,25 @@ class TaskOverlay:
         )
         self._update_sub_toggle_text()
 
-        # unchecked subtasks first
-        self._subtasks_shown = sorted(panel_task.subtasks, key=lambda s: s.completed)
+        # stable order (creation order): toggling a subtask only changes its
+        # mark in place, so rows never move and the selection stays aligned;
+        # keep scroll and selection across refreshes
+        sub_yview = self.sub_listbox.yview()
+        self._subtasks_shown = list(panel_task.subtasks)
         self.sub_listbox.delete(0, tk.END)
         for s in self._subtasks_shown:
             mark = "✓" if s.completed else "○"
             self.sub_listbox.insert(tk.END, f" {mark} {s.title}")
-        if self._selected_sub_id not in [s.id for s in self._subtasks_shown]:
+        self.sub_listbox.yview_moveto(sub_yview[0])
+
+        shown_ids = [s.id for s in self._subtasks_shown]
+        if self._selected_sub_id in shown_ids:
+            index = shown_ids.index(self._selected_sub_id)
+            self.sub_listbox.selection_clear(0, tk.END)
+            self.sub_listbox.selection_set(index)
+        else:
             self._selected_sub_id = None
+            self.sub_listbox.selection_clear(0, tk.END)
         self.sub_rm_button.config(state="normal" if self._selected_sub_id else "disabled")
 
     def _on_sub_select(self, event=None):
@@ -679,12 +690,15 @@ class TaskOverlay:
         self.sub_rm_button.config(state="normal" if self._selected_sub_id else "disabled")
 
     def _on_sub_click(self, event):
-        """Clicking a subtask row toggles its completed flag."""
+        """Clicking a subtask row selects it and toggles its completed flag."""
         if not self._panel_task_id or not self._subtasks_shown:
             return
         index = self.sub_listbox.nearest(event.y)
         if 0 <= index < len(self._subtasks_shown):
-            self.storage.toggle_subtask(self._panel_task_id, self._subtasks_shown[index].id)
+            sub = self._subtasks_shown[index]
+            self._selected_sub_id = sub.id
+            self.sub_rm_button.config(state="normal")
+            self.storage.toggle_subtask(self._panel_task_id, sub.id)
             self.refresh()
 
     def open_add_subtask_popup(self):
