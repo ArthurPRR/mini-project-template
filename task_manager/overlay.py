@@ -269,19 +269,17 @@ class TaskOverlay:
         self.sub_body = tk.Frame(self.sub_frame, bg=BG)  # packed only when expanded
         sub_header = tk.Frame(self.sub_body, bg=BG)
         sub_header.pack(padx=14, fill="x")
-        self.sub_entry = tk.Entry(
-            sub_header, bg=BG_INSET, fg=FG, relief="flat",
-            insertbackground=FG, font=(self.font, 9),
-        )
-        self.sub_entry.pack(side="left", fill="x", expand=True, padx=(0, 4))
-        self.sub_entry.bind("<Return>", lambda e: self.add_subtask())
-        self._make_button(sub_header, "+", BTN_NEUTRAL, FG, self.add_subtask,
-                          hover=BTN_NEUTRAL_HOVER, small=True).pack(side="left", padx=(0, 4))
+        tk.Label(
+            sub_header, text="Ajouter une sous-tâche :", bg=BG, fg=FG_DIM,
+            font=(self.font, 9),
+        ).pack(side="left")
+        self._make_button(sub_header, "+", BTN_NEUTRAL, FG, self.open_add_subtask_popup,
+                          hover=BTN_NEUTRAL_HOVER, small=True).pack(side="left", padx=(6, 4))
         self.sub_rm_button = self._make_button(
             sub_header, "✕", BTN_NEUTRAL, FG_DIM, self.remove_selected_subtask,
             hover=BTN_NEUTRAL_HOVER, small=True,
         )
-        self.sub_rm_button.pack(side="left")
+        self.sub_rm_button.pack(side="right")
 
         sub_list_frame = tk.Frame(self.sub_body, bg=BG)
         sub_list_frame.pack(padx=14, pady=(2, 4), fill="x")
@@ -689,13 +687,57 @@ class TaskOverlay:
             self.storage.toggle_subtask(self._panel_task_id, self._subtasks_shown[index].id)
             self.refresh()
 
-    def add_subtask(self):
-        """Add the subtask typed in the entry to the panel's task."""
-        title = self.sub_entry.get().strip()
-        if title and self._panel_task_id:
+    def open_add_subtask_popup(self):
+        """Open a small modal dialog to type a new subtask title.
+
+        A normal WM-managed Toplevel is used on purpose: borderless
+        override-redirect windows never receive keyboard focus on GNOME,
+        so an inline entry would not be editable.
+        """
+        if not self._panel_task_id:
+            return
+        pop = tk.Toplevel(self.root)
+        pop.title("Nouvelle sous-tâche")
+        pop.attributes("-topmost", True)
+        pop.configure(bg=BG)
+        pop.resizable(False, False)
+
+        tk.Label(pop, text="NOUVELLE SOUS-TÂCHE", bg=BG, fg=FG_MUTED,
+                 font=(self.font, 9, "bold")).pack(padx=14, pady=(12, 4), anchor="w")
+        entry = tk.Entry(pop, bg=BG_INSET, fg=FG, relief="flat",
+                         insertbackground=FG, font=(self.font, 10))
+        entry.pack(padx=14, fill="x", pady=(0, 4))
+        err = tk.Label(pop, text="", bg=BG, fg=PRIORITY_COLORS[TaskPriority.CRITICAL],
+                       font=(self.font, 8))
+        err.pack(padx=14, anchor="w")
+
+        row = tk.Frame(pop, bg=BG)
+        row.pack(padx=14, pady=(4, 12), anchor="e")
+
+        def submit():
+            title = entry.get().strip()
+            if not title:
+                err.config(text="Le titre est obligatoire.")
+                return
             self.storage.add_subtask(self._panel_task_id, title)
-            self.sub_entry.delete(0, tk.END)
-        self.refresh()
+            pop.destroy()
+            self.refresh()
+
+        self._make_button(row, "Ajouter", BTN_DONE, TEXT_DARK, submit,
+                          hover=BTN_DONE_HOVER).pack(side="left", padx=(0, 6))
+        self._make_button(row, "Annuler", BTN_NEUTRAL, FG_DIM, pop.destroy,
+                          hover=BTN_NEUTRAL_HOVER).pack(side="left")
+
+        entry.bind("<Return>", lambda e: submit())
+        pop.bind("<Escape>", lambda e: pop.destroy())
+        pop.protocol("WM_DELETE_WINDOW", pop.destroy)
+        pop.grab_set()  # modal
+        pop.update_idletasks()
+        x = self.root.winfo_x() - pop.winfo_width() - 10
+        if x < 0:
+            x = self.root.winfo_x() + self.root.winfo_width() + 10
+        pop.geometry(f"+{max(x, 0)}+{self.root.winfo_y()}")
+        entry.focus_set()
 
     def remove_selected_subtask(self):
         """Remove the subtask selected in the subtask list."""

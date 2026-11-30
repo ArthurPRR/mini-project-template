@@ -1,0 +1,18 @@
+{
+  "seq": 531,
+  "received_at": "2026-11-30T13:57:44.566578+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nAc8dKiQX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "xprop -id 0xc00006 _NET_WM_NAME WM_CLASS 2>/dev/null; xprop -root | grep -iE \"active_window|wm_name\" | head -5; ps aux | grep -iE \"Xvfb|Xorg\" | grep -v grep | head -2"
+    }
+  }
+}

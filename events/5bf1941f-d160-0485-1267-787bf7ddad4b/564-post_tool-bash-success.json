@@ -1,0 +1,33 @@
+{
+  "seq": 564,
+  "received_at": "2026-11-30T14:02:51.268386+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CbKtpKz20",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && git status --short | grep -v events/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && git status --short | grep -v events/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M TASK_MANAGER.md",
+        " M task_manager/overlay.py",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 176
+  }
+}

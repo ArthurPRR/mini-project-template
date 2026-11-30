@@ -1,0 +1,51 @@
+{
+  "seq": 543,
+  "received_at": "2026-11-30T14:00:25.132282+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "c3jxM9n4i",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "        self.sub_body = tk.Frame(self.sub_frame, bg=BG)  # packed only when expanded",
+        "        sub_header = tk.Frame(self.sub_body, bg=BG)",
+        "        sub_header.pack(padx=14, fill=\"x\")",
+        "        self.sub_entry = tk.Entry(",
+        "            sub_header, bg=BG_INSET, fg=FG, relief=\"flat\",",
+        "            insertbackground=FG, font=(self.font, 9),",
+        "        )",
+        "        self.sub_entry.pack(side=\"left\", fill=\"x\", expand=True, padx=(0, 4))",
+        "        self.sub_entry.bind(\"<Return>\", lambda e: self.add_subtask())",
+        "        self._make_button(sub_header, \"+\", BTN_NEUTRAL, FG, self.add_subtask,",
+        "                          hover=BTN_NEUTRAL_HOVER, small=True).pack(side=\"left\", padx=(0, 4))",
+        "        self.sub_rm_button = self._make_button(",
+        "            sub_header, \"✕\", BTN_NEUTRAL, FG_DIM, self.remove_selected_subtask,",
+        "            hover=BTN_NEUTRAL_HOVER, small=True,",
+        "        )",
+        "        self.sub_rm_button.pack(side=\"left\")"
+      ],
+      "new_string": [
+        "        self.sub_body = tk.Frame(self.sub_frame, bg=BG)  # packed only when expanded",
+        "        sub_header = tk.Frame(self.sub_body, bg=BG)",
+        "        sub_header.pack(padx=14, fill=\"x\")",
+        "        tk.Label(",
+        "            sub_header, text=\"Ajouter une sous-tâche :\", bg=BG, fg=FG_DIM,",
+        "            font=(self.font, 9),",
+        "        ).pack(side=\"left\")",
+        "        self._make_button(sub_header, \"+\", BTN_NEUTRAL, FG, self.open_add_subtask_popup,",
+        "                          hover=BTN_NEUTRAL_HOVER, small=True).pack(side=\"left\", padx=(6, 4))",
+        "        self.sub_rm_button = self._make_button(",
+        "            sub_header, \"✕\", BTN_NEUTRAL, FG_DIM, self.remove_selected_subtask,",
+        "            hover=BTN_NEUTRAL_HOVER, small=True,",
+        "        )",
+        "        self.sub_rm_button.pack(side=\"right\")"
+      ]
+    }
+  }
+}

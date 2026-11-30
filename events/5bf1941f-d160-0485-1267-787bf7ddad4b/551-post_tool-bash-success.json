@@ -1,0 +1,41 @@
+{
+  "seq": 551,
+  "received_at": "2026-11-30T14:01:02.138012+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "O1JUqZj7W",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_subpopup.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_subpopup.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "popup is normal window (overrideredirect=0): False",
+        "popup grab: True",
+        "X focus after real click on popup: 0x36000c9 | popup client win: 0x36000c8",
+        "tk focus: .!toplevel.!entry",
+        "entry content: 'ab'",
+        "subtask added: 'ab' | count: 4",
+        "popup closed: True",
+        "panel: 'SOUS-TÂCHES DE « Préparer la soutenance » (0/4)  ▾'",
+        "rows: [\" ○ Rédiger l'intro\", ' ○ Préparer la démo', ' ○ Préparer les questions du jury', ' ○ ab']",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4206
+  }
+}

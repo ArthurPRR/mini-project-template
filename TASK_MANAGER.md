@@ -188,8 +188,10 @@ sorted by decreasing priority) lets you pick any task and act on it with two
 buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark
 it completed). The **SOUS-TÂCHES ▸/▾** collapsible tab shows the subtasks of
 the selected (or current) task with their progress (done/total, also shown in
-the task list): click a subtask row to toggle it, use the entry + **+** to
-add one, and **✕** to remove the selected subtask. **+ Ajouter** opens a popup to create a task
+the task list): click a subtask row to toggle it, **+** opens a small popup
+to type a new subtask (a normal WM-managed dialog, since the borderless card
+cannot receive keyboard focus on GNOME), and **✕** removes the selected
+subtask. **+ Ajouter** opens a popup to create a task
 directly in the overlay (title, description, priority, optional due date
 AAAA-MM-JJ; validated before saving). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the
 list (it starts collapsed); the current task is marked ▶ and preselected when

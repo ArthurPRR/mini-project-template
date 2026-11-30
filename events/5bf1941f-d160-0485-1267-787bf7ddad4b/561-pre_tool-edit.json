@@ -1,0 +1,27 @@
+{
+  "seq": 561,
+  "received_at": "2026-11-30T14:02:50.771593+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ZNzbGx2hu",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "old_string": [
+        "the task list): click a subtask row to toggle it, use the entry + **+** to",
+        "add one, and **✕** to remove the selected subtask. **+ Ajouter** opens a popup to create a task"
+      ],
+      "new_string": [
+        "the task list): click a subtask row to toggle it, **+** opens a small popup",
+        "to type a new subtask (a normal WM-managed dialog, since the borderless card",
+        "cannot receive keyboard focus on GNOME), and **✕** removes the selected",
+        "subtask. **+ Ajouter** opens a popup to create a task"
+      ]
+    }
+  }
+}

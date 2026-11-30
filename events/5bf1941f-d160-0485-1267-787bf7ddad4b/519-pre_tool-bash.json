@@ -1,0 +1,18 @@
+{
+  "seq": 519,
+  "received_at": "2026-11-30T13:55:26.746874+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "zkfNb7vpC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null; xprop -root _NET_WM_NAME 2>/dev/null; echo \"---\"; xwininfo -id 0x340000b 2>/dev/null | head -3; echo \"---\"; xdotool getactivewindow 2>/dev/null || echo \"no xdotool\"; ps aux | grep -iE \"wm|openbox|fluxbox|i3|xfwm\" | grep -v grep | head -3"
+    }
+  }
+}
