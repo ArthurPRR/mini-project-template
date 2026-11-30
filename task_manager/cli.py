@@ -26,13 +26,18 @@ class TaskCLI:
             epilog=textwrap.dedent('''
 Examples:
   task add "Buy groceries" --description "Milk, eggs, bread"
-  task add "Call mom" --priority high --due 2024-01-15
+  task add "Call mom" --priority high --due 2024-01-15 --category work --tag urgent
   task list
   task list --status completed
   task list --priority high
+  task list --category work
+  task list --tag urgent
   task show <task-id>
   task update <task-id> --status completed
+  task update <task-id> --add-tag important --category personal
   task delete <task-id>
+  task categories
+  task tags
   task overlay
 ''')
         )
@@ -51,6 +56,14 @@ Examples:
         add_parser.add_argument('--due', 
                                type=self.parse_date,
                                help='Due date (YYYY-MM-DD)')
+        add_parser.add_argument('-c', '--category', 
+                               action='append',
+                               default=[],
+                               help='Task category (can be used multiple times)')
+        add_parser.add_argument('-t', '--tag', 
+                               action='append',
+                               default=[],
+                               help='Task tag (can be used multiple times)')
         
         # List command
         list_parser = subparsers.add_parser('list', help='List tasks')
@@ -66,6 +79,10 @@ Examples:
                                 help='Show all tasks including archived')
         list_parser.add_argument('--short', action='store_true',
                                 help='Show short summary')
+        list_parser.add_argument('--category', 
+                                help='Filter by category')
+        list_parser.add_argument('--tag', 
+                                help='Filter by tag')
         
         # Show command
         show_parser = subparsers.add_parser('show', help='Show task details')
@@ -85,12 +102,40 @@ Examples:
         update_parser.add_argument('--due',
                                   type=self.parse_date,
                                   help='New due date (YYYY-MM-DD)')
+        update_parser.add_argument('-c', '--category', 
+                                   action='append',
+                                   default=[],
+                                   help='Add task category (can be used multiple times)')
+        update_parser.add_argument('--rm-category', 
+                                   action='append',
+                                   default=[],
+                                   help='Remove task category (can be used multiple times)')
+        update_parser.add_argument('--clear-categories', 
+                                   action='store_true',
+                                   help='Remove all categories from task')
+        update_parser.add_argument('--add-tag', 
+                                   action='append',
+                                   default=[],
+                                   help='Add task tag (can be used multiple times)')
+        update_parser.add_argument('--rm-tag', 
+                                   action='append',
+                                   default=[],
+                                   help='Remove task tag (can be used multiple times)')
+        update_parser.add_argument('--clear-tags', 
+                                   action='store_true',
+                                   help='Remove all tags from task')
         
         # Delete command
         delete_parser = subparsers.add_parser('delete', help='Delete a task')
         delete_parser.add_argument('task_id', help='Task ID')
         delete_parser.add_argument('-f', '--force', action='store_true',
                                   help='Force delete without confirmation')
+        
+        # Categories command
+        subparsers.add_parser('categories', help='List all available categories')
+        
+        # Tags command
+        subparsers.add_parser('tags', help='List all available tags')
         
         # Status command
         status_parser = subparsers.add_parser('stats', help='Show task statistics')
@@ -140,6 +185,10 @@ Examples:
             self.handle_update(args)
         elif args.command == 'delete':
             self.handle_delete(args)
+        elif args.command == 'categories':
+            self.handle_categories(args)
+        elif args.command == 'tags':
+            self.handle_tags(args)
         elif args.command == 'stats':
             self.handle_stats(args)
         elif args.command == 'overlay':
@@ -174,7 +223,9 @@ Examples:
             title=args.title,
             description=args.description,
             priority=priority,
-            due_date=args.due
+            due_date=args.due,
+            categories=args.category,
+            tags=args.tag
         )
         self.storage.add_task(task)
         print(f"Task added successfully!")
@@ -183,6 +234,10 @@ Examples:
         print(f"  Priority: {task.priority.value}")
         if task.due_date:
             print(f"  Due: {task.due_date}")
+        if task.categories:
+            print(f"  Categories: {', '.join(task.categories)}")
+        if task.tags:
+            print(f"  Tags: {', '.join(task.tags)}")
     
     def handle_list(self, args):
         """Handle the list command"""
@@ -197,10 +252,22 @@ Examples:
         elif args.priority:
             priority = TaskPriority(args.priority)
             tasks = [t for t in tasks if t.priority == priority]
+        elif args.category:
+            tasks = self.storage.get_tasks_by_category(args.category)
+        elif args.tag:
+            tasks = self.storage.get_tasks_by_tag(args.tag)
         
         # Don't show archived tasks unless --all is specified
         if not args.all:
             tasks = [t for t in tasks if t.status != TaskStatus.ARCHIVED]
+        
+        # Apply additional filters (can be combined)
+        if args.category and not args.overdue and not args.status and not args.priority and not args.tag:
+            # Already filtered above, but in case it was set alongside others
+            tasks = [t for t in tasks if args.category in t.categories]
+        if args.tag and not args.overdue and not args.status and not args.priority and not args.category:
+            # Already filtered above, but in case it was set alongside others
+            tasks = [t for t in tasks if args.tag in t.tags]
         
         if not tasks:
             print("No tasks found.")
@@ -238,6 +305,10 @@ Examples:
             print(f"   Priority: {task.priority.value.upper()}")
             print(f"   Due: {due_str}" + (" (OVERDUE!)" if overdue else ""))
             print(f"   Created: {task.created_at.strftime('%Y-%m-%d %H:%M')}")
+            if task.categories:
+                print(f"   Categories: {', '.join(task.categories)}")
+            if task.tags:
+                print(f"   Tags: {', '.join(task.tags)}")
             if task.description:
                 print(f"   Description: {task.description}")
     
@@ -271,32 +342,78 @@ Examples:
         if task.description:
             print(f"\nDescription:")
             print(f"  {task.description}")
+        
+        if task.categories:
+            print(f"\nCategories: {', '.join(task.categories)}")
+        
+        if task.tags:
+            print(f"Tags: {', '.join(task.tags)}")
         else:
             print(f"\nDescription: (No description)")
     
     def handle_update(self, args):
         """Handle the update command"""
         updates = {}
+        has_updates = False
         
         if args.title:
             updates['title'] = args.title
+            has_updates = True
         if args.description:
             updates['description'] = args.description
+            has_updates = True
         if args.priority:
             updates['priority'] = TaskPriority(args.priority)
+            has_updates = True
         if args.status:
             updates['status'] = TaskStatus(args.status)
+            has_updates = True
         if args.due:
             updates['due_date'] = args.due
+            has_updates = True
         
-        if not updates:
-            print("No updates provided. Use -t, -d, -p, -s, or --due to specify updates.")
-            return
-        
-        task = self.storage.update_task(args.task_id, updates)
+        # Handle categories
+        task = self.storage.get_task(args.task_id)
         if not task:
             print(f"Task with ID '{args.task_id}' not found.")
             return
+        
+        # Apply category updates
+        if args.category:
+            for category in args.category:
+                task.add_category(category)
+            has_updates = True
+        if args.rm_category:
+            for category in args.rm_category:
+                task.remove_category(category)
+            has_updates = True
+        if args.clear_categories:
+            task.set_categories([])
+            has_updates = True
+        
+        # Apply tag updates
+        if args.add_tag:
+            for tag in args.add_tag:
+                task.add_tag(tag)
+            has_updates = True
+        if args.rm_tag:
+            for tag in args.rm_tag:
+                task.remove_tag(tag)
+            has_updates = True
+        if args.clear_tags:
+            task.set_tags([])
+            has_updates = True
+        
+        if not has_updates:
+            print("No updates provided. Use -t, -d, -p, -s, --due, -c, --tag, etc. to specify updates.")
+            return
+        
+        # Apply non-category/tag updates
+        if updates:
+            self.storage.update_task(args.task_id, updates)
+        else:
+            # Only category/tag updates - need to save
+            self.storage.save()
         
         print("Task updated successfully!")
         self.print_task_details(task)
@@ -357,14 +474,52 @@ Examples:
         
         print(f"\nOverdue Tasks: {overdue_count}")
 
+    def handle_categories(self, args):
+        """Handle the categories command: list all available categories"""
+        categories = self.storage.get_all_categories()
+        if not categories:
+            print("No categories found.")
+            return
+        
+        print(f"\nAvailable categories ({len(categories)}):")
+        for i, category in enumerate(categories, 1):
+            # Count tasks in this category
+            task_count = len(self.storage.get_tasks_by_category(category))
+            print(f"  {i}. {category} ({task_count} task(s))")
+
+    def handle_tags(self, args):
+        """Handle the tags command: list all available tags"""
+        tags = self.storage.get_all_tags()
+        if not tags:
+            print("No tags found.")
+            return
+        
+        print(f"\nAvailable tags ({len(tags)}):")
+        for i, tag in enumerate(tags, 1):
+            # Count tasks with this tag
+            task_count = len(self.storage.get_tasks_by_tag(tag))
+            print(f"  {i}. {tag} ({task_count} task(s))")
+
     def handle_overlay(self, args):
         """Handle the overlay command: launch the always-on-top GUI window"""
+        import os
+        
+        # Check if display is available (for tkinter GUI)
+        if 'DISPLAY' not in os.environ or not os.environ['DISPLAY']:
+            print("Cannot start the overlay: No display available (DISPLAY not set)")
+            print("The overlay requires a graphical display server (X11/Wayland).")
+            print(f"Current DISPLAY: {os.environ.get('DISPLAY', '(not set)')}")
+            return
+        
         try:
             from .overlay import run_overlay
         except ImportError as e:
             print(f"Cannot start the overlay: {e}")
             print("The overlay requires tkinter (Python standard library with Tk support).")
             return
+        
+        print("Starting overlay... (Press Ctrl+C to stop)")
+        print("Note: The overlay will block this terminal. Run it in a separate terminal or use 'python task.py overlay &'")
         run_overlay(self.storage.storage_file)
 
     def handle_notify(self, args):

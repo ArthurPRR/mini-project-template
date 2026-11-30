@@ -84,6 +84,10 @@ class TaskStorage:
                 # pending / archived
                 task.status = updates['status']
                 task.updated_at = datetime.now()
+        if 'categories' in updates:
+            task.set_categories(updates['categories'])
+        if 'tags' in updates:
+            task.set_tags(updates['tags'])
         
         self.save()
         return task
@@ -113,3 +117,25 @@ class TaskStorage:
             task for task in self.tasks 
             if task.due_date and task.due_date < today and task.status != TaskStatus.COMPLETED
         ]
+    
+    def get_tasks_by_category(self, category: str) -> List[Task]:
+        """Get tasks filtered by category"""
+        return [task for task in self.tasks if category in task.categories]
+    
+    def get_tasks_by_tag(self, tag: str) -> List[Task]:
+        """Get tasks filtered by tag"""
+        return [task for task in self.tasks if tag in task.tags]
+    
+    def get_all_categories(self) -> List[str]:
+        """Get all unique categories from all tasks"""
+        categories = set()
+        for task in self.tasks:
+            categories.update(task.categories)
+        return sorted(list(categories))
+    
+    def get_all_tags(self) -> List[str]:
+        """Get all unique tags from all tasks"""
+        tags = set()
+        for task in self.tasks:
+            tags.update(task.tags)
+        return sorted(list(tags))

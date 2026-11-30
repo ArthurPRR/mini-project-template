@@ -4,15 +4,16 @@ A CLI-based task management application built with Python.
 
 ## Features
 
-- **Add tasks**: Create new tasks with title, description, priority, and due date
+- **Add tasks**: Create new tasks with title, description, priority, due date, categories, and tags
 - **View tasks**: List all tasks with various filters and formatting options
 - **Show task details**: View detailed information about a specific task
-- **Update tasks**: Modify task properties including title, description, priority, status, and due date
+- **Update tasks**: Modify task properties including title, description, priority, status, due date, categories, and tags
 - **Delete tasks**: Remove tasks from the system
 - **Statistics**: View task counts by status, priority, and overdue tasks
 - **Overlay GUI**: Always-on-top window showing the current in-progress task
 - **Data persistence**: Tasks are saved to a JSON file for persistence
 - **Notifications**: Get desktop notifications for task due dates, completions, and status changes (fully toggleable)
+- **Categories & Tags**: Organize tasks with categories and tags for better classification and filtering
 
 ## Installation
 
@@ -33,6 +34,9 @@ python task.py add "Buy groceries" --description "Milk, eggs, bread" --priority 
 # Add a task with due date
 python task.py add "Call mom" --priority medium --due 2024-12-25
 
+# Add a task with categories and tags
+python task.py add "Finish project" --category work --category urgent --tag backend --tag api
+
 # List all tasks
 python task.py list
 
@@ -48,6 +52,14 @@ python task.py list --status in_progress
 python task.py list --priority high
 python task.py list --priority medium
 
+# Filter tasks by category
+python task.py list --category work
+python task.py list --category personal
+
+# Filter tasks by tag
+python task.py list --tag urgent
+python task.py list --tag backend
+
 # Show overdue tasks
 python task.py list --overdue
 
@@ -57,18 +69,67 @@ python task.py show <task-id>
 # Update a task
 python task.py update <task-id> --status completed
 python task.py update <task-id> --priority high --due 2024-12-31
+
+# Update task categories and tags
+python task.py update <task-id> --category work --category important
+python task.py update <task-id> --add-tag urgent --rm-tag old-tag
+python task.py update <task-id> --clear-categories
+python task.py update <task-id> --clear-tags
 python task.py update <task-id> --title "New title" --description "New description"
 
 # Delete a task
 python task.py delete <task-id> --force
 python task.py delete <task-id>  # Will prompt for confirmation
 
+# List all categories
+python task.py categories
+
+# List all tags
+python task.py tags
+
 # Show statistics
 python task.py stats
 
 # Launch the always-on-top overlay showing the current task
 python task.py overlay
-python task.py overlay
+```
+
+### Categories and Tags
+
+The task manager supports organizing tasks with **categories** and **tags** for better classification and filtering.
+
+#### Differences:
+- **Categories**: Broad classification (e.g., "work", "personal", "study")
+- **Tags**: Specific labels (e.g., "urgent", "backend", "bugfix")
+
+#### Usage:
+- A task can have **multiple categories** and **multiple tags**
+- Use `--category` flag multiple times to add multiple categories
+- Use `--tag` flag multiple times to add multiple tags
+- Categories and tags are **case-sensitive**
+
+#### Examples:
+```bash
+# Add a task with multiple categories and tags
+python task.py add "Implement API" --category work --category backend --tag urgent --tag api
+
+# Filter by category
+python task.py list --category work
+
+# Filter by tag
+python task.py list --tag urgent
+
+# Update categories and tags
+python task.py update <task-id> --category new-category --add-tag new-tag
+python task.py update <task-id> --rm-category old-category --rm-tag old-tag
+
+# Clear all categories or tags
+python task.py update <task-id> --clear-categories
+python task.py update <task-id> --clear-tags
+
+# List all available categories and tags
+python task.py categories
+python task.py tags
 ```
 
 ### Notification Commands
@@ -159,6 +220,8 @@ notifications.toml       # Notification configuration (created automatically)
 - `due_date`: Due date (optional, YYYY-MM-DD format)
 - `created_at`: Creation timestamp
 - `updated_at`: Last update timestamp
+- `categories`: List of categories (optional, e.g., ["work", "personal"])
+- `tags`: List of tags (optional, e.g., ["urgent", "backend"])
 
 ## Agent Integration
 

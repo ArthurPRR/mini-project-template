@@ -36,6 +36,8 @@ class Task:
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
     created_at: datetime = field(default_factory=datetime.now)
     updated_at: datetime = field(default_factory=datetime.now)
+    categories: List[str] = field(default_factory=list)
+    tags: List[str] = field(default_factory=list)
     
     def to_dict(self) -> dict:
         """Convert task to dictionary for serialization"""
@@ -51,6 +53,9 @@ class Task:
             data['due_date'] = self.due_date.isoformat()
         else:
             data['due_date'] = None
+        # Ensure categories and tags are lists (not tuples from asdict)
+        data['categories'] = list(self.categories)
+        data['tags'] = list(self.tags)
         return data
     
     @classmethod
@@ -68,6 +73,9 @@ class Task:
             data['due_date'] = date.fromisoformat(data['due_date'])
         else:
             data['due_date'] = None
+        # Ensure categories and tags are lists
+        data['categories'] = data.get('categories', [])
+        data['tags'] = data.get('tags', [])
         return cls(**data)
     
     def mark_complete(self):
@@ -98,6 +106,40 @@ class Task:
     def update_due_date(self, due_date: Optional[date]):
         """Update task due date"""
         self.due_date = due_date
+        self.updated_at = datetime.now()
+    
+    def add_category(self, category: str):
+        """Add a category to the task"""
+        if category and category not in self.categories:
+            self.categories.append(category)
+            self.updated_at = datetime.now()
+    
+    def remove_category(self, category: str):
+        """Remove a category from the task"""
+        if category in self.categories:
+            self.categories.remove(category)
+            self.updated_at = datetime.now()
+    
+    def add_tag(self, tag: str):
+        """Add a tag to the task"""
+        if tag and tag not in self.tags:
+            self.tags.append(tag)
+            self.updated_at = datetime.now()
+    
+    def remove_tag(self, tag: str):
+        """Remove a tag from the task"""
+        if tag in self.tags:
+            self.tags.remove(tag)
+            self.updated_at = datetime.now()
+    
+    def set_categories(self, categories: List[str]):
+        """Replace all categories with a new list"""
+        self.categories = list(set(categories))  # Remove duplicates
+        self.updated_at = datetime.now()
+    
+    def set_tags(self, tags: List[str]):
+        """Replace all tags with a new list"""
+        self.tags = list(set(tags))  # Remove duplicates
         self.updated_at = datetime.now()
     
     def __str__(self) -> str:
