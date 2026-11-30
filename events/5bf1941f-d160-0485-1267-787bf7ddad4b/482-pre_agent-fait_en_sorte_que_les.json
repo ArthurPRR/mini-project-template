@@ -1,0 +1,15 @@
+{
+  "seq": 482,
+  "received_at": "2026-11-30T13:46:27.781177+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-34146427474be485d2a7ed8789550109",
+    "prompt": "fait en sorte que les sous-tâches soient dans un onglet dépliable pour que ça prenne moins de place"
+  }
+}

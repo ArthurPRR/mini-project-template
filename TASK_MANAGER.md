@@ -186,7 +186,10 @@ in progress, the most recently updated one is shown. Below the current task,
 a **collapsible, selectable list of open tasks** (pending and in-progress,
 sorted by decreasing priority) lets you pick any task and act on it with two
 buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark
-it completed), plus **+ Ajouter** which opens a popup to create a task
+it completed). The **SOUS-TÂCHES ▸/▾** collapsible tab shows the subtasks of
+the selected (or current) task with their progress (done/total, also shown in
+the task list): click a subtask row to toggle it, use the entry + **+** to
+add one, and **✕** to remove the selected subtask. **+ Ajouter** opens a popup to create a task
 directly in the overlay (title, description, priority, optional due date
 AAAA-MM-JJ; validated before saving). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the
 list (it starts collapsed); the current task is marked ▶ and preselected when
@@ -238,7 +241,12 @@ notifications.toml       # Notification configuration (created automatically)
 - `status`: One of: pending, in_progress, completed, archived
 - `priority`: One of: low, medium, high, critical
 - `due_date`: Due date (optional, YYYY-MM-DD format)
-- `subtasks`: List of `SubTask` objects (`id`, `title`, `completed`)
+- `subtasks`: List of `SubTask` objects (`id`, `title`, `completed`) — see Subtasks below
+
+### SubTask
+- `id`: Unique identifier (UUID)
+- `title`: Subtask title
+- `completed`: Whether the subtask is done
 - `created_at`: Creation timestamp
 - `updated_at`: Last update timestamp
 - `categories`: List of categories (optional, e.g., ["work", "personal"])

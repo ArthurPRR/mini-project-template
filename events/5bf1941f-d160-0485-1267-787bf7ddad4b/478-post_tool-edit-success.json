@@ -1,0 +1,34 @@
+{
+  "seq": 478,
+  "received_at": "2026-11-30T13:43:45.179110+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "zPPtutk04",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "new_string": [
+        "- `subtasks`: List of `SubTask` objects (`id`, `title`, `completed`) — see Subtasks below",
+        "",
+        "### SubTask",
+        "- `id`: Unique identifier (UUID)",
+        "- `title`: Subtask title",
+        "- `completed`: Whether the subtask is done"
+      ],
+      "old_string": "- `subtasks`: List of `SubTask` objects (`id`, `title`, `completed`)"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "lines_changed": 6,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 200
+  }
+}

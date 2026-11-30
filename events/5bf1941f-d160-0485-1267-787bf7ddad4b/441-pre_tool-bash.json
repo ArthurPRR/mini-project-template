@@ -1,0 +1,23 @@
+{
+  "seq": 441,
+  "received_at": "2026-11-30T13:40:18.883555+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "8u16rn7ZP",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import json",
+        "for t in json.load(open('tasks.json')):",
+        "    print(t['status'], '|', t['priority'], '|', t['title'], '| subtasks:', len(t.get('subtasks', [])))\""
+      ]
+    }
+  }
+}

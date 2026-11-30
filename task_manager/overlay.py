@@ -162,6 +162,11 @@ class TaskOverlay:
         self.selected_id: Optional[str] = None
         self.list_visible = False
         self._popup: Optional[tk.Toplevel] = None
+        self._subtasks_shown: List = []
+        self._panel_task_id: Optional[str] = None
+        self._selected_sub_id: Optional[str] = None
+        self._panel_title = ""
+        self._panel_progress = (0, 0)
 
         self.root = tk.Tk()
         self.root.title("Tâche en cours")
@@ -251,8 +256,51 @@ class TaskOverlay:
         )
         self.count_label.pack(padx=14, pady=(2, 0), anchor="w")
 
+        # --- Collapsible subtasks of the selected/current task ---
+        self.sub_frame = tk.Frame(self.card, bg=BG)  # packed only when a task is selected
+        self.sub_visible = False
+        self.sub_toggle = tk.Button(
+            self.sub_frame, text="", anchor="w", command=self.toggle_subtasks,
+            bg=BG, fg=FG, activebackground=BG, activeforeground=FG, relief="flat",
+            font=(self.font, 9, "bold"), cursor="hand2",
+        )
+        self.sub_toggle.pack(padx=14, pady=(6, 2), fill="x")
+
+        self.sub_body = tk.Frame(self.sub_frame, bg=BG)  # packed only when expanded
+        sub_header = tk.Frame(self.sub_body, bg=BG)
+        sub_header.pack(padx=14, fill="x")
+        self.sub_entry = tk.Entry(
+            sub_header, bg=BG_INSET, fg=FG, relief="flat",
+            insertbackground=FG, font=(self.font, 9),
+        )
+        self.sub_entry.pack(side="left", fill="x", expand=True, padx=(0, 4))
+        self.sub_entry.bind("<Return>", lambda e: self.add_subtask())
+        self._make_button(sub_header, "+", BTN_NEUTRAL, FG, self.add_subtask,
+                          hover=BTN_NEUTRAL_HOVER, small=True).pack(side="left", padx=(0, 4))
+        self.sub_rm_button = self._make_button(
+            sub_header, "✕", BTN_NEUTRAL, FG_DIM, self.remove_selected_subtask,
+            hover=BTN_NEUTRAL_HOVER, small=True,
+        )
+        self.sub_rm_button.pack(side="left")
+
+        sub_list_frame = tk.Frame(self.sub_body, bg=BG)
+        sub_list_frame.pack(padx=14, pady=(2, 4), fill="x")
+        self.sub_listbox = tk.Listbox(
+            sub_list_frame, height=4, bg=BG_INSET, fg=FG,
+            selectbackground=SELECT, selectforeground=FG, activestyle="none",
+            font=(self.font, 9), relief="flat", highlightthickness=0,
+            exportselection=False,
+        )
+        sub_scrollbar = tk.Scrollbar(sub_list_frame, orient="vertical", command=self.sub_listbox.yview)
+        self.sub_listbox.configure(yscrollcommand=sub_scrollbar.set)
+        self.sub_listbox.pack(side="left", fill="both", expand=True)
+        sub_scrollbar.pack(side="right", fill="y")
+        self.sub_listbox.bind("<<ListboxSelect>>", self._on_sub_select)
+        self.sub_listbox.bind("<Button-1>", self._on_sub_click)  # click a row to toggle it
+
         # --- Collapsible, selectable list of open tasks ---
-        tk.Frame(self.card, bg=BORDER, height=1).pack(fill="x", padx=14, pady=(8, 6))
+        self.separator = tk.Frame(self.card, bg=BORDER, height=1)
+        self.separator.pack(fill="x", padx=14, pady=(8, 6))
 
         self.list_toggle = tk.Button(
             self.card, text="", anchor="w", command=self.toggle_list,
@@ -486,8 +534,10 @@ class TaskOverlay:
     def _format_item(task: Task) -> str:
         marker = "▶" if task.status == TaskStatus.IN_PROGRESS else "○"
         tag = PRIORITY_TAG[task.priority]
-        title = task.title if len(task.title) <= 36 else task.title[:33] + "…"
-        return f" {marker} [{tag}] {title}"
+        title = task.title if len(task.title) <= 32 else task.title[:29] + "…"
+        done, total = task.subtask_progress()
+        progress = f" ({done}/{total})" if total else ""
+        return f" {marker} [{tag}] {title}{progress}"
 
     def _on_select(self, event=None):
         """Track the task selected in the listbox."""
@@ -564,6 +614,94 @@ class TaskOverlay:
             self.listbox.selection_clear(0, tk.END)
         self._update_buttons()
         self._update_toggle_text()
+        self._update_subtask_panel(task)
+
+    # --- subtasks of the selected/current task ---
+
+    def toggle_subtasks(self):
+        """Expand/collapse the subtask body (the toggle row stays visible)."""
+        if self.sub_visible:
+            self.sub_body.pack_forget()
+            self.sub_visible = False
+        else:
+            self.sub_body.pack(fill="x")
+            self.sub_visible = True
+        self._update_sub_toggle_text()
+        self.root.update_idletasks()
+
+    def _update_sub_toggle_text(self):
+        arrow = "▾" if self.sub_visible else "▸"
+        done, total = self._panel_progress
+        self.sub_toggle.config(
+            text=f"SOUS-TÂCHES DE « {self._panel_title} » ({done}/{total})  {arrow}"
+        )
+
+    def _update_subtask_panel(self, current_task):
+        """Show the subtask toggle for the selected task (or the current one)."""
+        panel_task = None
+        if self.selected_id:
+            panel_task = next(
+                (t for t in self.storage.get_all_tasks() if t.id == self.selected_id), None
+            )
+        if panel_task is None:
+            panel_task = current_task
+
+        if panel_task is None:
+            self._panel_task_id = None
+            self.sub_frame.pack_forget()
+            return
+
+        self._panel_task_id = panel_task.id
+        if not self.sub_frame.winfo_ismapped():
+            self.sub_frame.pack(fill="x", before=self.separator)
+
+        done, total = panel_task.subtask_progress()
+        self._panel_progress = (done, total)
+        self._panel_title = (
+            panel_task.title if len(panel_task.title) <= 24 else panel_task.title[:21] + "…"
+        )
+        self._update_sub_toggle_text()
+
+        # unchecked subtasks first
+        self._subtasks_shown = sorted(panel_task.subtasks, key=lambda s: s.completed)
+        self.sub_listbox.delete(0, tk.END)
+        for s in self._subtasks_shown:
+            mark = "✓" if s.completed else "○"
+            self.sub_listbox.insert(tk.END, f" {mark} {s.title}")
+        if self._selected_sub_id not in [s.id for s in self._subtasks_shown]:
+            self._selected_sub_id = None
+        self.sub_rm_button.config(state="normal" if self._selected_sub_id else "disabled")
+
+    def _on_sub_select(self, event=None):
+        selection = self.sub_listbox.curselection()
+        if selection and selection[0] < len(self._subtasks_shown):
+            self._selected_sub_id = self._subtasks_shown[selection[0]].id
+        else:
+            self._selected_sub_id = None
+        self.sub_rm_button.config(state="normal" if self._selected_sub_id else "disabled")
+
+    def _on_sub_click(self, event):
+        """Clicking a subtask row toggles its completed flag."""
+        if not self._panel_task_id or not self._subtasks_shown:
+            return
+        index = self.sub_listbox.nearest(event.y)
+        if 0 <= index < len(self._subtasks_shown):
+            self.storage.toggle_subtask(self._panel_task_id, self._subtasks_shown[index].id)
+            self.refresh()
+
+    def add_subtask(self):
+        """Add the subtask typed in the entry to the panel's task."""
+        title = self.sub_entry.get().strip()
+        if title and self._panel_task_id:
+            self.storage.add_subtask(self._panel_task_id, title)
+            self.sub_entry.delete(0, tk.END)
+        self.refresh()
+
+    def remove_selected_subtask(self):
+        """Remove the subtask selected in the subtask list."""
+        if self._panel_task_id and self._selected_sub_id:
+            self.storage.remove_subtask(self._panel_task_id, self._selected_sub_id)
+        self.refresh()
 
     def mark_selected_in_progress(self):
         """Set the selected task as the current (in-progress) one."""

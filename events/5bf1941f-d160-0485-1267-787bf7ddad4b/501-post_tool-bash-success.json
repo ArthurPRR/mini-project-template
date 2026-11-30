@@ -1,0 +1,82 @@
+{
+  "seq": 501,
+  "received_at": "2026-11-30T13:49:10.918285+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Tcv0dCFr5",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 /tmp/make_dataset.py && cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import sys, os",
+        "sys.path.insert(0, os.getcwd())",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.overlay import TaskOverlay",
+        "# read-only check: collapsed tab, toggle text, list with progress",
+        "ov = TaskOverlay(TaskStorage('tasks.json'))",
+        "ov.root.update_idletasks()",
+        "print('sub toggle:', repr(ov.sub_toggle.cget('text')))",
+        "print('sub body collapsed:', not ov.sub_body.winfo_ismapped())",
+        "ov.toggle_list(); ov.root.update_idletasks()",
+        "print('task list:', [ov.listbox.get(i) for i in range(ov.listbox.size())])",
+        "ov.toggle_subtasks(); ov.root.update_idletasks()",
+        "print('expanded sub rows:', [ov.sub_listbox.get(i) for i in range(ov.sub_listbox.size())])",
+        "print('rounded:', ov.rounded)",
+        "ov.root.destroy()",
+        "print('OK')",
+        "\" && timeout 2 python3 task.py overlay; echo \"overlay exit: $? (124 = OK)\"; rm -f /tmp/make_dataset.py /tmp/test_subtab.py"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "python3 /tmp/make_dataset.py && cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import sys, os",
+        "sys.path.insert(0, os.getcwd())",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.overlay import TaskOverlay",
+        "# read-only check: collapsed tab, toggle text, list with progress",
+        "ov = TaskOverlay(TaskStorage('tasks.json'))",
+        "ov.root.update_idletasks()",
+        "print('sub toggle:', repr(ov.sub_toggle.cget('text')))",
+        "print('sub body collapsed:', not ov.sub_body.winfo_ismapped())",
+        "ov.toggle_list(); ov.root.update_idletasks()",
+        "print('task list:', [ov.listbox.get(i) for i in range(ov.listbox.size())])",
+        "ov.toggle_subtasks(); ov.root.update_idletasks()",
+        "print('expanded sub rows:', [ov.sub_listbox.get(i) for i in range(ov.sub_listbox.size())])",
+        "print('rounded:', ov.rounded)",
+        "ov.root.destroy()",
+        "print('OK')",
+        "\" && timeout 2 python3 task.py overlay; echo \"overlay exit: $? (124 = OK)\"; rm -f /tmp/make_dataset.py /tmp/test_subtab.py"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "in_progress critical | Préparer la soutenance | 1 / 4",
+        "pending high | Rédiger le rapport GL | 2 / 4",
+        "pending critical | Corriger le bug de login | 1 / 4",
+        "pending medium | Faire les courses | 0 / 3",
+        "pending high | Réunion d'équipe à 10h | 0 / 0",
+        "pending low | Lire 30 minutes | 0 / 0",
+        "sub toggle: 'SOUS-TÂCHES DE « Préparer la soutenance » (1/4)  ▸'",
+        "sub body collapsed: True",
+        "task list: [' ○ [C] Corriger le bug de login (1/4)', ' ▶ [C] Préparer la soutenance (1/4)', ' ○ [H] Rédiger le rapport GL (2/4)', \" ○ [H] Réunion d'équipe à 10h\", ' ○ [M] Faire les courses (0/3)', ' ○ [L] Lire 30 minutes']",
+        "expanded sub rows: [' ○ Préparer la démo', ' ○ Relire les slides', ' ○ Préparer les questions du jury', \" ✓ Rédiger l'intro\"]",
+        "rounded: True",
+        "OK",
+        "overlay exit: 124 (124 = OK)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9752
+  }
+}

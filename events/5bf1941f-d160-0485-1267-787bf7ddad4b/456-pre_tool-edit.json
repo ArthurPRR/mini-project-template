@@ -1,0 +1,35 @@
+{
+  "seq": 456,
+  "received_at": "2026-11-30T13:41:56.509719+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "3rTm3ucO6",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "    @staticmethod",
+        "    def _format_item(task: Task) -> str:",
+        "        marker = \"▶\" if task.status == TaskStatus.IN_PROGRESS else \"○\"",
+        "        tag = PRIORITY_TAG[task.priority]",
+        "        title = task.title if len(task.title) <= 36 else task.title[:33] + \"…\"",
+        "        return f\" {marker} [{tag}] {title}\""
+      ],
+      "new_string": [
+        "    @staticmethod",
+        "    def _format_item(task: Task) -> str:",
+        "        marker = \"▶\" if task.status == TaskStatus.IN_PROGRESS else \"○\"",
+        "        tag = PRIORITY_TAG[task.priority]",
+        "        title = task.title if len(task.title) <= 32 else task.title[:29] + \"…\"",
+        "        done, total = task.subtask_progress()",
+        "        progress = f\" ({done}/{total})\" if total else \"\"",
+        "        return f\" {marker} [{tag}] {title}{progress}\""
+      ]
+    }
+  }
+}

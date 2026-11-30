@@ -1,0 +1,53 @@
+{
+  "seq": 442,
+  "received_at": "2026-11-30T13:40:19.205495+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "8u16rn7ZP",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import json",
+        "for t in json.load(open('tasks.json')):",
+        "    print(t['status'], '|', t['priority'], '|', t['title'], '| subtasks:', len(t.get('subtasks', [])))\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import json",
+        "for t in json.load(open('tasks.json')):",
+        "    print(t['status'], '|', t['priority'], '|', t['title'], '| subtasks:', len(t.get('subtasks', [])))\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "pending | low | Répondre aux e-mails du matin | subtasks: 0",
+        "in_progress | high | Réunion d'équipe à 10h | subtasks: 0",
+        "pending | high | Rédiger le chapitre 3 du rapport GL | subtasks: 0",
+        "pending | critical | Préparer les slides de soutenance | subtasks: 0",
+        "pending | medium | Faire les courses | subtasks: 0",
+        "pending | low | Lire 30 minutes | subtasks: 0",
+        "in_progress | critical | Corriger le bug de login | subtasks: 0",
+        "pending | medium | Running 30 min | subtasks: 0",
+        "pending | medium | Appeler le plombier pour la fuite | subtasks: 0",
+        "completed | medium | Revoir le cours de génie logiciel | subtasks: 0",
+        "in_progress | low | Test | subtasks: 0",
+        "completed | medium | Test2 | subtasks: 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 152
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "seq": 444,
+  "received_at": "2026-11-30T13:41:00.597617+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "a9VZDjXSL",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"count_label\\|separator\\|tk.Frame(self.card, bg=BORDER\\|list_toggle = \\|def refresh\\|def _on_select\\|def _format_item\\|self.refresh()\" task_manager/overlay.py | head"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"count_label\\|separator\\|tk.Frame(self.card, bg=BORDER\\|list_toggle = \\|def refresh\\|def _on_select\\|def _format_item\\|self.refresh()\" task_manager/overlay.py | head",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "27:BORDER = \"#313244\"      # card outline / separators",
+        "249:        self.count_label = tk.Label(",
+        "252:        self.count_label.pack(padx=14, pady=(2, 0), anchor=\"w\")",
+        "255:        tk.Frame(self.card, bg=BORDER, height=1).pack(fill=\"x\", padx=14, pady=(8, 6))",
+        "257:        self.list_toggle = tk.Button(",
+        "299:                  self.desc_label, self.count_label):",
+        "305:        self.refresh()",
+        "444:        self.refresh()",
+        "486:    def _format_item(task: Task) -> str:",
+        "492:    def _on_select(self, event=None):",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 105
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "seq": 493,
+  "received_at": "2026-11-30T13:47:44.089690+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ci0QNim1H",
+    "tool_input": {
+      "timeout": 120,
+      "command": "python3 /tmp/test_subtab.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "python3 /tmp/test_subtab.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "sub_frame visible: 1",
+        "sub_body collapsed by default: True | visible flag: False",
+        "toggle text: 'SOUS-TÂCHES DE « Préparer la soutenance » (0/2)  ▸'",
+        "",
+        "expanded: 1 | flag: True",
+        "toggle text: 'SOUS-TÂCHES DE « Préparer la soutenance » (0/2)  ▾'",
+        "sub rows: [\" ○ Rédiger l'intro\", ' ○ Préparer la démo']",
+        "height collapsed=377 -> expanded=471 (grows: True)",
+        "",
+        "after row click, panel: 'SOUS-TÂCHES DE « Préparer la soutenance » (1/2)  ▾'",
+        "rows: [' ○ Préparer la démo', \" ✓ Rédiger l'intro\"]",
+        "after add: 'SOUS-TÂCHES DE « Préparer la soutenance » (1/3)  ▾'",
+        "",
+        "re-collapsed: True | height: 377 | rounded: True",
+        "toggle: 'SOUS-TÂCHES DE « Préparer la soutenance » (1/3)  ▸'",
+        "after selecting courses: 'SOUS-TÂCHES DE « Faire les courses » (0/3)  ▸' | body still collapsed: True",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2146
+  }
+}

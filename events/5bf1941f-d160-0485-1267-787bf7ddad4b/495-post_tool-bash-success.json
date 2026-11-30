@@ -1,0 +1,47 @@
+{
+  "seq": 495,
+  "received_at": "2026-11-30T13:48:09.242442+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1ClAsBuuk",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import json",
+        "for t in json.load(open('tasks.json')):",
+        "    print(t['status'], '|', t['title'], '|', [(s['title'], s['completed']) for s in t.get('subtasks', [])])\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && python3 -c \"",
+        "import json",
+        "for t in json.load(open('tasks.json')):",
+        "    print(t['status'], '|', t['title'], '|', [(s['title'], s['completed']) for s in t.get('subtasks', [])])\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "in_progress | Préparer la soutenance | [(\"Rédiger l'intro\", True), ('Préparer la démo', False), ('Point test', False)]",
+        "pending | Rédiger le rapport GL | [('Chapitre 1', True), ('Chapitre 2', True), ('Chapitre 3', False), ('Relecture complète', False)]",
+        "pending | Corriger le bug de login | [('Reproduire le bug', True), ('Identifier la cause', False), ('Écrire le fix', False), ('Tester le fix', False)]",
+        "pending | Faire les courses | [('Lait', False), ('Pâtes', False), ('Légumes', False)]",
+        "pending | Réunion d'équipe à 10h | []",
+        "pending | Lire 30 minutes | []",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 133
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "seq": 454,
+  "received_at": "2026-11-30T13:41:45.432857+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "KnuXRsNR1",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "limit": 20,
+      "offset": 607
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "        self._update_toggle_text()",
+        "",
+        "    def mark_selected_in_progress(self):",
+        "        \"\"\"Set the selected task as the current (in-progress) one.\"\"\"",
+        "        if self.selected_id:",
+        "            self.storage.update_task(",
+        "                self.selected_id, {\"status\": TaskStatus.IN_PROGRESS}",
+        "            )",
+        "        self.refresh()",
+        "",
+        "    def mark_selected_done(self):",
+        "        \"\"\"Mark the selected task as completed.\"\"\"",
+        "        if self.selected_id:",
+        "            self.storage.update_task(",
+        "                self.selected_id, {\"status\": TaskStatus.COMPLETED}",
+        "            )",
+        "        self.refresh()",
+        "",
+        "    # --- add-task popup ---",
+        "",
+        ""
+      ],
+      "file_size_bytes": 30205,
+      "lines_read": 20,
+      "next_offset": 627,
+      "offset": 607,
+      "path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "returned_bytes": 608,
+      "total_lines": 738,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 74
+  }
+}
