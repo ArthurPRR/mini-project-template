@@ -1,0 +1,30 @@
+{
+  "seq": 343,
+  "received_at": "2026-11-30T13:17:03.022846+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "tr6lS9y3D",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "        self.current_task: Optional[Task] = None",
+        "        self.listed_tasks: List[Task] = []",
+        "        self.selected_id: Optional[str] = None",
+        "        self.list_visible = False"
+      ],
+      "new_string": [
+        "        self.current_task: Optional[Task] = None",
+        "        self.listed_tasks: List[Task] = []",
+        "        self.selected_id: Optional[str] = None",
+        "        self.list_visible = False",
+        "        self._popup: Optional[tk.Toplevel] = None"
+      ]
+    }
+  }
+}

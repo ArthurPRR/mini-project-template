@@ -1,0 +1,24 @@
+{
+  "seq": 365,
+  "received_at": "2026-11-30T13:18:49.695793+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-703a34c3800dfc38d568fe38702443ce",
+    "response_text": [
+      "Le pop-up d'ajout est en place dans `task_manager/overlay.py` :",
+      "",
+      "**Nouveau bouton « + Ajouter »** dans la barre de boutons de l'overlay → ouvre un **pop-up modal** (grisé sur l'overlay, focus capté, Échap/✕ pour fermer) placé à côté de la carte, avec :",
+      "- **Titre** \\* (obligatoire), **Description**, **Priorité** (menu déroulant : Basse/Moyenne/Haute/Critique), **Échéance** optionnelle au format `AAAA-MM-JJ`",
+      "- Validation avant sauvegarde : titre vide ou date invalide → message d'erreur en rouge dans le pop-up, rien n'est créé ; Entrée valide le formulaire",
+      "- Au succès : la tâche est créée dans `tasks.json` (statut `pending`), le pop-up se ferme et l'overlay se rafraîchit — la nouvelle tâche apparaît dans la liste et le compteur du bouton « CHOISIR UNE TÂCHE (n) » est mis à jour",
+      "",
+      "**Vérifié par test** : pop-up modal ouvert, date invalide → erreur + aucune tâche + pop-up toujours ouvert, soumission valide → tâche créée avec bonne priorité/date/description et présente dans la liste, titre vide → erreur, et régression OK (coins arrondis, scroll, sélection). Lancement réel `python3 task.py overlay` OK. J'ai aussi nettoyé le jeu de données de test (tâche de test supprimée, statuts remis : 1 en cours, 8 pending, 1 terminée). Doc mise à jour dans `TASK_MANAGER.md`."
+    ]
+  }
+}

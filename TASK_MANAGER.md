@@ -105,7 +105,9 @@ in progress, the most recently updated one is shown. Below the current task,
 a **collapsible, selectable list of open tasks** (pending and in-progress,
 sorted by decreasing priority) lets you pick any task and act on it with two
 buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark
-it completed). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the
+it completed), plus **+ Ajouter** which opens a popup to create a task
+directly in the overlay (title, description, priority, optional due date
+AAAA-MM-JJ; validated before saving). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the
 list (it starts collapsed); the current task is marked ▶ and preselected when
 nothing else is selected. Visually it is a dark floating card (Catppuccin
 Mocha palette) with **rounded corners** (XShape on X11, normal window

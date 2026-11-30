@@ -1,0 +1,41 @@
+{
+  "seq": 359,
+  "received_at": "2026-11-30T13:18:32.342581+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "erV1Q1aq5",
+    "tool_input": {
+      "file_path": "/tmp/cleanup_tasks.py",
+      "content": [
+        "import sys, os",
+        "sys.path.insert(0, \"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "os.chdir(\"/home/debian/Cours/3A/GL/mini-project-template\")",
+        "from task_manager.storage import TaskStorage",
+        "from task_manager.models import TaskStatus",
+        "",
+        "st = TaskStorage(\"tasks.json\")",
+        "for t in list(st.get_all_tasks()):",
+        "    if \"mauvaise date\" in t.title:",
+        "        st.delete_task(t.id)",
+        "    elif \"Réunion\" not in t.title and \"Revoir le cours\" not in t.title and t.status != TaskStatus.PENDING:",
+        "        st.update_task(t.id, {\"status\": TaskStatus.PENDING})",
+        "print(\"cleaned\")",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 548,
+      "file_existed": false,
+      "path": "/tmp/cleanup_tasks.py"
+    },
+    "tool_error": null,
+    "duration_ms": 2770
+  }
+}

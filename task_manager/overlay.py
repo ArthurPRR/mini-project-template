@@ -13,7 +13,7 @@ extension); on other windowing systems it falls back to a normal window.
 import math
 import os
 import tkinter as tk
-from datetime import date
+from datetime import date, datetime
 from typing import List, Optional, Tuple
 
 from .models import Task, TaskStatus, TaskPriority
@@ -161,6 +161,7 @@ class TaskOverlay:
         self.listed_tasks: List[Task] = []
         self.selected_id: Optional[str] = None
         self.list_visible = False
+        self._popup: Optional[tk.Toplevel] = None
 
         self.root = tk.Tk()
         self.root.title("Tâche en cours")
@@ -277,6 +278,11 @@ class TaskOverlay:
         # --- Buttons acting on the selected task ---
         self.buttons = tk.Frame(self.card, bg=BG)
         self.buttons.pack(padx=14, pady=(8, 12), anchor="e")
+        self.add_button = self._make_button(
+            self.buttons, "+ Ajouter", BTN_NEUTRAL, FG, self.open_add_popup,
+            hover=BTN_NEUTRAL_HOVER,
+        )
+        self.add_button.pack(side="left", padx=(0, 6))
         self.start_button = self._make_button(
             self.buttons, "▶ En cours", BTN_START, TEXT_DARK, self.mark_selected_in_progress,
             hover=BTN_START_HOVER,
@@ -573,6 +579,108 @@ class TaskOverlay:
             self.storage.update_task(
                 self.selected_id, {"status": TaskStatus.COMPLETED}
             )
+        self.refresh()
+
+    # --- add-task popup ---
+
+    def open_add_popup(self):
+        """Open the modal popup used to add a task without the CLI."""
+        if self._popup is not None and self._popup.winfo_exists():
+            self._popup.lift()
+            return
+
+        pop = tk.Toplevel(self.root)
+        self._popup = pop
+        pop.title("Nouvelle tâche")
+        pop.attributes("-topmost", True)
+        pop.configure(bg=BG)
+        pop.resizable(False, False)
+
+        tk.Label(
+            pop, text="NOUVELLE TÂCHE", bg=BG, fg=FG_MUTED,
+            font=(self.font, 9, "bold"),
+        ).pack(padx=14, pady=(12, 6), anchor="w")
+
+        form = tk.Frame(pop, bg=BG)
+        form.pack(padx=14, fill="x")
+
+        self._e_title = tk.Entry(form, bg=BG_INSET, fg=FG, relief="flat",
+                                 insertbackground=FG, font=(self.font, 10))
+        self._e_desc = tk.Entry(form, bg=BG_INSET, fg=FG, relief="flat",
+                                insertbackground=FG, font=(self.font, 9))
+        self._e_due = tk.Entry(form, bg=BG_INSET, fg=FG, relief="flat",
+                               insertbackground=FG, font=(self.font, 9))
+        self._popup_priority = tk.StringVar(value=PRIORITY_LABELS[TaskPriority.MEDIUM])
+        priority_menu = tk.OptionMenu(
+            form, self._popup_priority, *[PRIORITY_LABELS[p] for p in TaskPriority]
+        )
+        priority_menu.config(bg=BG_INSET, fg=FG, activebackground=SELECT,
+                             activeforeground=FG, relief="flat", highlightthickness=0,
+                             font=(self.font, 9))
+        priority_menu["menu"].config(bg=BG_INSET, fg=FG, activebackground=SELECT,
+                                     activeforeground=FG, font=(self.font, 9))
+
+        for label, widget in (
+            ("Titre *", self._e_title),
+            ("Description", self._e_desc),
+            ("Priorité", priority_menu),
+            ("Échéance (AAAA-MM-JJ)", self._e_due),
+        ):
+            tk.Label(form, text=label, bg=BG, fg=FG_DIM,
+                     font=(self.font, 9)).pack(anchor="w", pady=(4, 1))
+            widget.pack(fill="x", pady=(0, 2))
+
+        self._popup_error = tk.Label(pop, text="", bg=BG, fg=PRIORITY_COLORS[TaskPriority.CRITICAL],
+                                     font=(self.font, 8))
+        self._popup_error.pack(padx=14, anchor="w")
+
+        row = tk.Frame(pop, bg=BG)
+        row.pack(padx=14, pady=(6, 12), anchor="e")
+        self._make_button(row, "Ajouter", BTN_DONE, TEXT_DARK, self._submit_add,
+                          hover=BTN_DONE_HOVER).pack(side="left", padx=(0, 6))
+        self._make_button(row, "Annuler", BTN_NEUTRAL, FG_DIM, pop.destroy,
+                          hover=BTN_NEUTRAL_HOVER).pack(side="left")
+
+        for entry in (self._e_title, self._e_desc, self._e_due):
+            entry.bind("<Return>", lambda e: self._submit_add())
+        pop.bind("<Escape>", lambda e: pop.destroy())
+
+        pop.protocol("WM_DELETE_WINDOW", pop.destroy)
+        pop.grab_set()  # modal
+        pop.update_idletasks()
+        # place the popup next to the overlay card
+        x = self.root.winfo_x() - pop.winfo_width() - 10
+        if x < 0:
+            x = self.root.winfo_x() + self.root.winfo_width() + 10
+        pop.geometry(f"+{max(x, 0)}+{self.root.winfo_y()}")
+        self._e_title.focus_set()
+
+    def _submit_add(self):
+        """Validate the popup form and create the task."""
+        title = self._e_title.get().strip()
+        if not title:
+            self._popup_error.config(text="Le titre est obligatoire.")
+            return
+        due_str = self._e_due.get().strip()
+        due_date = None
+        if due_str:
+            try:
+                due_date = datetime.strptime(due_str, "%Y-%m-%d").date()
+            except ValueError:
+                self._popup_error.config(text="Échéance invalide (format AAAA-MM-JJ).")
+                return
+        priority = next(
+            p for p in TaskPriority if PRIORITY_LABELS[p] == self._popup_priority.get()
+        )
+        task = Task(
+            title=title,
+            description=self._e_desc.get().strip(),
+            priority=priority,
+            due_date=due_date,
+        )
+        self.storage.add_task(task)
+        self._popup.destroy()
+        self._popup = None
         self.refresh()
 
     def run(self):

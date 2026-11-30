@@ -1,0 +1,15 @@
+{
+  "seq": 3,
+  "received_at": "2026-11-30T13:03:25.188904+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "81325533-5270-5cac-c261-e2e9e65656ba",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/81325533-5270-5cac-c261-e2e9e65656ba",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-c680bf81cccb52a68af16793c59ff745",
+    "response_text": "Bonjour ! Je vois que vous avez envoyé un point. Comment puis-je vous aider aujourd'hui ?"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 341,
+  "received_at": "2026-11-30T13:16:24.653521+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-703a34c3800dfc38d568fe38702443ce",
+    "prompt": "Tu peux ajouter un pop-up pour l'ajout de tâche directement dans l'overlay ?"
+  }
+}

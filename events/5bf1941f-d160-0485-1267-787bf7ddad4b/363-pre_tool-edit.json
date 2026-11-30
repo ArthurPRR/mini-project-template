@@ -1,0 +1,27 @@
+{
+  "seq": 363,
+  "received_at": "2026-11-30T13:18:43.432411+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "7mqYuQ8L9",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/TASK_MANAGER.md",
+      "old_string": [
+        "buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark",
+        "it completed). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the"
+      ],
+      "new_string": [
+        "buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark",
+        "it completed), plus **+ Ajouter** which opens a popup to create a task",
+        "directly in the overlay (title, description, priority, optional due date",
+        "AAAA-MM-JJ; validated before saving). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the"
+      ]
+    }
+  }
+}

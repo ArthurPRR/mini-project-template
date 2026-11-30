@@ -1,0 +1,47 @@
+{
+  "seq": 356,
+  "received_at": "2026-11-30T13:18:16.555043+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/5bf1941f-d160-0485-1267-787bf7ddad4b",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ZRYMRTkjX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 task.py list --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python3 task.py list --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "ID                                   Title                          Priority   Status          Due         ",
+        "----------------------------------------------------------------------------------------------------",
+        "27e2b3ee...                         Répondre aux e-mails du mati   LOW        in_progress     2026-11-28  ",
+        "76f78731...                         Réunion d'équipe à 10h         HIG        in_progress     2026-11-28  ",
+        "54081e6c...                         Rédiger le chapitre 3 du rap   HIG        pending         2026-11-28  ",
+        "03d74ccf...                         Préparer les slides de soute   CRI        completed       2026-12-01  ",
+        "9e0667c7...                         Faire les courses              MED        pending         2026-11-28  ",
+        "675b41a4...                         Lire 30 minutes                LOW        pending         -           ",
+        "8647880d...                         Corriger le bug de login       CRI        completed       2026-11-27  ",
+        "7a4deed6...                         Running 30 min                 MED        pending         2026-11-28  ",
+        "a90fe543...                         Appeler le plombier pour la    MED        pending         2026-11-29  ",
+        "0ef1bd6b...                         Revoir le cours de génie log   MED        completed       -           ",
+        "274316e0...                         Tâche avec mauvaise date       HIG        pending         2026-12-05  ",
+        "",
+        "Total: 11 tasks",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 114
+  }
+}
