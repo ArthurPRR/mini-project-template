@@ -1,0 +1,18 @@
+{
+  "seq": 89,
+  "received_at": "2026-12-07T13:45:57.208174+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "crB60ybDj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && ls .vibe/ && ls events/ | head -5 && ls events/$(ls events/ | head -1)/ | head -8 && cat events/$(ls events/ | head -1)/$(ls events/$(ls events/ | head -1)/ | head -1) | head -30"
+    }
+  }
+}

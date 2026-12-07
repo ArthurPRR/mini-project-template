@@ -23,3 +23,17 @@ analysis, which is why it is important to keep.
 To reuse in another project: copy the `.vibe/` directory into that project's
 root and trust the folder. New event types need no script changes — just add
 a `[[hooks]]` row in `hooks.toml`.
+
+## Skill: verification & observability
+
+- `.vibe/skills/verify-and-observe/` documents the two workflows agents must
+  follow here: running/extending the test suite before claiming a change
+  works, and reading the `events/` log to audit a session. Load it before
+  finishing a code change.
+- Quick check: run the tests with an interpreter that has the test deps
+  (pytest + tomli + tomli_w — see `requirements.txt`). On this machine only
+  conda base qualifies:
+  `/home/debian/miniconda3/bin/python -m pytest tests/ -v`
+  (bare `python` lacks pytest, `/usr/bin/python3` lacks tomli_w).
+- Never claim a change is "tested" without having run the suite in the
+  current session and read its output.

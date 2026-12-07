@@ -1,0 +1,41 @@
+{
+  "seq": 103,
+  "received_at": "2026-12-07T13:46:48.593140+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "7uW5FKKGH",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/AGENTS.md",
+      "old_string": [
+        "To reuse in another project: copy the `.vibe/` directory into that project's",
+        "root and trust the folder. New event types need no script changes — just add",
+        "a `[[hooks]]` row in `hooks.toml`."
+      ],
+      "new_string": [
+        "To reuse in another project: copy the `.vibe/` directory into that project's",
+        "root and trust the folder. New event types need no script changes — just add",
+        "a `[[hooks]]` row in `hooks.toml`.",
+        "",
+        "## Skill: verification & observability",
+        "",
+        "- `.vibe/skills/verify-and-observe/` documents the two workflows agents must",
+        "  follow here: running/extending the test suite before claiming a change",
+        "  works, and reading the `events/` log to audit a session. Load it before",
+        "  finishing a code change.",
+        "- Quick check: run the tests with an interpreter that has the test deps",
+        "  (pytest + tomli + tomli_w — see `requirements.txt`). On this machine only",
+        "  conda base qualifies:",
+        "  `/home/debian/miniconda3/bin/python -m pytest tests/ -v`",
+        "  (bare `python` lacks pytest, `/usr/bin/python3` lacks tomli_w).",
+        "- Never claim a change is \"tested\" without having run the suite in the",
+        "  current session and read its output."
+      ]
+    }
+  }
+}

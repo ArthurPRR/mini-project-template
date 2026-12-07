@@ -1,0 +1,30 @@
+{
+  "seq": 104,
+  "received_at": "2026-12-07T13:46:48.602269+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Lz9JZQ2cZ",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/requirements.txt",
+      "old_string": [
+        "# For notification configuration (TOML file support)",
+        "tomli>=2.0.0",
+        " tomli_w>=1.0.0"
+      ],
+      "new_string": [
+        "# For notification configuration (TOML file support)",
+        "tomli>=2.0.0",
+        " tomli_w>=1.0.0",
+        "",
+        "# For running the test suite (tests/)",
+        "pytest>=8.0.0"
+      ]
+    }
+  }
+}

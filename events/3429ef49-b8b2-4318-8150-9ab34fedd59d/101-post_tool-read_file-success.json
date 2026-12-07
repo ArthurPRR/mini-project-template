@@ -1,0 +1,43 @@
+{
+  "seq": 101,
+  "received_at": "2026-12-07T13:46:43.630119+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "GmXHjU3ij",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/requirements.txt"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "# Task Manager dependencies",
+        "# The overlay GUI (task.py overlay) uses tkinter, which ships with Python",
+        "# but requires Tk support installed on the system (e.g. python3-tk).",
+        "",
+        "# For notification configuration (TOML file support)",
+        "tomli>=2.0.0",
+        " tomli_w>=1.0.0",
+        "",
+        "# Optional: For better Windows notifications",
+        "# win10toast>=1.0.0",
+        ""
+      ],
+      "file_size_bytes": 320,
+      "lines_read": 10,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/debian/Cours/3A/GL/mini-project-template/requirements.txt",
+      "returned_bytes": 320,
+      "total_lines": 10,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 135
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "seq": 107,
+  "received_at": "2026-12-07T13:47:09.043500+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "8bbpCbCau",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/debian/Cours/3A/GL/mini-project-template && /home/debian/miniconda3/bin/python - <<'EOF'",
+        "import re, pathlib",
+        "p = pathlib.Path(\".vibe/skills/verify-and-observe/SKILL.md\")",
+        "text = p.read_text()",
+        "m = re.match(r\"^---\\n(.*?)\\n---\\n\", text, re.S)",
+        "assert m, \"missing frontmatter\"",
+        "fm = dict(l.split(\": \", 1) for l in m.group(1).splitlines())",
+        "name = fm[\"name\"]",
+        "assert re.fullmatch(r\"[a-z0-9]+(-[a-z0-9]+)*\", name), \"bad name\"",
+        "assert name == p.parent.name, \"name != dir\"",
+        "assert 1 <= len(fm[\"description\"]) <= 1024, \"bad description length\"",
+        "assert text.count(\"---\") >= 2",
+        "print(\"SKILL.md OK:\", name, \"| desc len:\", len(fm[\"description\"]))",
+        "EOF",
+        "/home/debian/miniconda3/bin/python -m pytest tests/ -q 2>&1 | tail -2 && git status --short"
+      ]
+    }
+  }
+}

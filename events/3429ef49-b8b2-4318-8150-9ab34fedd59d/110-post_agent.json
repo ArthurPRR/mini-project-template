@@ -1,0 +1,30 @@
+{
+  "seq": 110,
+  "received_at": "2026-12-07T13:47:20.795812+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-2eb0e69a01682c53d8680ecc2de02e87",
+    "response_text": [
+      "C'est en place — les deux, de façon cohérente. **91 tests toujours au vert**, et le Skill a un frontmatter valide (nom conforme, `description` de routage OK).",
+      "",
+      "## Ce qui a été ajouté",
+      "",
+      "**1. Skill projet : `.vibe/skills/verify-and-observe/SKILL.md`** (se copie avec le template puisqu'il vit dans `.vibe/`, comme le hook)",
+      "",
+      "- **Vérification du code** : commande de test fiable (`/home/debian/miniconda3/bin/python -m pytest tests/ -v` + les pièges constatés : `python` sans pytest, `/usr/bin/python3` sans `tomli_w`), patterns de tests à suivre (`test_cli.py` in-process, `test_cli_e2e.py` subprocess avec `cwd=tmp_path` pour ne jamais toucher au vrai `tasks.json`), smoke-test CLI, et la règle « jamais de \"tested\" sans avoir exécuté la suite dans la session ».",
+      "- **Observabilité** : format des événements `events/<session_id>/NNN-<slug>.json` (schéma vérifié sur les vrais fichiers : `.event.tool_name`, `.tool_status`, `.tool_output.returncode`), commandes `jq` prêtes à l'emploi (compter les types d'événements, lister les outils utilisés, trouver les appels en échec), convention de tenir la `todo` à jour en multi-étapes, et diagnostic post-mortem via les événements `post_tool` plutôt qu'en relançant à l'aveugle.",
+      "",
+      "**2. `AGENTS.md`** : nouvelle section « Skill: verification & observability » qui pointe vers le Skill et donne la commande de test rapide — ainsi les règles sont visibles même sans charger le Skill.",
+      "",
+      "**3. `requirements.txt`** : ajout de `pytest>=8.0.0` pour que l'environnement de test soit reproductible via `pip install -r requirements.txt`.",
+      "",
+      "Note : les nouveaux fichiers `events/3429ef49.../0xx-*.json` dans `git status` sont simplement le hook qui logue cette session en cours — normal, à conserver et committer comme le reste. Si le Skill n'apparaît pas dans la liste des skills disponibles, un `/reload` dans Vibe suffit."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "seq": 87,
+  "received_at": "2026-12-07T13:45:13.583337+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-2eb0e69a01682c53d8680ecc2de02e87",
+    "input_kind": "user",
+    "prompt": "Peux tu créer un Skill ou modifier le Agent.md pour améliorer l'observabilité des agents et la vérification du code"
+  }
+}

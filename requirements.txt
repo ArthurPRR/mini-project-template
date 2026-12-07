@@ -6,5 +6,8 @@
 tomli>=2.0.0
  tomli_w>=1.0.0
 
+# For running the test suite (tests/)
+pytest>=8.0.0
+
 # Optional: For better Windows notifications
 # win10toast>=1.0.0
