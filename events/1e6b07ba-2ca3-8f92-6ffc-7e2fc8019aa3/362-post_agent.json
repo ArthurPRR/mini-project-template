@@ -1,0 +1,36 @@
+{
+  "seq": 362,
+  "received_at": "2026-12-07T13:56:40.675533+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-c3f0c8c76a41c8d46ceea01d17e111ff",
+    "response_text": [
+      "Oui, je sais pourquoi : **ça dépend de la machine, pas du code seul**.",
+      "",
+      "## Diagnostic",
+      "",
+      "Cette machine utilise **WSLg** (`DISPLAY=:0`, font path `/mnt/wslg/...`) : le serveur X est celui de WSLg, atteint via le pont graphique Windows — chaque aller-retour X est nettement plus lent qu'un X11 local natif (ton autre PC). Résultat : tout appel X \"lourd\" au démarrage se paie cher ici, et est instantané ailleurs.",
+      "",
+      "Les appels lourds restants au lancement étaient :",
+      "",
+      "1. `tkfont.families(self.root)` — énumère **toutes les polices** du serveur X en un gros aller-retour → lent sur WSLg.",
+      "2. `ctypes.util.find_library(\"X11\")` — peut spawner `ldconfig`/`gcc`.",
+      "3. Le second `XOpenDisplay(None)` pour le masque XShape.",
+      "",
+      "## Corrections appliquées (`task_manager/overlay.py`)",
+      "",
+      "1. **`_resolve_font()` n'énumère plus les polices du tout** : Tk 8.6 résout la famille via fontconfig au rendu, donc on renvoie directement `\"DejaVu Sans\"` (avec fallback Tk intégré si absente). Le fixup X (`xset fp rehash`) reste en thread arrière-plan, une seule fois.",
+      "2. **`_load_xshape()` charge `libX11.so.6` / `libXext.so.6` directement**, et ne fait appel à `find_library` (et ses subprocess) qu'en fallback.",
+      "",
+      "Le code compile et les **91 tests passent**. Au prochain `python task.py overlay`, la fenêtre devrait s'ouvrir sans le délai — le seul X round-trip restant au démarrage est la création de la fenêtre elle-même.",
+      "",
+      "Si c'est toujours lent après ça, le prochain suspect serait le `XOpenDisplay` du masque arrondi : on peut le rendre optionnel (fenêtre rectangulaire standard) via une variable d'env, dis-moi."
+    ]
+  }
+}

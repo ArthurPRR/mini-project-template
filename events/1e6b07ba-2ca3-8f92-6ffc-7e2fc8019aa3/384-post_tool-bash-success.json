@@ -1,0 +1,80 @@
+{
+  "seq": 384,
+  "received_at": "2026-12-07T13:59:32.585717+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nLUypbcw3",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json && TASK_OVERLAY_PROFILE=1 timeout 30 python3 - <<'EOF'",
+        "import sys, threading, time",
+        "sys.argv = [\"task.py\", \"overlay\"]",
+        "# Stoppe mainloop rapidement après le premier affichage",
+        "import tkinter as tk",
+        "orig_mainloop = tk.Tk.mainloop",
+        "def quick(self, *a, **k):",
+        "    self.update()",
+        "    print(\"[test] mainloop reached, window shown\", flush=True)",
+        "    self.destroy()",
+        "tk.Tk.mainloop = quick",
+        "from task_manager.main import main",
+        "try:",
+        "    main()",
+        "except SystemExit:",
+        "    pass",
+        "EOF"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json && TASK_OVERLAY_PROFILE=1 timeout 30 python3 - <<'EOF'",
+        "import sys, threading, time",
+        "sys.argv = [\"task.py\", \"overlay\"]",
+        "# Stoppe mainloop rapidement après le premier affichage",
+        "import tkinter as tk",
+        "orig_mainloop = tk.Tk.mainloop",
+        "def quick(self, *a, **k):",
+        "    self.update()",
+        "    print(\"[test] mainloop reached, window shown\", flush=True)",
+        "    self.destroy()",
+        "tk.Tk.mainloop = quick",
+        "from task_manager.main import main",
+        "try:",
+        "    main()",
+        "except SystemExit:",
+        "    pass",
+        "EOF"
+      ],
+      "returncode": 0,
+      "stderr": [
+        "[overlay] init start                  0.000s",
+        "[overlay] tk.Tk()                     0.044s",
+        "[overlay] resolve_font                0.044s",
+        "[overlay] load_xshape                 0.047s",
+        "[overlay] XOpenDisplay                0.048s",
+        "[overlay] widgets built               0.092s",
+        "[overlay] first refresh               0.093s",
+        "[overlay] mapped (update_idletasks)   0.112s",
+        ""
+      ],
+      "stdout": [
+        "Starting overlay... (Press Ctrl+C to stop)",
+        "Note: The overlay will block this terminal. Run it in a separate terminal or use 'python task.py overlay &'",
+        "[test] mainloop reached, window shown",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3801
+  }
+}

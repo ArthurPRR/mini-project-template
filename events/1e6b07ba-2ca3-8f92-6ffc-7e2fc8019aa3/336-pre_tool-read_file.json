@@ -1,0 +1,19 @@
+{
+  "seq": 336,
+  "received_at": "2026-12-07T13:52:52.368741+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "hnAhiBlrz",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/overlay.py",
+      "offset": 855,
+      "limit": 36
+    }
+  }
+}

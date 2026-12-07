@@ -169,6 +169,8 @@ class TaskOverlay:
         self._panel_progress = (0, 0)
 
         self.root = tk.Tk()
+        # WSLg: keep a plain decorated window — alpha/override-redirect/XShape
+        # windows are mapped but never painted by the WSLg compositor.
         self.root.title("Tâche en cours")
         self.root.attributes("-topmost", True)   # stay above all other windows
         self.root.attributes("-alpha", 0.97)

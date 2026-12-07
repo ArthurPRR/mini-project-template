@@ -1,0 +1,47 @@
+{
+  "seq": 380,
+  "received_at": "2026-12-07T13:59:24.445980+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "mmFnuL62J",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/overlay.py",
+      "old_string": [
+        "        self.root.protocol(\"WM_DELETE_WINDOW\", self.root.destroy)",
+        "",
+        "        self.refresh()",
+        "        self.root.update_idletasks()",
+        "        self.center_top_right()",
+        "        if self.rounded:",
+        "            self.root.after_idle(self._apply_shape)",
+        "        self.root.after(POLL_INTERVAL_MS, self._poll)"
+      ],
+      "new_string": [
+        "        self.root.protocol(\"WM_DELETE_WINDOW\", self.root.destroy)",
+        "",
+        "        self._phase(\"widgets built\")",
+        "        self.refresh()",
+        "        self._phase(\"first refresh\")",
+        "        self.root.update_idletasks()",
+        "        self.center_top_right()",
+        "        self._phase(\"mapped (update_idletasks)\")",
+        "        if self.rounded:",
+        "            self.root.after_idle(self._apply_shape)",
+        "        self.root.after(POLL_INTERVAL_MS, self._poll)",
+        "",
+        "    def _phase(self, label: str):",
+        "        \"\"\"Log a startup phase duration when TASK_OVERLAY_PROFILE is set.\"\"\"",
+        "        if self._prof:",
+        "            import time, sys",
+        "            print(f\"[overlay] {label:25s} {time.perf_counter() - self._t0:7.3f}s\",",
+        "                  file=sys.stderr, flush=True)"
+      ]
+    }
+  }
+}

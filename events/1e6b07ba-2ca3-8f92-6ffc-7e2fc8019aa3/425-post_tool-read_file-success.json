@@ -1,0 +1,45 @@
+{
+  "seq": 425,
+  "received_at": "2026-12-07T14:04:40.067617+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "O6M6gzV4S",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/overlay.py",
+      "limit": 10,
+      "offset": 174
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "        import time",
+        "        self._t0 = time.perf_counter()",
+        "        self.storage = storage",
+        "        self.current_task: Optional[Task] = None",
+        "        self.listed_tasks: List[Task] = []",
+        "        self.selected_id: Optional[str] = None",
+        "        self.list_visible = False",
+        "        self._popup: Optional[tk.Toplevel] = None",
+        "        self._subtasks_shown: List = []",
+        "        self._panel_task_id: Optional[str] = None",
+        ""
+      ],
+      "file_size_bytes": 37375,
+      "lines_read": 10,
+      "next_offset": 184,
+      "offset": 174,
+      "path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/overlay.py",
+      "returned_bytes": 403,
+      "total_lines": 912,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 65
+  }
+}

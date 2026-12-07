@@ -1,0 +1,34 @@
+{
+  "seq": 400,
+  "received_at": "2026-12-07T14:02:01.314613+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xUFY9RVyo",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json && TASK_OVERLAY_PROFILE=1 timeout 30 python3 - <<'EOF' 2>&1",
+        "import sys",
+        "sys.argv = [\"task.py\", \"overlay\"]",
+        "import tkinter as tk",
+        "def quick(self, *a, **k):",
+        "    self.update()",
+        "    print(f\"[test] mainloop OK, wslg={getattr(self, '_x', '?')}\", flush=True)",
+        "    self.destroy()",
+        "tk.Tk.mainloop = quick",
+        "from task_manager.main import main",
+        "try:",
+        "    main()",
+        "except SystemExit:",
+        "    pass",
+        "EOF"
+      ]
+    }
+  }
+}

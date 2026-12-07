@@ -1,0 +1,36 @@
+{
+  "seq": 382,
+  "received_at": "2026-12-07T13:59:28.586353+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nLUypbcw3",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json && TASK_OVERLAY_PROFILE=1 timeout 30 python3 - <<'EOF'",
+        "import sys, threading, time",
+        "sys.argv = [\"task.py\", \"overlay\"]",
+        "# Stoppe mainloop rapidement après le premier affichage",
+        "import tkinter as tk",
+        "orig_mainloop = tk.Tk.mainloop",
+        "def quick(self, *a, **k):",
+        "    self.update()",
+        "    print(\"[test] mainloop reached, window shown\", flush=True)",
+        "    self.destroy()",
+        "tk.Tk.mainloop = quick",
+        "from task_manager.main import main",
+        "try:",
+        "    main()",
+        "except SystemExit:",
+        "    pass",
+        "EOF"
+      ]
+    }
+  }
+}

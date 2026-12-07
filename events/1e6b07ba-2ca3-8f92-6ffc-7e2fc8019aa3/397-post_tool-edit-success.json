@@ -1,0 +1,45 @@
+{
+  "seq": 397,
+  "received_at": "2026-12-07T14:01:50.881801+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "EhsRU0iUp",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/overlay.py",
+      "new_string": [
+        "def _is_wslg() -> bool:",
+        "    \"\"\"True when running under WSLg (WSL2 graphical bridge).",
+        "",
+        "    WSLg's compositor (weston) does not reliably render windows using",
+        "    alpha transparency, override-redirect or XShape masks — they end up",
+        "    mapped on the X server but invisible on screen.",
+        "    \"\"\"",
+        "    try:",
+        "        with open(\"/proc/sys/kernel/osrelease\") as f:",
+        "            if \"microsoft\" in f.read().lower():",
+        "                return True",
+        "    except OSError:",
+        "        pass",
+        "    return os.path.exists(\"/mnt/wslg\")",
+        "",
+        "",
+        "def _load_xshape():"
+      ],
+      "old_string": "def _load_xshape():"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/overlay.py",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 75
+  }
+}
