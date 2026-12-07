@@ -1,0 +1,44 @@
+{
+  "seq": 261,
+  "received_at": "2026-12-07T13:25:43.278608+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "HqnTZE1Ti",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/tests/test_categories_tags.py",
+      "new_string": [
+        "        print(\"✅ All CLI tests passed!\\n\")",
+        "        ",
+        "    finally:",
+        "        # Clean up test directory",
+        "        cleanup_test_env(test_dir)"
+      ],
+      "old_string": [
+        "        print(\"✅ All CLI tests passed!\\n\")",
+        "        ",
+        "    finally:",
+        "        # Restore original tasks.json",
+        "        if os.path.exists(original_tasks_json + \".backup\"):",
+        "            shutil.move(original_tasks_json + \".backup\", original_tasks_json)",
+        "        else:",
+        "            if os.path.exists(original_tasks_json):",
+        "                os.remove(original_tasks_json)",
+        "        cleanup_test_env(test_dir)"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/arpierre/Documents/S9/Agent/mini-project-template/tests/test_categories_tags.py",
+      "lines_changed": 10,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

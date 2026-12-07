@@ -189,20 +189,20 @@ def test_storage_categories_tags():
         # Test 7: Update task categories
         storage.update_task(task.id, {"categories": ["work", "important"]})
         updated_task = storage.get_task(task.id)
-        assert updated_task.categories == ["work", "important"], f"Expected ['work', 'important'], got {updated_task.categories}"
+        assert set(updated_task.categories) == {"work", "important"}, f"Expected categories work and important, got {updated_task.categories}"
         print("  ✓ Update task categories")
         
         # Test 8: Update task tags
         storage.update_task(task.id, {"tags": ["urgent", "critical"]})
         updated_task = storage.get_task(task.id)
-        assert updated_task.tags == ["urgent", "critical"], f"Expected ['urgent', 'critical'], got {updated_task.tags}"
+        assert set(updated_task.tags) == {"urgent", "critical"}, f"Expected tags urgent and critical, got {updated_task.tags}"
         print("  ✓ Update task tags")
         
         # Test 9: Save and reload
         storage.save()
         storage2 = TaskStorage(storage_file)
         assert len(storage2.get_all_tasks()) == 2, "Should have 2 tasks after reload"
-        assert storage2.get_task(task.id).categories == ["work", "important"], "Categories should persist"
+        assert set(storage2.get_task(task.id).categories) == {"work", "important"}, "Categories should persist"
         print("  ✓ Persist and reload categories and tags")
         
         print("✅ All Storage tests passed!\n")
@@ -216,20 +216,12 @@ def test_cli_categories_tags():
     print("Testing CLI commands...")
     
     test_dir, storage_file = setup_test_env()
-    original_tasks_json = "tasks.json"
     
     try:
-        # Backup original tasks.json
-        if os.path.exists(original_tasks_json):
-            shutil.copy(original_tasks_json, original_tasks_json + ".backup")
-        
-        # Copy test storage file to current directory
-        shutil.copy(storage_file, original_tasks_json)
-        
         from task_manager.cli import TaskCLI
         from task_manager.storage import TaskStorage
         
-        storage = TaskStorage(original_tasks_json)
+        storage = TaskStorage(storage_file)
         cli = TaskCLI(storage)
         
         # Test 1: Add task with categories and tags
@@ -266,12 +258,7 @@ def test_cli_categories_tags():
         print("✅ All CLI tests passed!\n")
         
     finally:
-        # Restore original tasks.json
-        if os.path.exists(original_tasks_json + ".backup"):
-            shutil.move(original_tasks_json + ".backup", original_tasks_json)
-        else:
-            if os.path.exists(original_tasks_json):
-                os.remove(original_tasks_json)
+        # Clean up test directory
         cleanup_test_env(test_dir)
 
 

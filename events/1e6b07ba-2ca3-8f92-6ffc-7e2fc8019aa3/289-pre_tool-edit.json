@@ -1,0 +1,43 @@
+{
+  "seq": 289,
+  "received_at": "2026-12-07T13:28:38.493911+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "H7Qg6IPyJ",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/tests/test_categories_tags.py",
+      "old_string": [
+        "        # Test 8: Update task tags",
+        "        storage.update_task(task.id, {\"tags\": [\"urgent\", \"critical\"]})",
+        "        updated_task = storage.get_task(task.id)",
+        "        assert updated_task.tags == [\"urgent\", \"critical\"], f\"Expected ['urgent', 'critical'], got {updated_task.tags}\"",
+        "        print(\"  ✓ Update task tags\")",
+        "        ",
+        "        # Test 9: Save and reload",
+        "        storage.save()",
+        "        storage2 = TaskStorage(storage_file)",
+        "        assert len(storage2.get_all_tasks()) == 2, \"Should have 2 tasks after reload\"",
+        "        assert storage2.get_task(task.id).categories == [\"work\", \"important\"], \"Categories should persist\""
+      ],
+      "new_string": [
+        "        # Test 8: Update task tags",
+        "        storage.update_task(task.id, {\"tags\": [\"urgent\", \"critical\"]})",
+        "        updated_task = storage.get_task(task.id)",
+        "        assert set(updated_task.tags) == {\"urgent\", \"critical\"}, f\"Expected tags urgent and critical, got {updated_task.tags}\"",
+        "        print(\"  ✓ Update task tags\")",
+        "        ",
+        "        # Test 9: Save and reload",
+        "        storage.save()",
+        "        storage2 = TaskStorage(storage_file)",
+        "        assert len(storage2.get_all_tasks()) == 2, \"Should have 2 tasks after reload\"",
+        "        assert set(storage2.get_task(task.id).categories) == {\"work\", \"important\"}, \"Categories should persist\""
+      ]
+    }
+  }
+}

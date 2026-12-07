@@ -1,0 +1,50 @@
+{
+  "seq": 187,
+  "received_at": "2026-12-07T13:20:35.727614+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "i8GfRsv7O",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/storage.py",
+      "limit": 15,
+      "offset": 50
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    ",
+        "    def get_task(self, task_id: str) -> Optional[Task]:",
+        "        \"\"\"Get a task by ID\"\"\"",
+        "        for task in self.tasks:",
+        "            if task.id == task_id:",
+        "                return task",
+        "        return None",
+        "    ",
+        "    def get_all_tasks(self) -> List[Task]:",
+        "        \"\"\"Get all tasks\"\"\"",
+        "        return self.tasks.copy()",
+        "    ",
+        "    def update_task(self, task_id: str, updates: dict) -> Optional[Task]:",
+        "        \"\"\"Update a task with provided updates\"\"\"",
+        "        task = self.get_task(task_id)",
+        ""
+      ],
+      "file_size_bytes": 5854,
+      "lines_read": 15,
+      "next_offset": 65,
+      "offset": 50,
+      "path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/storage.py",
+      "returned_bytes": 483,
+      "total_lines": 170,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

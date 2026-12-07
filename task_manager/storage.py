@@ -56,6 +56,14 @@ class TaskStorage:
                 return task
         return None
     
+    def safe_get_task(self, task_id: str) -> Optional[Task]:
+        """Safely get a task by ID without raising exception"""
+        return self.get_task(task_id)
+    
+    def safe_delete_task(self, task_id: str) -> bool:
+        """Safely delete a task by ID without raising exception"""
+        return self.delete_task(task_id) is not None
+    
     def get_all_tasks(self) -> List[Task]:
         """Get all tasks"""
         return self.tasks.copy()

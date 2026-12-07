@@ -6,10 +6,14 @@ import argparse
 import sys
 from datetime import datetime, date
 from typing import List, Optional
+from pathlib import Path
 import textwrap
+import traceback
+import json
 
 from .models import Task, TaskStatus, TaskPriority
 from .storage import TaskStorage
+from .export_import import TaskExporter, TaskImporter, ExportFormat
 
 
 class TaskCLI:
@@ -139,6 +143,22 @@ Examples:
         # Tags command
         subparsers.add_parser('tags', help='List all available tags')
         
+        # Export command
+        export_parser = subparsers.add_parser('export', help='Export tasks to file')
+        export_parser.add_argument('--format', choices=[ExportFormat.JSON, ExportFormat.CSV, ExportFormat.TXT],
+                                  default=ExportFormat.JSON, help='Export format (default: json)')
+        export_parser.add_argument('--output', '-o', help='Output file path (default: auto-generated)')
+        export_parser.add_argument('--all', action='store_true',
+                                  help='Export all tasks including archived')
+        
+        # Import command
+        import_parser = subparsers.add_parser('import', help='Import tasks from file')
+        import_parser.add_argument('file', nargs='?', help='File to import (if not provided, prompts for path)')
+        import_parser.add_argument('--format', choices=[ExportFormat.JSON, ExportFormat.CSV],
+                                  help='File format (auto-detected if not provided)')
+        import_parser.add_argument('--force', '-f', action='store_true',
+                                  help='Force import without confirmation')
+        
         # Status command
         status_parser = subparsers.add_parser('stats', help='Show task statistics')
 
@@ -195,6 +215,10 @@ Examples:
             self.handle_update(args)
         elif args.command == 'delete':
             self.handle_delete(args)
+        elif args.command == 'export':
+            self.handle_export(args)
+        elif args.command == 'import':
+            self.handle_import(args)
         elif args.command == 'categories':
             self.handle_categories(args)
         elif args.command == 'tags':
@@ -501,6 +525,97 @@ Examples:
                 print("Failed to delete task.")
         else:
             print("Deletion cancelled.")
+    
+    def handle_export(self, args):
+        """Handle the export command"""
+        # Create exporter
+        exporter = TaskExporter(self.storage)
+        
+        # Get tasks to export
+        if args.all:
+            tasks = self.storage.get_all_tasks()
+        else:
+            tasks = [t for t in self.storage.get_all_tasks() if t.status != TaskStatus.ARCHIVED]
+        
+        # Determine output path
+        if args.output:
+            output_path = args.output
+        else:
+            output_path = get_default_export_path(args.format)
+        
+        # Export tasks
+        try:
+            exporter.export(
+                format_type=args.format,
+                output_path=output_path,
+                tasks=tasks
+            )
+            print(f"✓ Successfully exported {len(tasks)} tasks to '{output_path}'")
+        except TaskManagerError as e:
+            self._print_error(f"Export failed: {e}")
+            sys.exit(1)
+    
+    def handle_import(self, args):
+        """Handle the import command"""
+        # Create importer
+        importer = TaskImporter(self.storage)
+        
+        # Determine input file
+        if args.file:
+            input_path = args.file
+        else:
+            # Prompt for file path
+            try:
+                input_path = input("Enter file path to import: ").strip()
+            except (KeyboardInterrupt, EOFError):
+                print("\nImport cancelled.")
+                sys.exit(130)
+            
+            if not input_path:
+                self._print_error("No file path provided.")
+                sys.exit(1)
+        
+        # Check if file exists
+        if not Path(input_path).exists():
+            self._print_error(f"File not found: {input_path}")
+            sys.exit(1)
+        
+        # Ask for confirmation if not forced
+        if not args.force:
+            print(f"Are you sure you want to import tasks from '{input_path}'?")
+            print("This may create duplicate tasks if not careful.")
+            try:
+                response = input("Type 'yes' to confirm: ")
+                confirmed = response.strip().lower() == 'yes'
+            except KeyboardInterrupt:
+                print("\nImport cancelled.")
+                sys.exit(130)
+            
+            if not confirmed:
+                print("Import cancelled.")
+                sys.exit(0)
+        
+        # Import tasks
+        try:
+            result = importer.import_tasks(input_path, args.format)
+            
+            print(f"✓ Import completed:")
+            print(f"  - Imported: {result['imported']} tasks")
+            print(f"  - Total in file: {result['total']} tasks")
+            
+            if result['errors']:
+                print(f"  - Errors: {len(result['errors'])}")
+                for error in result['errors'][:5]:  # Show first 5 errors
+                    print(f"    • {error}")
+                if len(result['errors']) > 5:
+                    print(f"    ... and {len(result['errors']) - 5} more")
+            
+            if not result['success']:
+                sys.exit(1)
+                
+        except TaskManagerError as e:
+            self._print_error(f"Import failed: {e}")
+            sys.exit(1)
     
     def handle_stats(self, args):
         """Handle the stats command"""

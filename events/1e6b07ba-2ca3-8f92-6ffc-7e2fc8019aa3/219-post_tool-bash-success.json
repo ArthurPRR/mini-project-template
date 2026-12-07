@@ -1,0 +1,51 @@
+{
+  "seq": 219,
+  "received_at": "2026-12-07T13:21:42.195883+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "mZG8P8ebu",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json my_tasks.json && python3 -m pytest tests/test_export_import.py -v --tb=short 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json my_tasks.json && python3 -m pytest tests/test_export_import.py -v --tb=short 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Warning: Could not load tasks from /tmp/tmpppaejbos.json: Expecting value: line 1 column 1 (char 0)",
+        "_________________ TestExportImportRoundtrip.test_csv_roundtrip _________________",
+        "tests/test_export_import.py:262: in test_csv_roundtrip",
+        "    empty_storage.safe_delete_task(task.id)",
+        "    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "E   AttributeError: 'TaskStorage' object has no attribute 'safe_delete_task'. Did you mean: 'safe_get_task'?",
+        "---------------------------- Captured stdout setup -----------------------------",
+        "Warning: Could not load tasks from /tmp/tmp14hgdzlo.json: Expecting value: line 1 column 1 (char 0)",
+        "_____________ TestExportImportErrors.test_import_nonexistent_file ______________",
+        "tests/test_export_import.py:298: in test_import_nonexistent_file",
+        "    with pytest.raises(StorageReadError):",
+        "                       ^^^^^^^^^^^^^^^^",
+        "E   NameError: name 'StorageReadError' is not defined",
+        "---------------------------- Captured stdout setup -----------------------------",
+        "Warning: Could not load tasks from /tmp/tmpncklgy4u.json: Expecting value: line 1 column 1 (char 0)",
+        "=========================== short test summary info ============================",
+        "FAILED tests/test_export_import.py::TestExportImportRoundtrip::test_json_roundtrip - AttributeError: 'TaskStorage' object has no attribute 'safe_delete_task'. Did you mean: 'safe_get_task'?",
+        "FAILED tests/test_export_import.py::TestExportImportRoundtrip::test_csv_roundtrip - AttributeError: 'TaskStorage' object has no attribute 'safe_delete_task'. Did you mean: 'safe_get_task'?",
+        "FAILED tests/test_export_import.py::TestExportImportErrors::test_import_nonexistent_file - NameError: name 'StorageReadError' is not defined",
+        "========================= 3 failed, 17 passed in 0.16s =========================",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "seq": 133,
+  "received_at": "2026-12-07T13:19:00.368157+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "QomZ7YVTY",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 140",
+        "drwxr-xr-x 3 arpierre arpierre  4096 Dec  7 14:17 .",
+        "drwxr-xr-x 8 arpierre arpierre  4096 Dec  7 14:18 ..",
+        "-rw------- 1 arpierre arpierre    86 Nov 28 11:23 __init__.py",
+        "-rw------- 1 arpierre arpierre   153 Nov 28 11:24 __main__.py",
+        "drwxr-xr-x 2 arpierre arpierre  4096 Dec  7 14:18 __pycache__",
+        "-rw-r--r-- 1 arpierre arpierre 33360 Dec  7 14:17 cli.py",
+        "-rw------- 1 arpierre arpierre  9203 Dec  7 14:15 export_import.py",
+        "-rw------- 1 arpierre arpierre   901 Nov 28 11:24 main.py",
+        "-rw-r--r-- 1 arpierre arpierre  7326 Nov 30 15:10 models.py",
+        "-rw-r--r-- 1 arpierre arpierre 15594 Nov 30 10:12 notifications.py",
+        "-rw-r--r-- 1 arpierre arpierre 36582 Nov 30 15:10 overlay.py",
+        "-rw-r--r-- 1 arpierre arpierre  5854 Nov 30 15:10 storage.py",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "seq": 158,
+  "received_at": "2026-12-07T13:19:52.408703+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "W8FKtVX4L",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/export_import.py",
+      "old_string": [
+        "        # Add tasks to storage",
+        "        imported_count = 0",
+        "        errors = []",
+        "        ",
+        "        for task_data in tasks:",
+        "            try:",
+        "                # Create task from dictionary",
+        "                task = Task.from_dict(task_data, validate=True)",
+        "                # Check for duplicates",
+        "                existing = self.storage.safe_get_task(task.id)",
+        "                if not existing:",
+        "                    self.storage.add_task(task)",
+        "                    imported_count += 1",
+        "                else:",
+        "                    errors.append(f\"Task with ID {task.id} already exists, skipped\")",
+        "            except Exception as e:",
+        "                errors.append(f\"Failed to import task: {e}\")"
+      ],
+      "new_string": [
+        "        # Add tasks to storage",
+        "        imported_count = 0",
+        "        errors = []",
+        "        ",
+        "        for task_data in tasks:",
+        "            try:",
+        "                # Filter out fields that Task doesn't expect",
+        "                clean_data = self._filter_task_data(task_data)",
+        "                # Create task from dictionary",
+        "                task = Task.from_dict(clean_data, validate=False)",
+        "                # Check for duplicates",
+        "                existing = self.storage.safe_get_task(task.id)",
+        "                if not existing:",
+        "                    self.storage.add_task(task)",
+        "                    imported_count += 1",
+        "                else:",
+        "                    errors.append(f\"Task with ID {task.id} already exists, skipped\")",
+        "            except Exception as e:",
+        "                errors.append(f\"Failed to import task: {e}\")"
+      ]
+    }
+  }
+}

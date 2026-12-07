@@ -1,0 +1,42 @@
+{
+  "seq": 269,
+  "received_at": "2026-12-07T13:25:59.178242+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "biPaxIdOS",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /home/arpierre/Documents/S9/Agent/mini-project-template/tests/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/arpierre/Documents/S9/Agent/mini-project-template/tests/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 80",
+        "drwxr-xr-x 3 arpierre arpierre  4096 Dec  7 14:25 .",
+        "drwxr-xr-x 9 arpierre arpierre  4096 Dec  7 14:25 ..",
+        "-rw------- 1 arpierre arpierre    59 Nov 30 15:15 __init__.py",
+        "drwxr-xr-x 2 arpierre arpierre  4096 Dec  7 14:25 __pycache__",
+        "-rw------- 1 arpierre arpierre  3002 Dec  7 14:21 conftest.py",
+        "-rw------- 1 arpierre arpierre  1436 Nov 30 15:15 run_tests.py",
+        "-rw------- 1 arpierre arpierre 12953 Nov 30 15:26 test_all.py",
+        "-rw------- 1 arpierre arpierre 11611 Dec  7 14:25 test_categories_tags.py",
+        "-rw------- 1 arpierre arpierre 12333 Dec  7 14:21 test_export_import.py",
+        "-rw------- 1 arpierre arpierre 10657 Nov 30 15:21 test_notifications.py",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

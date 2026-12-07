@@ -1,0 +1,37 @@
+{
+  "seq": 185,
+  "received_at": "2026-12-07T13:20:32.279121+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Zdgq8GZC8",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && grep -n \"def get_task\\|def get_all_tasks\" task_manager/storage.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && grep -n \"def get_task\\|def get_all_tasks\" task_manager/storage.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "52:    def get_task(self, task_id: str) -> Optional[Task]:",
+        "59:    def get_all_tasks(self) -> List[Task]:",
+        "133:    def get_tasks_by_status(self, status: TaskStatus) -> List[Task]:",
+        "137:    def get_tasks_by_priority(self, priority: TaskPriority) -> List[Task]:",
+        "150:    def get_tasks_by_category(self, category: str) -> List[Task]:",
+        "154:    def get_tasks_by_tag(self, tag: str) -> List[Task]:",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

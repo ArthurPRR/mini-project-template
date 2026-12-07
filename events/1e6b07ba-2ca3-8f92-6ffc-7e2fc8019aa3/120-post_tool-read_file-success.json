@@ -1,0 +1,55 @@
+{
+  "seq": 120,
+  "received_at": "2026-12-07T13:16:53.247454+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "i6tLrBRAa",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/cli.py",
+      "limit": 20,
+      "offset": 525
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "            print(\"Deletion cancelled.\")",
+        "    ",
+        "    def handle_stats(self, args):",
+        "        \"\"\"Handle the stats command\"\"\"",
+        "        all_tasks = self.storage.get_all_tasks()",
+        "        ",
+        "        # Count by status",
+        "        status_counts = {",
+        "            status: len([t for t in all_tasks if t.status == status])",
+        "            for status in TaskStatus",
+        "        }",
+        "        ",
+        "        # Count by priority",
+        "        priority_counts = {",
+        "            priority: len([t for t in all_tasks if t.priority == priority])",
+        "            for priority in TaskPriority",
+        "        }",
+        "        ",
+        "        # Overdue tasks",
+        "        overdue_count = len(self.storage.get_overdue_tasks())",
+        ""
+      ],
+      "file_size_bytes": 30114,
+      "lines_read": 20,
+      "next_offset": 545,
+      "offset": 525,
+      "path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/cli.py",
+      "returned_bytes": 633,
+      "total_lines": 710,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

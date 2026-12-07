@@ -7,18 +7,23 @@ A CLI-based task management application built with Python.
 - **Add tasks**: Create new tasks with title, description, priority, due date, categories, and tags
 - **View tasks**: List all tasks with various filters and formatting options
 - **Show task details**: View detailed information about a specific task
-- **Update tasks**: Modify task properties including title, description, priority, status, due date, categories, and tags
+- **Update tasks**: Modify task properties including title, description, priority, status, due date, etc.
 - **Delete tasks**: Remove tasks from the system
 - **Statistics**: View task counts by status, priority, and overdue tasks
-- **Overlay GUI**: Always-on-top window showing the current in-progress task
+- **Export tasks**: Export tasks to JSON, CSV, or TXT format
+- **Import tasks**: Import tasks from JSON or CSV files
+- **Categories and Tags**: Organize tasks with categories and tags
+- **Subtasks**: Manage subtasks within tasks
 - **Data persistence**: Tasks are saved to a JSON file for persistence
-- **Notifications**: Get desktop notifications for task due dates, completions, and status changes (fully toggleable)
-- **Categories & Tags**: Organize tasks with categories and tags for better classification and filtering
 
 ## Installation
 
 1. Clone this repository or copy the `task_manager` directory
 2. Ensure you have Python 3.6+ installed
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
 
 ## Usage
 
@@ -34,8 +39,8 @@ python task.py add "Buy groceries" --description "Milk, eggs, bread" --priority 
 # Add a task with due date
 python task.py add "Call mom" --priority medium --due 2024-12-25
 
-# Add a task with categories and tags
-python task.py add "Finish project" --category work --category urgent --tag backend --tag api
+# Add a task with category and tags
+python task.py add "Finish project" --category work --tag urgent --tag important
 
 # List all tasks
 python task.py list
@@ -52,13 +57,9 @@ python task.py list --status in_progress
 python task.py list --priority high
 python task.py list --priority medium
 
-# Filter tasks by category
+# Filter tasks by category or tag
 python task.py list --category work
-python task.py list --category personal
-
-# Filter tasks by tag
 python task.py list --tag urgent
-python task.py list --tag backend
 
 # Show overdue tasks
 python task.py list --overdue
@@ -69,142 +70,66 @@ python task.py show <task-id>
 # Update a task
 python task.py update <task-id> --status completed
 python task.py update <task-id> --priority high --due 2024-12-31
-
-# Update task categories and tags
-python task.py update <task-id> --category work --category important
-python task.py update <task-id> --add-tag urgent --rm-tag old-tag
-python task.py update <task-id> --clear-categories
-python task.py update <task-id> --clear-tags
 python task.py update <task-id> --title "New title" --description "New description"
+python task.py update <task-id> --add-category work --add-tag important
 
 # Delete a task
 python task.py delete <task-id> --force
 python task.py delete <task-id>  # Will prompt for confirmation
 
-# List all categories
-python task.py categories
-
-# List all tags
-python task.py tags
-
 # Show statistics
 python task.py stats
 
-# Subtasks: a task can contain checkable subtasks
-python task.py subtask <task-id> add "Buy milk"
-python task.py subtask <task-id> list
-python task.py subtask <task-id> toggle <subtask-id-or-prefix>
-python task.py subtask <task-id> rm <subtask-id-or-prefix>
-
-# Launch the always-on-top overlay showing the current task
-python task.py overlay
-```
-
-### Subtasks
-
-A task can contain **subtasks** (small checkable items). Subtask IDs can be
-abbreviated to a unique prefix (e.g. the first 8 characters).
-
-```bash
-python task.py subtask <task-id> add "Rédiger l'intro"
-python task.py subtask <task-id> list          # shows [x]/[ ] and (done/total)
-python task.py subtask <task-id> toggle a9edc765
-python task.py subtask <task-id> rm a9edc765
-```
-
-`show <task-id>` and `list` also display the subtask progress.
-
-### Categories and Tags
-
-The task manager supports organizing tasks with **categories** and **tags** for better classification and filtering.
-
-#### Differences:
-- **Categories**: Broad classification (e.g., "work", "personal", "study")
-- **Tags**: Specific labels (e.g., "urgent", "backend", "bugfix")
-
-#### Usage:
-- A task can have **multiple categories** and **multiple tags**
-- Use `--category` flag multiple times to add multiple categories
-- Use `--tag` flag multiple times to add multiple tags
-- Categories and tags are **case-sensitive**
-
-#### Examples:
-```bash
-# Add a task with multiple categories and tags
-python task.py add "Implement API" --category work --category backend --tag urgent --tag api
-
-# Filter by category
-python task.py list --category work
-
-# Filter by tag
-python task.py list --tag urgent
-
-# Update categories and tags
-python task.py update <task-id> --category new-category --add-tag new-tag
-python task.py update <task-id> --rm-category old-category --rm-tag old-tag
-
-# Clear all categories or tags
-python task.py update <task-id> --clear-categories
-python task.py update <task-id> --clear-tags
-
-# List all available categories and tags
+# Manage categories
 python task.py categories
+
+# Manage tags
 python task.py tags
 ```
 
-### Notification Commands
+### Export/Import Commands
 
 ```bash
-# Enable notifications
-python task.py notify on
+# Export tasks to JSON (default format)
+python task.py export --output tasks_backup.json
 
-# Disable notifications
-python task.py notify off
+# Export tasks to CSV
+python task.py export --format csv --output tasks_backup.csv
 
-# Send a test notification
-python task.py notify test
+# Export tasks to TXT (human-readable)
+python task.py export --format txt --output tasks_backup.txt
 
-# Start the background notification monitor
-python task.py notify start
+# Export all tasks including archived
+python task.py export --all --output all_tasks.json
 
-# Stop the notification monitor (press Ctrl+C in its terminal)
-python task.py notify stop
+# Import tasks from JSON
+python task.py import tasks_backup.json --force
 
-# Show current notification settings
-python task.py notify status
+# Import tasks from CSV
+python task.py import tasks_backup.csv --format csv
 
-# Create default notification config file
-python task.py notify config
+# Import tasks (will prompt for file path)
+python task.py import
+
+# Import tasks from JSON with confirmation
+python task.py import tasks_backup.json
 ```
 
-### Overlay GUI
+### Subtask Management
 
-`python task.py overlay` opens a small window that stays on top of all other
-windows and displays the current task (the one with status `in_progress`):
-title, priority (color-coded), due date and description. If several tasks are
-in progress, the most recently updated one is shown. Below the current task,
-a **collapsible, selectable list of open tasks** (pending and in-progress,
-sorted by decreasing priority) lets you pick any task and act on it with two
-buttons: **▶ En cours** (set it as the current task) and **✓ Terminer** (mark
-it completed). The **SOUS-TÂCHES ▸/▾** collapsible tab shows the subtasks of
-the selected (or current) task with their progress (done/total, also shown in
-the task list): click a subtask row to toggle it, **+** opens a small popup
-to type a new subtask (a normal WM-managed dialog, since the borderless card
-cannot receive keyboard focus on GNOME), and **✕** removes the selected
-subtask. **+ Ajouter** opens a popup to create a task
-directly in the overlay (title, description, priority, optional due date
-AAAA-MM-JJ; validated before saving). Click **CHOISIR UNE TÂCHE ▸/▾** to expand or collapse the
-list (it starts collapsed); the current task is marked ▶ and preselected when
-nothing else is selected. Visually it is a dark floating card (Catppuccin
-Mocha palette) with **rounded corners** (XShape on X11, normal window
-otherwise), a left accent stripe and a badge colored by the current task's
-priority, and flat colored action buttons; the card can be moved by dragging
-it. The overlay uses a font that covers its symbol glyphs (▶ ✓ ✕ ▸ ▾ ○ ●),
-falling back to DejaVu Sans, which it registers with the X server if needed.
-The overlay polls
-`tasks.json` every 2 seconds, so it updates automatically when you change a
-task through the CLI. The overlay uses tkinter (Python standard library), so
-it needs a display (X11/Wayland) but no extra dependencies.
+```bash
+# List subtasks of a task
+python task.py subtask <task-id> list
+
+# Add a subtask
+python task.py subtask <task-id> add "Buy milk"
+
+# Toggle subtask completion
+python task.py subtask <task-id> toggle <subtask-id-or-prefix>
+
+# Remove a subtask
+python task.py subtask <task-id> rm <subtask-id-or-prefix>
+```
 
 ### Alternative Usage
 
@@ -213,6 +138,7 @@ You can also run the task manager as a module:
 ```bash
 python -m task_manager add "New task"
 python -m task_manager list
+python -m task_manager export --output tasks.json
 ```
 
 ## Project Structure
@@ -222,37 +148,96 @@ task_manager/
 ├── __init__.py          # Package initialization
 ├── __main__.py           # Entry point for python -m task_manager
 ├── main.py               # Main application entry point
-├── models.py             # Data models (Task, TaskStatus, TaskPriority)
+├── models.py             # Data models (Task, TaskStatus, TaskPriority, SubTask)
 ├── storage.py            # Data persistence layer
-├── overlay.py            # Always-on-top GUI overlay (tkinter)
+├── validation.py         # Input validation module
+├── exceptions.py         # Custom exceptions
 ├── cli.py                # Command-line interface
-└── notifications.py      # Notification system (desktop notifications, monitoring)
+└── export_import.py      # Export/import functionality
+
+tests/
+├── __init__.py          # Test initialization
+├── conftest.py          # Pytest fixtures
+├── test_models.py        # Model tests
+├── test_validation.py    # Validation tests
+├── test_storage.py       # Storage tests
+└── test_export_import.py # Export/import tests
 
 task.py                  # Convenience entry point script
-requirements.txt         # Dependencies (tomli, tomli_w for TOML support)
-tasks.json               # Task data storage (created automatically)
-notifications.toml       # Notification configuration (created automatically)
+requirements.txt         # Dependencies
+pytest.ini               # Pytest configuration
+Makefile                 # Useful commands
+TASK_MANAGER.md          # Documentation
 ```
 
 ## Data Model
 
 ### Task
 - `id`: Unique identifier (UUID)
-- `title`: Task title (required)
-- `description`: Task description (optional)
+- `title`: Task title (required, max 100 characters)
+- `description`: Task description (optional, max 500 characters)
 - `status`: One of: pending, in_progress, completed, archived
 - `priority`: One of: low, medium, high, critical
 - `due_date`: Due date (optional, YYYY-MM-DD format)
-- `subtasks`: List of `SubTask` objects (`id`, `title`, `completed`) — see Subtasks below
+- `created_at`: Creation timestamp
+- `updated_at`: Last update timestamp
+- `categories`: List of categories (optional)
+- `tags`: List of tags (optional)
+- `subtasks`: List of subtasks (optional)
 
 ### SubTask
 - `id`: Unique identifier (UUID)
 - `title`: Subtask title
-- `completed`: Whether the subtask is done
+- `completed`: Boolean indicating completion status
 - `created_at`: Creation timestamp
-- `updated_at`: Last update timestamp
-- `categories`: List of categories (optional, e.g., ["work", "personal"])
-- `tags`: List of tags (optional, e.g., ["urgent", "backend"])
+
+## Export/Import Formats
+
+### JSON Format
+```json
+[
+  {
+    "title": "Task Title",
+    "description": "Task description",
+    "status": "pending",
+    "priority": "high",
+    "due_date": "2024-12-31",
+    "id": "uuid",
+    "created_at": "iso-timestamp",
+    "updated_at": "iso-timestamp",
+    "categories": ["category1", "category2"],
+    "tags": ["tag1", "tag2"],
+    "subtasks": [],
+    "status_readable": "pending",
+    "priority_readable": "high"
+  }
+]
+```
+
+### CSV Format
+```csv
+id,title,description,status,priority,due_date,created_at,updated_at
+uuid,Task Title,Task description,pending,high,2024-12-31,iso-timestamp,iso-timestamp
+```
+
+### TXT Format (Human-readable)
+```
+================================================================================
+TASK MANAGER EXPORT
+================================================================================
+
+Task 1:
+  Title: Task Title
+  Status: pending
+  Priority: high
+  Description: Task description
+  Due Date: 2024-12-31
+  Created: iso-timestamp
+  Updated: iso-timestamp
+----------------------------------------
+Total: 1 tasks
+================================================================================
+```
 
 ## Agent Integration
 
@@ -263,63 +248,57 @@ This task manager is designed to be usable by agents (like Mistral Vibe) through
 3. **Update tasks**: `python task.py update <id> --status completed`
 4. **Get task details**: `python task.py show <id>`
 5. **Delete tasks**: `python task.py delete <id> --force`
+6. **Export tasks**: `python task.py export --format json --output backup.json`
+7. **Import tasks**: `python task.py import tasks.json --force`
 
 The `--short` flag on the list command provides a more parseable output format for agents.
 
-## Notification System
+## Running Tests
 
-The task manager includes a **fully toggleable notification system** for important task events. Notifications are disabled by default.
+```bash
+# Run all tests
+python -m pytest tests/
 
-### Configuration
+# Run specific test file
+python -m pytest tests/test_export_import.py
 
-Edit `notifications.toml` to customize the notification system:
+# Run with coverage
+python -m pytest --cov=task_manager --cov-report=html
 
-```toml
-[notifications]
-enabled = true              # Enable/disable all notifications
-check_interval_seconds = 30 # How often to check for changes
-
-# Notification triggers
-notify_on_due_soon = true      # Notify when task due within X hours
-due_soon_hours = 24            # Hours threshold for "due soon"
-notify_on_due_today = true     # Notify when task due today
-notify_on_overdue = true       # Notify when task is overdue
-notify_on_completed = true     # Notify when task is completed
-notify_on_added = true         # Notify when new task is added
-notify_on_status_change = true # Notify when task status changes
-
-# Sound options
-use_sound = false
-# sound_command = "paplay /usr/share/sounds/freedesktop/stereo/complete.oga"  # Linux
-# sound_command = "afplay /System/Library/Sounds/Ping.aiff"                 # macOS
-# sound_command = "powershell -Command \"[System.Media.SystemSounds]::Beep.Play()\""  # Windows
+# Run with verbose output
+python -m pytest -v
 ```
 
-### How It Works
+## Makefile Commands
 
-1. The notification monitor runs as a **background process** (`task.py notify start`)
-2. It checks `tasks.json` periodically (default: every 30 seconds)
-3. When triggered, it sends **desktop notifications** using:
-   - `notify-send` on Linux
-   - `osascript` on macOS
-   - `win10toast` or PowerShell on Windows
-4. All notifications can be **individually toggled** in the config file
+```bash
+# Install dependencies
+make install
 
-### Requirements
+# Run tests
+make test
 
-- **tomli** and **tomli_w**: For TOML configuration file support (`pip install tomli tomli_w`)
-- **win10toast** (optional): For better Windows notifications (`pip install win10toast`)
-- Platform-specific notification systems (usually pre-installed)
+# Run tests with coverage
+make test-cov
+
+# Run the application
+make run
+
+# Clean up
+make clean
+```
 
 ## Future Enhancements
 
 - Web-based UI
-- Task categories/tags
-- Recurring tasks
-- Search functionality
-- Export/import tasks
+- Task recurring functionality
+- Advanced search and filtering
+- Task dependencies
 - Multiple task lists/projects
 - User authentication for multi-user support
+- Cloud sync
+- Mobile app integration
+- Calendar integration
 
 ## License
 
@@ -330,4 +309,9 @@ This is part of a class project and is provided as-is.
 To remove all task data:
 ```bash
 rm -f tasks.json
+```
+
+To clean up all temporary files:
+```bash
+make clean
 ```

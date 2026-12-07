@@ -1,0 +1,41 @@
+{
+  "seq": 201,
+  "received_at": "2026-12-07T13:20:56.411930+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tTIkTaJIu",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json && python3 task.py import my_tasks.json --force && python3 task.py list --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/arpierre/Documents/S9/Agent/mini-project-template && rm -f tasks.json && python3 task.py import my_tasks.json --force && python3 task.py list --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "✓ Import completed:",
+        "  - Imported: 2 tasks",
+        "  - Total in file: 2 tasks",
+        "",
+        "ID                                   Title                          Priority   Status          Due         ",
+        "----------------------------------------------------------------------------------------------------",
+        "a5916062...                         Task A                         HIG        pending         -           ",
+        "094f1e19...                         Task B                         MED        pending         2024-12-31  ",
+        "",
+        "Total: 2 tasks",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

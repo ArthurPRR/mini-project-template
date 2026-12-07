@@ -1,0 +1,84 @@
+{
+  "seq": 209,
+  "received_at": "2026-12-07T13:21:05.705418+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "rQDA5Db3Z",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Create export/import module",
+          "id": "1",
+          "status": "completed"
+        },
+        {
+          "content": "Add export command to CLI",
+          "id": "2",
+          "status": "completed"
+        },
+        {
+          "content": "Add import command to CLI",
+          "id": "3",
+          "status": "completed"
+        },
+        {
+          "content": "Add tests for export/import",
+          "id": "4",
+          "status": "in_progress"
+        },
+        {
+          "content": "Update documentation",
+          "id": "5",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Create export/import module",
+          "id": "1",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Add export command to CLI",
+          "id": "2",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Add import command to CLI",
+          "id": "3",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Add tests for export/import",
+          "id": "4",
+          "priority": "medium",
+          "status": "in_progress"
+        },
+        {
+          "content": "Update documentation",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

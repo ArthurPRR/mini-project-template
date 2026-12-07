@@ -1,0 +1,41 @@
+{
+  "seq": 109,
+  "received_at": "2026-12-07T13:16:40.066853+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "UsCLTYhdW",
+    "tool_input": {
+      "file_path": "/home/arpierre/Documents/S9/Agent/mini-project-template/task_manager/cli.py",
+      "old_string": [
+        "        # Status command",
+        "        status_parser = subparsers.add_parser('stats', help='Show task statistics')"
+      ],
+      "new_string": [
+        "        # Export command",
+        "        export_parser = subparsers.add_parser('export', help='Export tasks to file')",
+        "        export_parser.add_argument('--format', choices=[ExportFormat.JSON, ExportFormat.CSV, ExportFormat.TXT],",
+        "                                  default=ExportFormat.JSON, help='Export format (default: json)')",
+        "        export_parser.add_argument('--output', '-o', help='Output file path (default: auto-generated)')",
+        "        export_parser.add_argument('--all', action='store_true',",
+        "                                  help='Export all tasks including archived')",
+        "        ",
+        "        # Import command",
+        "        import_parser = subparsers.add_parser('import', help='Import tasks from file')",
+        "        import_parser.add_argument('file', nargs='?', help='File to import (if not provided, prompts for path)')",
+        "        import_parser.add_argument('--format', choices=[ExportFormat.JSON, ExportFormat.CSV],",
+        "                                  help='File format (auto-detected if not provided)')",
+        "        import_parser.add_argument('--force', '-f', action='store_true',",
+        "                                  help='Force import without confirmation')",
+        "        ",
+        "        # Status command",
+        "        status_parser = subparsers.add_parser('stats', help='Show task statistics')"
+      ]
+    }
+  }
+}

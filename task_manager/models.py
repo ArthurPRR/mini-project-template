@@ -81,25 +81,55 @@ class Task:
         return data
     
     @classmethod
-    def from_dict(cls, data: dict) -> 'Task':
+    def from_dict(cls, data: dict, validate: bool = False) -> 'Task':
         """Create task from dictionary"""
+        from .validation import TaskValidator
+        from .exceptions import ValidationError
+        
         data = data.copy()
+        
         # Convert status and priority back to enums
-        data['status'] = TaskStatus(data.get('status', 'pending'))
-        data['priority'] = TaskPriority(data.get('priority', 'medium'))
+        try:
+            data['status'] = TaskStatus(data.get('status', 'pending'))
+        except ValueError:
+            data['status'] = TaskStatus.PENDING
+        
+        try:
+            data['priority'] = TaskPriority(data.get('priority', 'medium'))
+        except ValueError:
+            data['priority'] = TaskPriority.MEDIUM
+        
         # Convert datetime strings back to datetime objects
-        data['created_at'] = datetime.fromisoformat(data.get('created_at', datetime.now().isoformat()))
-        data['updated_at'] = datetime.fromisoformat(data.get('updated_at', datetime.now().isoformat()))
+        try:
+            data['created_at'] = datetime.fromisoformat(data.get('created_at', datetime.now().isoformat()))
+        except (ValueError, TypeError):
+            data['created_at'] = datetime.now()
+            
+        try:
+            data['updated_at'] = datetime.fromisoformat(data.get('updated_at', datetime.now().isoformat()))
+        except (ValueError, TypeError):
+            data['updated_at'] = datetime.now()
+        
         # Convert due_date string back to date object
         if data.get('due_date'):
-            data['due_date'] = date.fromisoformat(data['due_date'])
+            try:
+                data['due_date'] = date.fromisoformat(data['due_date'])
+            except (ValueError, TypeError):
+                data['due_date'] = None
         else:
             data['due_date'] = None
+        
         # Ensure categories and tags are lists
         data['categories'] = data.get('categories', [])
         data['tags'] = data.get('tags', [])
+        
         # Convert subtasks back to SubTask objects (absent in older files)
         data['subtasks'] = [SubTask.from_dict(s) for s in data.get('subtasks') or []]
+        
+        # Validate if requested
+        if validate:
+            TaskValidator.validate_task_before_create(cls(**data))
+        
         return cls(**data)
     
     def mark_complete(self):
