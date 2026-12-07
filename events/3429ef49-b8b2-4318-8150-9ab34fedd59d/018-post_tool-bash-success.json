@@ -1,0 +1,43 @@
+{
+  "seq": 18,
+  "received_at": "2026-12-07T13:37:13.378986+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "6PHilXhgi",
+    "tool_input": {
+      "timeout": 120,
+      "command": "for p in ia spyder-env; do echo \"== $p ==\"; /home/debian/miniconda3/envs/$p/bin/python -m pytest --version 2>&1 | head -1; done; ls /usr/bin/python* 2>/dev/null; /usr/bin/python3 -m pytest --version 2>&1 | head -1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "for p in ia spyder-env; do echo \"== $p ==\"; /home/debian/miniconda3/envs/$p/bin/python -m pytest --version 2>&1 | head -1; done; ls /usr/bin/python* 2>/dev/null; /usr/bin/python3 -m pytest --version 2>&1 | head -1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "== ia ==",
+        "/home/debian/miniconda3/envs/ia/bin/python: No module named pytest",
+        "== spyder-env ==",
+        "/home/debian/miniconda3/envs/spyder-env/bin/python: No module named pytest",
+        "/usr/bin/python3",
+        "/usr/bin/python3.11",
+        "/usr/bin/python3.11-config",
+        "/usr/bin/python3.11-coverage",
+        "/usr/bin/python3-config",
+        "/usr/bin/python3-coverage",
+        "/usr/bin/python-dotenv",
+        "pytest 7.2.1",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2922
+  }
+}

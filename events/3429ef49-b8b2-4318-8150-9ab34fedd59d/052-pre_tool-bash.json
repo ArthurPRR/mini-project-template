@@ -1,0 +1,18 @@
+{
+  "seq": 52,
+  "received_at": "2026-12-07T13:39:53.440602+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BilRFioio",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"class SubTask\\|def add_subtask\\|def toggle\\|subtask_progress\\|def find_subtask\\|_find\" task_manager/models.py task_manager/storage.py | head; sed -n 100,140p task_manager/storage.py"
+    }
+  }
+}

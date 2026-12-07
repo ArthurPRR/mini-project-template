@@ -1,0 +1,46 @@
+{
+  "seq": 11,
+  "received_at": "2026-12-07T13:36:51.431397+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sLQoAYTLR",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && wc -l tests/*.py && grep -c \"def test_\" tests/*.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && wc -l tests/*.py && grep -c \"def test_\" tests/*.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  123 tests/conftest.py",
+        "    4 tests/__init__.py",
+        "   38 tests/run_tests.py",
+        "  329 tests/test_categories_tags.py",
+        "  338 tests/test_export_import.py",
+        "  113 tests/test_models.py",
+        "  306 tests/test_notifications.py",
+        " 1251 total",
+        "tests/conftest.py:0",
+        "tests/__init__.py:0",
+        "tests/run_tests.py:0",
+        "tests/test_categories_tags.py:4",
+        "tests/test_export_import.py:20",
+        "tests/test_models.py:7",
+        "tests/test_notifications.py:5",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 173
+  }
+}

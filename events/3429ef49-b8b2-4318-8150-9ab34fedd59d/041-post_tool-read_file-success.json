@@ -1,0 +1,47 @@
+{
+  "seq": 41,
+  "received_at": "2026-12-07T13:39:17.543428+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "voMV3JoKv",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "#!/usr/bin/env python3",
+        "\"\"\"",
+        "Entry point script for running the task manager via: python task.py",
+        "\"\"\"",
+        "",
+        "import sys",
+        "import os",
+        "",
+        "# Add the parent directory to the path so we can import task_manager",
+        "sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))",
+        "",
+        "from task_manager.main import main",
+        "",
+        "if __name__ == \"__main__\":",
+        "    main()"
+      ],
+      "file_size_bytes": 328,
+      "lines_read": 15,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/debian/Cours/3A/GL/mini-project-template/task.py",
+      "returned_bytes": 328,
+      "total_lines": 15,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 291
+  }
+}

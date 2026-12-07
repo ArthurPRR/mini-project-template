@@ -1,0 +1,60 @@
+{
+  "seq": 48,
+  "received_at": "2026-12-07T13:39:21.516539+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vTldp93GS",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"def \\|class \" task_manager/storage.py | head -40 && cat task_manager/__main__.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"def \\|class \" task_manager/storage.py | head -40 && cat task_manager/__main__.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "13:class TaskStorage:",
+        "18:    def __init__(self, storage_file: str = DEFAULT_STORAGE_FILE):",
+        "23:    def load(self):",
+        "37:    def save(self):",
+        "46:    def add_task(self, task: Task) -> Task:",
+        "52:    def get_task(self, task_id: str) -> Optional[Task]:",
+        "59:    def safe_get_task(self, task_id: str) -> Optional[Task]:",
+        "63:    def safe_delete_task(self, task_id: str) -> bool:",
+        "67:    def get_all_tasks(self) -> List[Task]:",
+        "71:    def update_task(self, task_id: str, updates: dict) -> Optional[Task]:",
+        "103:    def delete_task(self, task_id: str) -> bool:",
+        "112:    def add_subtask(self, task_id: str, title: str) -> Optional[SubTask]:",
+        "121:    def toggle_subtask(self, task_id: str, subtask_id: str) -> Optional[SubTask]:",
+        "131:    def remove_subtask(self, task_id: str, subtask_id: str) -> bool:",
+        "141:    def get_tasks_by_status(self, status: TaskStatus) -> List[Task]:",
+        "145:    def get_tasks_by_priority(self, priority: TaskPriority) -> List[Task]:",
+        "149:    def get_overdue_tasks(self) -> List[Task]:",
+        "158:    def get_tasks_by_category(self, category: str) -> List[Task]:",
+        "162:    def get_tasks_by_tag(self, tag: str) -> List[Task]:",
+        "166:    def get_all_categories(self) -> List[str]:",
+        "173:    def get_all_tags(self) -> List[str]:",
+        "#!/usr/bin/env python3",
+        "\"\"\"",
+        "Entry point for running as a module: python -m task_manager",
+        "\"\"\"",
+        "",
+        "from .main import main",
+        "",
+        "if __name__ == \"__main__\":",
+        "    main()"
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 278
+  }
+}

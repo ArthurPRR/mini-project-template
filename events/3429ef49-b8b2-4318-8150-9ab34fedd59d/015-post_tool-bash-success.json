@@ -1,0 +1,45 @@
+{
+  "seq": 15,
+  "received_at": "2026-12-07T13:37:07.694665+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4d6NQJ5oP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && cat requirements.txt && ls /home/debian/miniconda3/envs 2>/dev/null; which python3; python3 -m pytest --version 2>&1 | head -2"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && cat requirements.txt && ls /home/debian/miniconda3/envs 2>/dev/null; which python3; python3 -m pytest --version 2>&1 | head -2",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "# Task Manager dependencies",
+        "# The overlay GUI (task.py overlay) uses tkinter, which ships with Python",
+        "# but requires Tk support installed on the system (e.g. python3-tk).",
+        "",
+        "# For notification configuration (TOML file support)",
+        "tomli>=2.0.0",
+        " tomli_w>=1.0.0",
+        "",
+        "# Optional: For better Windows notifications",
+        "# win10toast>=1.0.0",
+        "ia",
+        "spyder-env",
+        "/home/debian/miniconda3/bin/python3",
+        "/home/debian/miniconda3/bin/python3: No module named pytest",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2054
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "seq": 69,
+  "received_at": "2026-12-07T13:41:59.019475+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "rsZJo24lc",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Écrire tests/test_cli.py (tests CLI in-process)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Écrire tests/test_cli_e2e.py (tests end-to-end via subprocess)",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Lancer les tests, identifier les échecs (bug export)",
+          "id": "3",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Corriger le bug trouvé si bloquant et relancer toute la suite",
+          "id": "4",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 4 todos",
+      "todos": [
+        {
+          "content": "Écrire tests/test_cli.py (tests CLI in-process)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Écrire tests/test_cli_e2e.py (tests end-to-end via subprocess)",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Lancer les tests, identifier les échecs (bug export)",
+          "id": "3",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Corriger le bug trouvé si bloquant et relancer toute la suite",
+          "id": "4",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 4,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 111
+  }
+}

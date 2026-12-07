@@ -1,0 +1,18 @@
+{
+  "seq": 31,
+  "received_at": "2026-12-07T13:37:59.093942+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LcHCG9suA",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && /home/debian/miniconda3/bin/python -m pytest tests/ --collect-only -q 2>&1 | head -5; grep -n \"^class \\|^def test_\" tests/*.py | sed 's/:def test_/ → /;s/:class /  [class] /' | head -40"
+    }
+  }
+}

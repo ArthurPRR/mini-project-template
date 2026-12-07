@@ -1,0 +1,62 @@
+{
+  "seq": 50,
+  "received_at": "2026-12-07T13:39:45.524453+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XQLGC7byr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"TaskManagerError\\|get_default_export_path\" task_manager/cli.py | head; echo ---; grep -n \"class ExportFormat\\|def get_default_export_path\\|JSON\\s*=\\|CSV\\s*=\\|TXT\\s*=\" task_manager/export_import.py | head; echo ---; grep -n \"DEFAULT_CONFIG_PATH\\|class NotificationConfig\\|def load\\|def save\\|def create_default_config\" task_manager/notifications.py | head; echo ---; grep -n \"DEFAULT_CONFIG_PATH\\|monkeypatch\\|chdir\\|tmp\" tests/test_notifications.py | head -20; echo ---; grep -n \"class TaskManagerError\\|class .*Error\" task_manager/exceptions.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"TaskManagerError\\|get_default_export_path\" task_manager/cli.py | head; echo ---; grep -n \"class ExportFormat\\|def get_default_export_path\\|JSON\\s*=\\|CSV\\s*=\\|TXT\\s*=\" task_manager/export_import.py | head; echo ---; grep -n \"DEFAULT_CONFIG_PATH\\|class NotificationConfig\\|def load\\|def save\\|def create_default_config\" task_manager/notifications.py | head; echo ---; grep -n \"DEFAULT_CONFIG_PATH\\|monkeypatch\\|chdir\\|tmp\" tests/test_notifications.py | head -20; echo ---; grep -n \"class TaskManagerError\\|class .*Error\" task_manager/exceptions.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "544:            output_path = get_default_export_path(args.format)",
+        "554:        except TaskManagerError as e:",
+        "616:        except TaskManagerError as e:",
+        "---",
+        "22:class ExportFormat:",
+        "24:    JSON = \"json\"",
+        "25:    CSV = \"csv\"",
+        "26:    TXT = \"txt\"",
+        "272:def get_default_export_path(format_type: str = ExportFormat.JSON) -> str:",
+        "---",
+        "25:DEFAULT_CONFIG_PATH = \"notifications.toml\"",
+        "29:class NotificationConfig:",
+        "44:    def load(cls, config_path: str = DEFAULT_CONFIG_PATH) -> \"NotificationConfig\":",
+        "58:    def save(self, config_path: str = DEFAULT_CONFIG_PATH):",
+        "361:def get_notification_config(config_path: str = DEFAULT_CONFIG_PATH) -> NotificationConfig:",
+        "367:def create_default_config(config_path: str = DEFAULT_CONFIG_PATH):",
+        "---",
+        "---",
+        "6:class TaskManagerError(Exception):",
+        "11:class ValidationError(TaskManagerError):",
+        "29:class TaskNotFoundError(TaskManagerError):",
+        "37:class StorageError(TaskManagerError):",
+        "42:class StorageReadError(StorageError):",
+        "50:class StorageWriteError(StorageError):",
+        "58:class InvalidPriorityError(ValidationError):",
+        "68:class InvalidStatusError(ValidationError):",
+        "78:class EmptyTitleError(ValidationError):",
+        "87:class InvalidDateError(ValidationError):",
+        "97:class DescriptionTooLongError(ValidationError):",
+        "107:class DueDateInPastError(ValidationError):",
+        "117:class TaskAlreadyExistsError(TaskManagerError):",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 217
+  }
+}

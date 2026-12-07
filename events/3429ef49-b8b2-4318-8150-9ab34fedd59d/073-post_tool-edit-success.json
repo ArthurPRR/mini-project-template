@@ -1,0 +1,36 @@
+{
+  "seq": 73,
+  "received_at": "2026-12-07T13:42:22.903250+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "230Alcjy2",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "new_string": [
+        "from .models import Task, TaskStatus, TaskPriority",
+        "from .storage import TaskStorage",
+        "from .exceptions import TaskManagerError",
+        "from .export_import import TaskExporter, TaskImporter, ExportFormat, get_default_export_path"
+      ],
+      "old_string": [
+        "from .models import Task, TaskStatus, TaskPriority",
+        "from .storage import TaskStorage",
+        "from .export_import import TaskExporter, TaskImporter, ExportFormat"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/debian/Cours/3A/GL/mini-project-template/task_manager/cli.py",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 111
+  }
+}

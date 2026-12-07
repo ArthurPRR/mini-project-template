@@ -1,0 +1,36 @@
+{
+  "seq": 24,
+  "received_at": "2026-12-07T13:37:21.563842+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0682NafPh",
+    "tool_input": {
+      "timeout": 120,
+      "command": "/usr/bin/python3 -c \"import tomli\" 2>&1; /usr/bin/python3 -m pip install tomli_w 2>&1 | tail -2"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "/usr/bin/python3 -c \"import tomli\" 2>&1; /usr/bin/python3 -m pip install tomli_w 2>&1 | tail -2",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Traceback (most recent call last):",
+        "  File \"<string>\", line 1, in <module>",
+        "ModuleNotFoundError: No module named 'tomli'",
+        "note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.",
+        "hint: See PEP 668 for the detailed specification.",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2510
+  }
+}

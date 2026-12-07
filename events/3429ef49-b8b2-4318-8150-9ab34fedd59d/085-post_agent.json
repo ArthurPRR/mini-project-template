@@ -1,0 +1,30 @@
+{
+  "seq": 85,
+  "received_at": "2026-12-07T13:43:12.324261+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e43df0b67f7411882cbe9c2386b32fdb",
+    "response_text": [
+      "C'est fait — **91 tests, 91 passants** (contre 36 avant). Le `tasks.json` réel n'a pas été touché.",
+      "",
+      "## Nouveaux fichiers",
+      "",
+      "- `tests/test_cli.py` — **45 tests in-process** : `TaskCLI.run()` piloté via `sys.argv` monkeypatché + `capsys`, stockage dans `tmp_path`. Couvre toutes les commandes : `add` (défaut, toutes options, persistance), `list` (tous les filtres, `--short`, `--all`, archivés masqués, vide), `show`, `update` (champs, catégories/tags add/rm/clear, tâche inconnue, sans update), `delete` (`-f`, confirmation yes/no), `subtask` (add/list/toggle/rm, préfixe d'ID, erreurs), `categories`, `tags`, `stats`, `export`/`import` (json/csv, `-o`, chemin par défaut, fichier absent, confirmation), `notify` (config/on/off/status, dans un `chdir` temporaire), plus les cas d'erreur argparse (exit 2).",
+      "- `tests/test_cli_e2e.py` — **10 tests end-to-end** en subprocess (`python task.py ...` et `python -m task_manager ...`) avec `cwd=tmp_path` : workflow complet (add → list → filtres → show → update → subtasks → stats → export → delete → import), export sans `-o`, confirmation de suppression par prompt, import de fichier inexistant (exit 1), commande invalide (exit 2), date invalide (exit 2), persistance entre deux invocations.",
+      "",
+      "## Bugs réels trouvés par les nouveaux tests (corrigés dans `task_manager/cli.py`, +7 lignes)",
+      "",
+      "1. `get_default_export_path` jamais importé → `task export` sans `-o` plantait avec `NameError`.",
+      "2. `TaskManagerError` jamais importé → les clauses `except TaskManagerError` de `export`/`import` plantaient quand une exception (même `SystemExit`) était levée.",
+      "3. `self._print_error(...)` appelé mais jamais défini → `AttributeError` sur `import` d'un fichier inexistant. J'ai ajouté la méthode (print sur stdout, cohérent avec le handler générique de `main.py`).",
+      "",
+      "Les tests e2e tournent avec le Python conda (seul à avoir `tomli_w` + pytest) : `/home/debian/miniconda3/bin/python -m pytest tests/`."
+    ]
+  }
+}

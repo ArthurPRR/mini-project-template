@@ -1,0 +1,53 @@
+{
+  "seq": 21,
+  "received_at": "2026-12-07T13:37:17.095579+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pkqoy62PW",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && /usr/bin/python3 -m pytest tests/ -v 2>&1 | tail -50"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && /usr/bin/python3 -m pytest tests/ -v 2>&1 | tail -50",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "============================= test session starts ==============================",
+        "platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3",
+        "cachedir: .pytest_cache",
+        "rootdir: /home/debian/Cours/3A/GL/mini-project-template",
+        "collecting ... collected 31 items / 1 error",
+        "",
+        "==================================== ERRORS ====================================",
+        "_________________ ERROR collecting tests/test_notifications.py _________________",
+        "ImportError while importing test module '/home/debian/Cours/3A/GL/mini-project-template/tests/test_notifications.py'.",
+        "Hint: make sure your test modules/packages have valid Python names.",
+        "Traceback:",
+        "/usr/lib/python3.11/importlib/__init__.py:126: in import_module",
+        "    return _bootstrap._gcd_import(name[level:], package, level)",
+        "tests/test_notifications.py:18: in <module>",
+        "    from task_manager.notifications import NotificationConfig, NotificationManager, create_default_config",
+        "task_manager/notifications.py:18: in <module>",
+        "    import tomli_w",
+        "E   ModuleNotFoundError: No module named 'tomli_w'",
+        "=========================== short test summary info ============================",
+        "ERROR tests/test_notifications.py",
+        "!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!",
+        "=============================== 1 error in 0.18s ===============================",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1737
+  }
+}

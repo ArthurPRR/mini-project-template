@@ -1,0 +1,55 @@
+{
+  "seq": 33,
+  "received_at": "2026-12-07T13:38:00.747360+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LcHCG9suA",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && /home/debian/miniconda3/bin/python -m pytest tests/ --collect-only -q 2>&1 | head -5; grep -n \"^class \\|^def test_\" tests/*.py | sed 's/:def test_/ → /;s/:class /  [class] /' | head -40"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && /home/debian/miniconda3/bin/python -m pytest tests/ --collect-only -q 2>&1 | head -5; grep -n \"^class \\|^def test_\" tests/*.py | sed 's/:def test_/ → /;s/:class /  [class] /' | head -40",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "tests/test_categories_tags.py::test_task_model_categories_tags",
+        "tests/test_categories_tags.py::test_storage_categories_tags",
+        "tests/test_categories_tags.py::test_cli_categories_tags",
+        "tests/test_categories_tags.py::test_edge_cases",
+        "tests/test_export_import.py::TestTaskExporter::test_export_json",
+        "tests/test_categories_tags.py:32 → task_model_categories_tags():",
+        "tests/test_categories_tags.py:138 → storage_categories_tags():",
+        "tests/test_categories_tags.py:214 → cli_categories_tags():",
+        "tests/test_categories_tags.py:265 → edge_cases():",
+        "tests/test_export_import.py:18  [class] TestTaskExporter:",
+        "tests/test_export_import.py:111  [class] TestTaskImporter:",
+        "tests/test_export_import.py:203  [class] TestExportImportRoundtrip:",
+        "tests/test_export_import.py:272  [class] TestExportImportErrors:",
+        "tests/test_export_import.py:314  [class] TestExportHelperFunctions:",
+        "tests/test_models.py:10  [class] TestTaskStatus:",
+        "tests/test_models.py:21  [class] TestTaskPriority:",
+        "tests/test_models.py:32  [class] TestTaskCreation:",
+        "tests/test_models.py:47  [class] TestTaskSerialization:",
+        "tests/test_models.py:92  [class] TestTaskUpdates:",
+        "tests/test_notifications.py:34 → notification_config():",
+        "tests/test_notifications.py:80 → notification_manager():",
+        "tests/test_notifications.py:195 → notification_manager_monitoring():",
+        "tests/test_notifications.py:225 → send_test_notification():",
+        "tests/test_notifications.py:249 → platform_notifications():",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1465
+  }
+}

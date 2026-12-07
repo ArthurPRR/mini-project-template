@@ -1,0 +1,36 @@
+{
+  "seq": 34,
+  "received_at": "2026-12-07T13:38:05.966813+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-a2c8a563ff4d1bcb9fdc75212bdce53e",
+    "response_text": [
+      "Voici le récap des tests :",
+      "",
+      "## ✅ Résultat : 36/36 tests passent (1,34 s)",
+      "",
+      "Lancés avec le Python conda (`/home/debian/miniconda3/bin/python -m pytest tests/`) — j'ai dû y installer `pytest` car il n'était sur aucun interpréteur. À noter : `tests/run_tests.py` échoue avec le Python par défaut (`/home/debian/miniconda3/bin/python` sans pytest, et `/usr/bin/python3` sans `tomli_w`).",
+      "",
+      "## Couverture par fichier (1 251 lignes de tests)",
+      "",
+      "| Fichier | Tests | Ce qui est couvert |",
+      "|---|---|---|",
+      "| `tests/test_models.py` | 7 | Statuts, priorités, création de tâches, sérialisation `to_dict`/`from_dict`, `mark_complete`/`mark_in_progress` |",
+      "| `tests/test_categories_tags.py` | 4 | Catégories/tags au niveau modèle, stockage **et CLI**, plus cas limites |",
+      "| `tests/test_export_import.py` | 20 | Export JSON/CSV/TXT, import (auto-détection de format, doublons, IDs auto), roundtrip JSON/CSV, erreurs (format invalide, fichier absent, JSON cassé), chemins par défaut |",
+      "| `tests/test_notifications.py` | 5 | Config TOML, `NotificationManager`, monitoring, notification de test, notifications plateforme |",
+      "",
+      "## Points à retenir",
+      "",
+      "- **Tout est vert**, y compris les commits récents (`fix[overlay]...` et `feat: tests`) — rien de cassé.",
+      "- Les 4 gros blocs fonctionnels (modèle, catégories/tags, export/import, notifications) sont chacun testés de bout en bout, avec des tests d'erreur dédiés.",
+      "- Pas de mesure de couverture de code (`pytest-cov` non installé) — si tu veux un % de lignes couvertes, je peux l'ajouter."
+    ]
+  }
+}

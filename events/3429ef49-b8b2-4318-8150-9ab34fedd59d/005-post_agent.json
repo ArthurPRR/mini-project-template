@@ -1,0 +1,24 @@
+{
+  "seq": 5,
+  "received_at": "2026-12-07T13:36:35.249700+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-2af98f9fd0724396ed0471f59504ac52",
+    "response_text": [
+      "Bonjour ! Vous avez envoyé un point — que souhaitez-vous faire avec ce projet de gestionnaire de tâches ? Je peux par exemple :",
+      "",
+      "- Lancer les tests (`python tests/run_tests.py`)",
+      "- Voir la documentation (`TASK_MANAGER.md`, `README.md`)",
+      "- Utiliser le CLI (`python task.py --help`)",
+      "- Modifier ou ajouter une fonctionnalité",
+      "",
+      "Dites-moi ce dont vous avez besoin."
+    ]
+  }
+}

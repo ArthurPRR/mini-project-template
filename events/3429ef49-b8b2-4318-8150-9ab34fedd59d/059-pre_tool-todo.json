@@ -1,0 +1,43 @@
+{
+  "seq": 59,
+  "received_at": "2026-12-07T13:40:49.386875+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "T7cs8dDCi",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Écrire tests/test_cli.py (tests CLI in-process)",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Écrire tests/test_cli_e2e.py (tests end-to-end via subprocess)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Lancer les tests, identifier les échecs (bug export)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Corriger le bug trouvé si bloquant et relancer toute la suite",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

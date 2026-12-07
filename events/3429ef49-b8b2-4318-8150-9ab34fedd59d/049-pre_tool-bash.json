@@ -1,0 +1,18 @@
+{
+  "seq": 49,
+  "received_at": "2026-12-07T13:39:45.123616+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XQLGC7byr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && grep -n \"TaskManagerError\\|get_default_export_path\" task_manager/cli.py | head; echo ---; grep -n \"class ExportFormat\\|def get_default_export_path\\|JSON\\s*=\\|CSV\\s*=\\|TXT\\s*=\" task_manager/export_import.py | head; echo ---; grep -n \"DEFAULT_CONFIG_PATH\\|class NotificationConfig\\|def load\\|def save\\|def create_default_config\" task_manager/notifications.py | head; echo ---; grep -n \"DEFAULT_CONFIG_PATH\\|monkeypatch\\|chdir\\|tmp\" tests/test_notifications.py | head -20; echo ---; grep -n \"class TaskManagerError\\|class .*Error\" task_manager/exceptions.py"
+    }
+  }
+}

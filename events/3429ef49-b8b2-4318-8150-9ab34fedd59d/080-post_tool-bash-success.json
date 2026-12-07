@@ -1,0 +1,39 @@
+{
+  "seq": 80,
+  "received_at": "2026-12-07T13:42:40.956436+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kIR8mY1LQ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && /home/debian/miniconda3/bin/python -m pytest tests/ 2>&1 | tail -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && /home/debian/miniconda3/bin/python -m pytest tests/ 2>&1 | tail -8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "tests/test_categories_tags.py ....                                       [  4%]",
+        "tests/test_cli.py .............................................          [ 53%]",
+        "tests/test_cli_e2e.py ..........                                         [ 64%]",
+        "tests/test_export_import.py ....................                         [ 86%]",
+        "tests/test_models.py .......                                             [ 94%]",
+        "tests/test_notifications.py .....                                        [100%]",
+        "",
+        "============================== 91 passed in 5.15s ==============================",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 7295
+  }
+}

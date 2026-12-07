@@ -1,0 +1,16 @@
+{
+  "seq": 36,
+  "received_at": "2026-12-07T13:39:09.648157+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e43df0b67f7411882cbe9c2386b32fdb",
+    "input_kind": "user",
+    "prompt": "j'aimerai des tests sur la CLI, des end-to-end aussi s'il y en a pas"
+  }
+}

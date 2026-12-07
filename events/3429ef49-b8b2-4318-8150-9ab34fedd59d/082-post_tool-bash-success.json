@@ -1,0 +1,37 @@
+{
+  "seq": 82,
+  "received_at": "2026-12-07T13:43:01.205506+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BnwvizDID",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && git status --short && git diff --stat"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && git status --short && git diff --stat",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M task_manager/cli.py",
+        "?? events/3429ef49-b8b2-4318-8150-9ab34fedd59d/",
+        "?? tests/test_cli.py",
+        "?? tests/test_cli_e2e.py",
+        " task_manager/cli.py | 8 +++++++-",
+        " 1 file changed, 7 insertions(+), 1 deletion(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 144
+  }
+}

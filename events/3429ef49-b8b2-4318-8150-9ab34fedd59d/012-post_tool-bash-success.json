@@ -1,0 +1,42 @@
+{
+  "seq": 12,
+  "received_at": "2026-12-07T13:37:01.257877+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "6EEaWvXkr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python tests/run_tests.py 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/debian/Cours/3A/GL/mini-project-template && python tests/run_tests.py 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/debian/miniconda3/bin/python: No module named pytest",
+        "",
+        "============================================================",
+        "TASK MANAGER - RUNNING ALL TESTS WITH PYTEST",
+        "============================================================",
+        "",
+        "",
+        "============================================================",
+        "❌ SOME TESTS FAILED",
+        "============================================================",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10054
+  }
+}

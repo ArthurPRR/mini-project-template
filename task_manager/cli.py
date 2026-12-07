@@ -13,7 +13,8 @@ import json
 
 from .models import Task, TaskStatus, TaskPriority
 from .storage import TaskStorage
-from .export_import import TaskExporter, TaskImporter, ExportFormat
+from .exceptions import TaskManagerError
+from .export_import import TaskExporter, TaskImporter, ExportFormat, get_default_export_path
 
 
 class TaskCLI:
@@ -234,6 +235,11 @@ Examples:
         else:
             parser.print_help()
     
+    @staticmethod
+    def _print_error(message: str):
+        """Print an error message (stdout, like main()'s generic error handler)"""
+        print(f"Error: {message}")
+
     @staticmethod
     def parse_date(date_string: str) -> date:
         """Parse a date string in YYYY-MM-DD format"""

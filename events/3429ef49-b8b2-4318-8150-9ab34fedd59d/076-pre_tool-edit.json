@@ -1,0 +1,41 @@
+{
+  "seq": 76,
+  "received_at": "2026-12-07T13:42:31.489403+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "transcript_path": "/home/debian/.vibe/logs/session/unified/3429ef49-b8b2-4318-8150-9ab34fedd59d",
+    "cwd": "/home/debian/Cours/3A/GL/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "HdGDs0rkA",
+    "tool_input": {
+      "file_path": "/home/debian/Cours/3A/GL/mini-project-template/tests/test_cli_e2e.py",
+      "old_string": [
+        "    r = run_task([\"delete\", report_id, \"-f\"], tmp_path)",
+        "    assert \"deleted successfully\" in r.stdout",
+        "    assert len(read_tasks(tmp_path)) == 1",
+        "",
+        "    r = run_task([\"import\", str(export_file), \"-f\"], tmp_path)",
+        "    assert r.returncode == 0 and \"Imported: 2 tasks\" in r.stdout",
+        "    assert len(read_tasks(tmp_path)) == 3"
+      ],
+      "new_string": [
+        "    r = run_task([\"delete\", report_id, \"-f\"], tmp_path)",
+        "    assert \"deleted successfully\" in r.stdout",
+        "    assert len(read_tasks(tmp_path)) == 1",
+        "",
+        "    # empty the storage completely, then re-import the backup",
+        "    groceries_id = next(t[\"id\"] for t in read_tasks(tmp_path))",
+        "    run_task([\"delete\", groceries_id, \"-f\"], tmp_path)",
+        "    r = run_task([\"list\"], tmp_path)",
+        "    assert \"No tasks found\" in r.stdout",
+        "",
+        "    r = run_task([\"import\", str(export_file), \"-f\"], tmp_path)",
+        "    assert r.returncode == 0 and \"Imported: 2 tasks\" in r.stdout",
+        "    assert len(read_tasks(tmp_path)) == 2"
+      ]
+    }
+  }
+}
