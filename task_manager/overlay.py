@@ -253,6 +253,12 @@ class TaskOverlay:
         )
         self.desc_label.pack(padx=14, pady=1, anchor="w")
 
+        self.tags_label = tk.Label(
+            self.card, text="", bg=BG, fg="#89b4fa",
+            font=(self.font, 8, "bold"), wraplength=self.WIDTH - 32, justify="left",
+        )
+        self.tags_label.pack(padx=14, pady=1, anchor="w")
+
         self.count_label = tk.Label(
             self.card, text="", bg=BG, fg=FG_MUTED, font=(self.font, 8, "italic"),
         )
@@ -344,7 +350,7 @@ class TaskOverlay:
 
         # Drag the card by its background/header (borderless window has no title bar)
         for w in (header, self.caption, self.title_label, self.meta_label,
-                  self.desc_label, self.count_label):
+                  self.desc_label, self.tags_label, self.count_label):
             w.bind("<Button-1>", self._drag_start)
             w.bind("<B1-Motion>", self._drag_move)
 
@@ -537,7 +543,12 @@ class TaskOverlay:
         title = task.title if len(task.title) <= 32 else task.title[:29] + "…"
         done, total = task.subtask_progress()
         progress = f" ({done}/{total})" if total else ""
-        return f" {marker} [{tag}] {title}{progress}"
+        tags = " ".join(f"#{t}" for t in task.tags[:3])
+        if len(task.tags) > 3:
+            tags += f" +{len(task.tags) - 3}"
+        if tags:
+            tags = f"  {tags}"
+        return f" {marker} [{tag}] {title}{progress}{tags}"
 
     def _on_select(self, event=None):
         """Track the task selected in the listbox."""
@@ -566,6 +577,7 @@ class TaskOverlay:
             self.title_label.config(text="✓ Aucune tâche en cours")
             self.meta_label.config(text="", fg=FG_DIM)
             self.desc_label.config(text="")
+            self.tags_label.config(text="")
             self.count_label.config(text="")
         else:
             color = PRIORITY_COLORS.get(task.priority, FG_DIM)
@@ -582,6 +594,9 @@ class TaskOverlay:
                 meta_parts.append(due_str)
             self.meta_label.config(text="  •  ".join(meta_parts), fg=color)
             self.desc_label.config(text=task.description or "")
+            self.tags_label.config(
+                text=" ".join(f"#{t}" for t in task.tags) if task.tags else ""
+            )
             if count > 1:
                 self.count_label.config(text=f"+{count - 1} autre(s) tâche(s) en cours")
             else:
@@ -806,6 +821,8 @@ class TaskOverlay:
                                 insertbackground=FG, font=(self.font, 9))
         self._e_due = tk.Entry(form, bg=BG_INSET, fg=FG, relief="flat",
                                insertbackground=FG, font=(self.font, 9))
+        self._e_tags = tk.Entry(form, bg=BG_INSET, fg=FG, relief="flat",
+                                insertbackground=FG, font=(self.font, 9))
         self._popup_priority = tk.StringVar(value=PRIORITY_LABELS[TaskPriority.MEDIUM])
         priority_menu = tk.OptionMenu(
             form, self._popup_priority, *[PRIORITY_LABELS[p] for p in TaskPriority]
@@ -821,6 +838,7 @@ class TaskOverlay:
             ("Description", self._e_desc),
             ("Priorité", priority_menu),
             ("Échéance (AAAA-MM-JJ)", self._e_due),
+            ("Tags (séparés par des espaces)", self._e_tags),
         ):
             tk.Label(form, text=label, bg=BG, fg=FG_DIM,
                      font=(self.font, 9)).pack(anchor="w", pady=(4, 1))
@@ -837,7 +855,7 @@ class TaskOverlay:
         self._make_button(row, "Annuler", BTN_NEUTRAL, FG_DIM, pop.destroy,
                           hover=BTN_NEUTRAL_HOVER).pack(side="left")
 
-        for entry in (self._e_title, self._e_desc, self._e_due):
+        for entry in (self._e_title, self._e_desc, self._e_due, self._e_tags):
             entry.bind("<Return>", lambda e: self._submit_add())
         pop.bind("<Escape>", lambda e: pop.destroy())
 
@@ -868,11 +886,17 @@ class TaskOverlay:
         priority = next(
             p for p in TaskPriority if PRIORITY_LABELS[p] == self._popup_priority.get()
         )
+        tags = [
+            t.lstrip("#").strip()
+            for t in self._e_tags.get().split()
+            if t.lstrip("#").strip()
+        ]
         task = Task(
             title=title,
             description=self._e_desc.get().strip(),
             priority=priority,
             due_date=due_date,
+            tags=tags,
         )
         self.storage.add_task(task)
         self._popup.destroy()

@@ -1,0 +1,32 @@
+{
+  "seq": 470,
+  "received_at": "2026-12-14T14:48:36.910306+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "transcript_path": "/home/arpierre/.vibe/logs/session/unified/1e6b07ba-2ca3-8f92-6ffc-7e2fc8019aa3",
+    "cwd": "/home/arpierre/Documents/S9/Agent/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3ce5f1a17df694f34e5ce5c168621266",
+    "response_text": [
+      "Vérifié et amélioré. Avant, l'overlay ignorait totalement les tags (ils existaient dans le modèle et le CLI, mais pas dans l'UI). Maintenant :",
+      "",
+      "**1. Dans la liste des tâches** — les tags apparaissent à la fin de chaque ligne, tronqués à 3 avec un indicateur `+N` :",
+      "```",
+      " ○ [H] Ma tâche  #urgent #dev #backend +1",
+      "```",
+      "",
+      "**2. Sur la tâche en cours** — nouveau label dédié sous la description, en bleu (`#89b4fa`) :",
+      "```",
+      "#urgent #dev",
+      "```",
+      "(et il est aussi inclus dans les zones de drag de la fenêtre)",
+      "",
+      "**3. Dans le popup \"Nouvelle tâche\"** — nouveau champ « Tags (séparés par des espaces) » ; les `#` sont optionnels, ex. `urgent dev` ou `#urgent #dev` créent bien `tags=[\"urgent\", \"dev\"]`.",
+      "",
+      "Vérifié : syntaxe OK, le formatage rend bien les tags, et les **91 tests passent**. L'association tags ↔ UI est maintenant complète : saisie (popup), affichage (panneau + liste), le tout synchronisé avec le CLI (`task.py list --tag ...`)."
+    ]
+  }
+}
